@@ -22,6 +22,9 @@ CONTACT = site.get("contact_email", "")
 CADENCE = int(site.get("posts_per_day", 10))
 START = datetime.datetime.fromisoformat(site.get("start_at", "2026-12-17T08:00:00+00:00"))
 NOW = datetime.datetime.now(datetime.timezone.utc)
+# The scheduled job runs hourly; treat a post due within the next hour as published
+# so it is never late by more than the gap between runs.
+EFFECTIVE = NOW + datetime.timedelta(minutes=59)
 STEP = datetime.timedelta(minutes=1440.0 / max(CADENCE, 1))
 
 def esc(s):
@@ -39,7 +42,7 @@ def schedule():
     return out
 
 SCHED = schedule()
-PUBLISHED = [p for p in SCHED if p["publish_at"] <= NOW]
+PUBLISHED = [p for p in SCHED if p["publish_at"] <= EFFECTIVE]
 PUBLISHED.sort(key=lambda p: p["publish_at"], reverse=True)
 
 def mini_md(text):
