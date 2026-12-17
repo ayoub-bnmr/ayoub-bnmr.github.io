@@ -64,8 +64,10 @@ def ad_slot(slot, seed=""):
             parts.append('<div class="ad" data-net="%s">%s</div>' % (esc(net.get("name", "")), code))
     house = ads.get("house") or []
     if house:
-        key = hashlib.md5((seed + "|" + slot).encode("utf-8")).hexdigest()
-        h = house[int(key[:8], 16) % len(house)]
+        order = ["top", "post-top", "post-bottom", "home-bottom"]
+        base = int(hashlib.md5(seed.encode("utf-8")).hexdigest()[:8], 16)
+        offset = order.index(slot) if slot in order else 0
+        h = house[(base + offset) % len(house)]
         parts.append(
             '<div class="ad house" data-net="house">'
             '<span class="ad-label">From our shop</span>'
@@ -129,7 +131,7 @@ if lead:
                         fmt_date(p["publish_at"]), esc(p.get("excerpt", "")), p["slug"]))
 if rest:
     home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
-home_body.append(ad_slot("home-bottom", "home"))
+home_body.append(ad_slot("home-bottom", "home-bottom"))
 write("index.html", page(SITE_NAME + " — " + TAGLINE,
                          TAGLINE + ". Daily posts on security, hardware, AI and practical how-tos.",
                          "\n".join(home_body), BASE + "/"))
