@@ -1,3 +1,29 @@
 {
- "networks": []
+ "networks": [],
+ "house": [
+  {
+   "id": "automations",
+   "kicker": "From our shop",
+   "headline": "12 ready-made automations for Google Sheets and AI",
+   "body": "Invoices, backups, weekly digests and stock alerts. Built on free tools, set up once.",
+   "cta": "Get the pack \u2014 $19",
+   "url": "https://payhip.com/b/w3WM7"
+  },
+  {
+   "id": "playbook",
+   "kicker": "From our shop",
+   "headline": "The Dark Psychology Playbook",
+   "body": "How to read people, spot manipulation and stop being controlled. Ebook, 5.99 USD.",
+   "cta": "Read it \u2014 $5.99",
+   "url": "https://payhip.com/b/BkOq2"
+  },
+  {
+   "id": "apps",
+   "kicker": "From our shop",
+   "headline": "Three free web apps that work offline",
+   "body": "Unit converter, password generator, JSON formatter and more. Nothing to install.",
+   "cta": "Open the apps",
+   "url": "https://ayoub-apps.surge.sh/"
+  }
+ ]
 }

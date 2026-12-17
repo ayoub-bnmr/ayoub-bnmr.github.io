@@ -43,8 +43,18 @@ main.wrap{padding:28px 20px 56px}
 .post li{margin-bottom:8px}
 .related{margin-top:44px;border-top:1px solid var(--line);padding-top:24px}
 .related h2{font-size:20px;margin:0 0 16px}
-.ad-wrap{margin:26px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);text-align:center;min-height:90px}
-.ad-wrap .ad{margin:6px 0}
+.ad-wrap{margin:26px 0}
+.ad{position:relative;border-radius:12px;overflow:hidden}
+.house{background:linear-gradient(135deg,#0f172a 0%,#124e4a 100%);border:1px solid #1e3a4f}
+.house-inner{display:flex;align-items:center;gap:18px;padding:20px;text-decoration:none}
+.house-inner:hover{text-decoration:none;opacity:.96}
+.house-copy{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+.house-kicker{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#5eead4}
+.house-headline{font-size:17px;font-weight:700;line-height:1.3;color:#fff}
+.house-body{font-size:13.5px;color:#cbd5e1;line-height:1.5}
+.house-cta{flex:0 0 auto;background:#14b8a6;color:#04211f;font-weight:700;font-size:14px;padding:10px 16px;border-radius:8px;white-space:nowrap}
+.ad-label{position:absolute;top:8px;right:12px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#7c8ca3}
+@media(max-width:600px){.house-inner{flex-direction:column;align-items:flex-start;padding:18px 16px}.house-cta{width:100%;text-align:center;box-sizing:border-box}}
 .list{padding-left:18px}
 .list li{margin-bottom:10px}
 h2.date{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 10px}

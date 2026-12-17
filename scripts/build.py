@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site builder for the tech blog. Reads data/*.json and writes HTML."""
-import json, os, html, datetime, pathlib, re
+import json, os, html, datetime, pathlib, re, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -55,13 +55,30 @@ def mini_md(text):
             out.append("<p>%s</p>" % esc(" ".join(b.split())))
     return "\n".join(out)
 
-def ad_slot(slot):
-    """Return ad markup for a slot name, or an empty string if no network fills it."""
+def ad_slot(slot, seed=""):
+    """Ad markup for a slot: network code if configured, plus a house ad for our own products."""
     parts = []
     for net in ads.get("networks", []):
         code = (net.get("slots") or {}).get(slot)
         if code:
             parts.append('<div class="ad" data-net="%s">%s</div>' % (esc(net.get("name", "")), code))
+    house = ads.get("house") or []
+    if house:
+        key = hashlib.md5((seed + "|" + slot).encode("utf-8")).hexdigest()
+        h = house[int(key[:8], 16) % len(house)]
+        parts.append(
+            '<div class="ad house" data-net="house">'
+            '<span class="ad-label">From our shop</span>'
+            '<a class="house-inner" href="%s" rel="noopener">'
+            '<span class="house-copy">'
+            '<span class="house-kicker">%s</span>'
+            '<span class="house-headline">%s</span>'
+            '<span class="house-body">%s</span>'
+            '</span>'
+            '<span class="house-cta">%s</span>'
+            '</a></div>'
+            % (esc(h["url"]), esc(h["kicker"]), esc(h["headline"]), esc(h["body"]), esc(h["cta"]))
+        )
     if not parts:
         return ""
     return '<div class="ad-wrap">%s</div>' % "".join(parts)
@@ -102,7 +119,7 @@ def write(rel, content):
 lead = PUBLISHED[:1]
 rest = PUBLISHED[1:13]
 home_body = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' % (esc(SITE_NAME), esc(TAGLINE))]
-home_body.append(ad_slot("top"))
+home_body.append(ad_slot("top", "home"))
 if lead:
     p = lead[0]
     home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="960" height="540"></a>'
@@ -112,7 +129,7 @@ if lead:
                         fmt_date(p["publish_at"]), esc(p.get("excerpt", "")), p["slug"]))
 if rest:
     home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
-home_body.append(ad_slot("home-bottom"))
+home_body.append(ad_slot("home-bottom", "home"))
 write("index.html", page(SITE_NAME + " — " + TAGLINE,
                          TAGLINE + ". Daily posts on security, hardware, AI and practical how-tos.",
                          "\n".join(home_body), BASE + "/"))
@@ -125,9 +142,9 @@ for p in PUBLISHED:
             '<h1>%s</h1>' % esc(p["title"]),
             '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
             '<img class="hero" src="/images/%s.jpg" alt="%s" width="960" height="540">' % (p["slug"], esc(p["title"])),
-            ad_slot("post-top"),
+            ad_slot("post-top", p["slug"]),
             mini_md(p["body"]),
-            ad_slot("post-bottom"),
+            ad_slot("post-bottom", p["slug"]),
             '</article>']
     if related:
         body.append('<section class="related"><h2>More in %s</h2><div class="grid">%s</div></section>'
