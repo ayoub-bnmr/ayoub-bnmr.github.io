@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Static site builder for the tech blog. Reads data/*.json and writes HTML."""
+import json, os, html, datetime, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+
+def load(name, default):
+    p = DATA / name
+    if not p.exists():
+        return default
+    return json.loads(p.read_text(encoding="utf-8"))
+
+site = load("site.json", {})
+posts = load("posts.json", [])
+ads = load("ads.json", {})
+
+SITE_NAME = site.get("name", "Ayoub Bnmr Tech")
+TAGLINE = site.get("tagline", "Practical technology, explained simply")
+BASE = site.get("base_url", "https://ayoub-bnmr.github.io").rstrip("/")
+CONTACT = site.get("contact_email", "")
+CADENCE = int(site.get("posts_per_day", 10))
+START = datetime.datetime.fromisoformat(site.get("start_at", "2026-12-17T08:00:00+00:00"))
+NOW = datetime.datetime.now(datetime.timezone.utc)
+STEP = datetime.timedelta(minutes=1440.0 / max(CADENCE, 1))
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+def fmt_date(dt):
+    return dt.strftime("%B %-d, %Y") if os.name != "nt" else dt.strftime("%B %d, %Y")
+
+def schedule():
+    out = []
+    for i, p in enumerate(posts):
+        p = dict(p)
+        p["publish_at"] = START + STEP * i
+        out.append(p)
+    return out
+
+SCHED = schedule()
+PUBLISHED = [p for p in SCHED if p["publish_at"] <= NOW]
+PUBLISHED.sort(key=lambda p: p["publish_at"], reverse=True)
+
+def mini_md(text):
+    blocks = [b.strip() for b in text.strip().split("\n\n") if b.strip()]
+    out = []
+    for b in blocks:
+        if b.startswith("## "):
+            out.append("<h2>%s</h2>" % esc(b[3:].strip()))
+        elif b.startswith("- "):
+            items = [esc(l[2:].strip()) for l in b.split("\n") if l.startswith("- ")]
+            out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % i for i in items))
+        else:
+            out.append("<p>%s</p>" % esc(" ".join(b.split())))
+    return "\n".join(out)
+
+def ad_slot(slot):
+    """Return ad markup for a slot name, or an empty string if no network fills it."""
+    parts = []
+    for net in ads.get("networks", []):
+        code = (net.get("slots") or {}).get(slot)
+        if code:
+            parts.append('<div class="ad" data-net="%s">%s</div>' % (esc(net.get("name", "")), code))
+    if not parts:
+        return ""
+    return '<div class="ad-wrap">%s</div>' % "".join(parts)
+
+CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8") if (ROOT / "assets" / "style.css").exists() else ""
+
+def page(title, desc, body, canonical=None, extra_head=""):
+    nav = ('<header class="site"><div class="wrap"><a class="brand" href="/">%s</a>'
+           '<nav><a href="/">Home</a><a href="/archive.html">Archive</a>'
+           '<a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>'
+           '</div></header>') % esc(SITE_NAME)
+    foot = ('<footer class="site"><div class="wrap"><p>&copy; %d %s. All rights reserved.</p>'
+            '<p class="small"><a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a>'
+            ' &middot; <a href="/contact.html">Contact</a></p></div></footer>') % (NOW.year, esc(SITE_NAME))
+    can = ('<link rel="canonical" href="%s">' % esc(canonical)) if canonical else ""
+    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n"
+            "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
+            "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/feed.xml\">\n"
+            "%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
+            ) % (esc(title), esc(desc), can, esc(SITE_NAME), extra_head, nav, body, foot)
+
+def card(p):
+    return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="640" height="360"></a>'
+            '<div class="card-body"><span class="cat">%s</span>'
+            '<h3><a href="/post/%s.html">%s</a></h3>'
+            '<p class="meta">%s</p><p>%s</p></div></article>'
+            ) % (p["slug"], p["slug"], esc(p["title"]), esc(p["category"]),
+                 p["slug"], esc(p["title"]), fmt_date(p["publish_at"]), esc(p.get("excerpt", "")))
+
+def write(rel, content):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+# ---- home ----
+lead = PUBLISHED[:1]
+rest = PUBLISHED[1:13]
+home_body = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' % (esc(SITE_NAME), esc(TAGLINE))]
+home_body.append(ad_slot("top"))
+if lead:
+    p = lead[0]
+    home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="960" height="540"></a>'
+                     '<div class="lead-body"><span class="cat">%s</span><h2><a href="/post/%s.html">%s</a></h2>'
+                     '<p class="meta">%s</p><p>%s</p><p><a class="more" href="/post/%s.html">Read the article &rarr;</a></p></div></article>'
+                     % (p["slug"], p["slug"], esc(p["title"]), esc(p["category"]), p["slug"], esc(p["title"]),
+                        fmt_date(p["publish_at"]), esc(p.get("excerpt", "")), p["slug"]))
+if rest:
+    home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
+home_body.append(ad_slot("home-bottom"))
+write("index.html", page(SITE_NAME + " — " + TAGLINE,
+                         TAGLINE + ". Daily posts on security, hardware, AI and practical how-tos.",
+                         "\n".join(home_body), BASE + "/"))
+
+# ---- posts ----
+for p in PUBLISHED:
+    related = [q for q in PUBLISHED if q["category"] == p["category"] and q["slug"] != p["slug"]][:3]
+    body = ['<article class="post">',
+            '<span class="cat">%s</span>' % esc(p["category"]),
+            '<h1>%s</h1>' % esc(p["title"]),
+            '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
+            '<img class="hero" src="/images/%s.jpg" alt="%s" width="960" height="540">' % (p["slug"], esc(p["title"])),
+            ad_slot("post-top"),
+            mini_md(p["body"]),
+            ad_slot("post-bottom"),
+            '</article>']
+    if related:
+        body.append('<section class="related"><h2>More in %s</h2><div class="grid">%s</div></section>'
+                    % (esc(p["category"]), "".join(card(q) for q in related)))
+    desc = p.get("excerpt", "")[:155]
+    write("post/%s.html" % p["slug"], page(p["title"] + " — " + SITE_NAME, desc, "\n".join(body),
+                                            BASE + "/post/%s.html" % p["slug"]))
+
+# ---- archive ----
+by_date = {}
+for p in PUBLISHED:
+    by_date.setdefault(fmt_date(p["publish_at"]), []).append(p)
+arch = ['<h1>Archive</h1>', '<p class="tagline">%d posts published so far.</p>' % len(PUBLISHED)]
+for d, ps in by_date.items():
+    arch.append('<h2 class="date">%s</h2><ul class="list">' % esc(d))
+    for p in ps:
+        arch.append('<li><a href="/post/%s.html">%s</a> <span class="cat">%s</span></li>'
+                    % (p["slug"], esc(p["title"]), esc(p["category"])))
+    arch.append("</ul>")
+write("archive.html", page("Archive — " + SITE_NAME, "Every article published on " + SITE_NAME, "\n".join(arch), BASE + "/archive.html"))
+
+# ---- categories ----
+cats = {}
+for p in PUBLISHED:
+    cats.setdefault(p["category"], []).append(p)
+for c, ps in cats.items():
+    cslug = re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
+    body = ['<h1>%s</h1>' % esc(c), '<div class="grid">%s</div>' % "".join(card(p) for p in ps)]
+    write("category/%s.html" % cslug, page(c + " — " + SITE_NAME, "Articles about " + c, "\n".join(body)))
+
+# ---- static pages ----
+about = mini_md(site.get("about_md", ""))
+write("about.html", page("About — " + SITE_NAME, "About " + SITE_NAME, "<h1>About</h1>\n" + about, BASE + "/about.html"))
+privacy = mini_md(site.get("privacy_md", ""))
+write("privacy.html", page("Privacy Policy — " + SITE_NAME, "Privacy policy for " + SITE_NAME,
+                           "<h1>Privacy Policy</h1>\n" + privacy, BASE + "/privacy.html"))
+contact = mini_md(site.get("contact_md", ""))
+write("contact.html", page("Contact — " + SITE_NAME, "Contact " + SITE_NAME, "<h1>Contact</h1>\n" + contact, BASE + "/contact.html"))
+write("404.html", page("Page not found — " + SITE_NAME, "Page not found",
+                       '<h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page</a>.</p>'))
+
+# ---- sitemap, feed, robots ----
+urls = [BASE + "/", BASE + "/archive.html", BASE + "/about.html", BASE + "/privacy.html", BASE + "/contact.html"]
+urls += [BASE + "/post/%s.html" % p["slug"] for p in PUBLISHED]
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    sm.append("<url><loc>%s</loc></url>" % esc(u))
+sm.append("</urlset>")
+write("sitemap.xml", "\n".join(sm))
+write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
+
+items = []
+for p in PUBLISHED[:30]:
+    items.append("<item><title>%s</title><link>%s/post/%s.html</link><guid>%s/post/%s.html</guid>"
+                 "<pubDate>%s</pubDate><description>%s</description></item>"
+                 % (esc(p["title"]), BASE, p["slug"], BASE, p["slug"],
+                    p["publish_at"].strftime("%a, %d %b %Y %H:%M:%S +0000"), esc(p.get("excerpt", ""))))
+write("feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>%s</title>'
+                  '<link>%s</link><description>%s</description>%s</channel></rss>\n'
+                  % (esc(SITE_NAME), BASE, esc(TAGLINE), "".join(items)))
+
+# ---- ads.txt ----
+lines = []
+for net in ads.get("networks", []):
+    for line in net.get("ads_txt", []) or []:
+        lines.append(line)
+write("ads.txt", "\n".join(lines) + ("\n" if lines else ""))
+
+print("built: %d published of %d queued; next post %s" % (
+    len(PUBLISHED), len(SCHED),
+    (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))
