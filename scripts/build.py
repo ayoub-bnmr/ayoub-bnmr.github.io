@@ -73,13 +73,12 @@ def ad_slot(slot, seed=""):
             '<span class="ad-label">From our shop</span>'
             '<a class="house-inner" href="%s" rel="noopener">'
             '<span class="house-copy">'
-            '<span class="house-kicker">%s</span>'
             '<span class="house-headline">%s</span>'
             '<span class="house-body">%s</span>'
             '</span>'
             '<span class="house-cta">%s</span>'
             '</a></div>'
-            % (esc(h["url"]), esc(h["kicker"]), esc(h["headline"]), esc(h["body"]), esc(h["cta"]))
+            % (esc(h["url"]), esc(h["headline"]), esc(h["body"]), esc(h["cta"]))
         )
     if not parts:
         return ""
