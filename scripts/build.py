@@ -101,7 +101,7 @@ def ad_slot(slot, seed=""):
 
 CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8") if (ROOT / "assets" / "style.css").exists() else ""
 
-def page(title, desc, body, canonical=None, extra_head=""):
+def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="website", jsonld=None):
     nav = ('<header class="site"><div class="wrap"><a class="brand" href="/">%s</a>'
            '<nav><a href="/">Home</a><a href="/archive.html">Archive</a>'
            '<a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>'
@@ -110,13 +110,35 @@ def page(title, desc, body, canonical=None, extra_head=""):
             '<p class="small"><a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a>'
             ' &middot; <a href="/contact.html">Contact</a></p></div></footer>') % (NOW.year, esc(SITE_NAME))
     can = ('<link rel="canonical" href="%s">' % esc(canonical)) if canonical else ""
+    img = image or (BASE + "/images/share-default.jpg")
+    social = (
+        '<meta property="og:site_name" content="%s">\n'
+        '<meta property="og:type" content="%s">\n'
+        '<meta property="og:title" content="%s">\n'
+        '<meta property="og:description" content="%s">\n'
+        '<meta property="og:image" content="%s">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        '%s'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+        '<meta name="twitter:title" content="%s">\n'
+        '<meta name="twitter:description" content="%s">\n'
+        '<meta name="twitter:image" content="%s">\n'
+        '<meta name="author" content="%s">\n'
+        % (esc(SITE_NAME), esc(og_type), esc(title), esc(desc), esc(img),
+           ('<meta property="og:url" content="%s">\n' % esc(canonical)) if canonical else "",
+           esc(title), esc(desc), esc(img), esc(site.get("author", "Ayoub Bnmr")))
+    )
+    ld = ""
+    if jsonld:
+        ld = '<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n"
+            "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s"
             "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
             "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/feed.xml\">\n"
             "%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
-            ) % (esc(title), esc(desc), can, esc(SITE_NAME), extra_head, nav, body, foot)
+            ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, nav, body, foot)
 
 def card(p):
     return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="640" height="360"></a>'
@@ -146,9 +168,12 @@ if lead:
 if rest:
     home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
 home_body.append(ad_slot("home-bottom", "home-bottom"))
+home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
+           "url": BASE + "/", "description": TAGLINE,
+           "publisher": {"@type": "Organization", "name": SITE_NAME}}
 write("index.html", page(SITE_NAME + " — " + TAGLINE,
                          TAGLINE + ". Daily posts on security, hardware, AI and practical how-tos.",
-                         "\n".join(home_body), BASE + "/"))
+                         "\n".join(home_body), BASE + "/", jsonld=home_ld))
 
 # ---- posts ----
 for p in PUBLISHED:
@@ -167,8 +192,18 @@ for p in PUBLISHED:
         body.append('<section class="related"><h2>More in %s</h2><div class="grid">%s</div></section>'
                     % (esc(p["category"]), "".join(card(q) for q in related)))
     desc = p.get("excerpt", "")[:155]
+    ld = {"@context": "https://schema.org", "@type": "TechArticle",
+          "headline": p["title"], "description": desc,
+          "image": [BASE + "/images/%s.jpg" % p["slug"]],
+          "datePublished": p["publish_at"].isoformat(),
+          "dateModified": p["publish_at"].isoformat(),
+          "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr")},
+          "publisher": {"@type": "Organization", "name": SITE_NAME},
+          "mainEntityOfPage": BASE + "/post/%s.html" % p["slug"]}
     write("post/%s.html" % p["slug"], page(p["title"] + " — " + SITE_NAME, desc, "\n".join(body),
-                                            BASE + "/post/%s.html" % p["slug"]))
+                                            BASE + "/post/%s.html" % p["slug"],
+                                            image=BASE + "/images/%s.jpg" % p["slug"],
+                                            og_type="article", jsonld=ld))
 
 # ---- archive ----
 by_date = {}
