@@ -85,7 +85,7 @@ def ad_slot(slot, seed=""):
     for net in ads.get("networks", []):
         code = (net.get("slots") or {}).get(slot)
         if code:
-            parts.append('<div class="ad" data-net="%s">%s</div>' % (esc(net.get("name", "")), code))
+            parts.append('<div class="ad" data-net="%s" data-slot="%s">%s</div>' % (esc(net.get("name", "")), esc(slot), code))
     house = ads.get("house") or []
     if house:
         order = ["top", "post-top", "post-bottom", "home-bottom"]
