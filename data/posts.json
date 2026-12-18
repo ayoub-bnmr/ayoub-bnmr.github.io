@@ -644,5 +644,89 @@
    "security"
   ],
   "query": "dark web scan what it means"
+ },
+ {
+  "slug": "ai-chat-privacy",
+  "title": "Using AI Chatbots Without Giving Away Your Data",
+  "excerpt": "Chatbots keep your conversations by default. The settings that change that, and the things you should never paste in, whatever the setting says.",
+  "category": "AI",
+  "sections": [
+   "ai",
+   "security"
+  ],
+  "query": "chatgpt privacy settings",
+  "image": "ai-chat-privacy.jpg",
+  "body": "An AI chatbot is a service that reads everything you send it. That sounds obvious, and it is easy to forget: people paste contracts, medical letters, source code and customer lists into a chat box because the box feels like a notepad. It is not a notepad. It is a server.\n\nThe useful question is not whether the company can see your chat. It is what happens to it afterwards, and what you can switch off.\n\n## What the settings actually control\n\nMost assistants now separate two things: whether your conversation can be used to improve the model, and how long the conversation is kept.\n\n- Training. Every major assistant offers a switch to keep your chats out of model training. Find it in the account settings, not the chat window. Turning it off does not delete what you already sent.\n- History. Chats are stored so you can return to them. Some tools offer temporary or incognito chats that are not saved and are not used for training; that is the mode to use for anything sensitive.\n- Business accounts. If you use a work account, the terms are different, and usually better: the provider acts as a processor, training is off by default, and retention is set by your organisation. If your employer offers one, use it instead of your personal account for work.\n\n## What never belongs in a chat box\n\n- Passwords, API keys, card numbers, one-time codes. No assistant needs them to help you.\n- Other people's personal data: customer records, patient notes, student lists. You may be allowed to hold that data; you are usually not allowed to hand it to a third party.\n- Confidential documents under an agreement. A privacy switch does not override a contract.\n- Anything you would not put in an email to a stranger.\n\n## The practical habit\n\nBefore you paste, replace the sensitive part. Ask about \"a 40-line Python function that reads a CSV\" rather than pasting the function with the connection string in it. Ask about a contract clause by describing the clause.\n\nIf you have already pasted something you should not have, rotate the secret. Deleting the chat does not un-send it, and the model provider's deletion is not instant or provable from your side.\n\n## Check the switches today\n\nFive minutes in the settings of the assistant you actually use: turn training off, learn where the temporary chat lives, and check whether your account is personal or business. Then keep the rule that matters: the tool is for the shape of a problem, not for the secrets inside it.",
+  "product": null
+ },
+ {
+  "slug": "ai-subscription-or-api",
+  "title": "Free Chatbot, Paid Chatbot or API: What You Are Buying",
+  "excerpt": "The three ways to pay for AI do different jobs. A guide to choosing without paying twice.",
+  "category": "AI",
+  "sections": [
+   "ai",
+   "business"
+  ],
+  "query": "chatgpt plus worth it",
+  "image": "ai-subscription-or-api.jpg",
+  "body": "There are three ways to get access to a large AI model, and they are not interchangeable: the free tier, the paid subscription, and the API that developers call from their own software. Most people pay for the wrong one.\n\n## The free tier\n\nFree access gets you the current model with limits: a number of messages in a window, slower answers at busy times, and usually no access to the newest features for a while. For occasional questions, drafting an email, summarising a document or explaining a concept, it is enough. The limits become annoying only when you are working in long sessions or on long files.\n\n## The subscription\n\nA paid plan buys three things: more messages, the newest models first, and the extra tools bundled with them (file and image handling, longer context, sometimes a code sandbox or web access). If you use the assistant for hours most days, the subscription is the cheapest way to get that, and it is a fixed monthly cost you can see.\n\nAsk yourself one question before paying: did I hit the free limits in the last two weeks, more than twice? If the answer is no, the subscription is buying comfort, not capacity.\n\n## The API\n\nThe API is not a product. It is a metered connection sold to software, priced per unit of text in and out. It is dramatically cheaper per message than a subscription and dramatically easier to turn into an unexpected bill, because nothing stops you at a limit.\n\nThe API makes sense when you are building something: a script that processes a folder of documents, a tool inside your own app, an automation that runs every night. It does not make sense for chatting, because you would have to build the chat window first.\n\n## What people get wrong\n\n- Paying for a subscription and an API for the same job. Choose one route.\n- Buying a subscription for a single big task, such as summarising a book once. A month is fine; set a reminder to cancel.\n- Assuming the paid plan gives better answers. It usually gives the same answers, faster, with fewer interruptions, and with the newest model before the free tier gets it.\n- Forgetting that student, education and team pricing exist and are often half the personal price.\n\n## The rule that works\n\nStart free. Move to the subscription the month the free limits actually block your work. Move to the API only when you are writing code that calls it, and set a spending cap on the account before you run anything in a loop.",
+  "product": null
+ },
+ {
+  "slug": "on-device-ai-phones",
+  "title": "The AI Already Running on Your Phone",
+  "excerpt": "Some AI features run on the handset, not in a data centre. What that changes for privacy, speed and battery.",
+  "category": "AI",
+  "sections": [
+   "ai",
+   "phones"
+  ],
+  "query": "on device ai phone",
+  "image": "on-device-ai-phones.jpg",
+  "body": "When a phone advertises AI, it is usually describing two very different things. Some features send your request to a data centre and wait for an answer. Others run a small model on the handset itself. The difference matters for privacy, for speed, and for your battery.\n\n## What runs on the device\n\n- Keyboard prediction and autocorrect.\n- Text selection actions: summarise this paragraph, rewrite this sentence, translate this line.\n- Photo tools: object removal, subject cutouts, some portrait relighting.\n- Voice transcription in the recorder app, on recent flagships.\n- Call screening and live voicemail transcripts.\n\n## What usually goes to a server\n\n- Anything that needs a large model: long document analysis, complex image generation, coding help.\n- Web-connected answers, because the phone has to fetch the page anyway.\n- Most \"assistant\" conversations, unless the phone explicitly says the model is on-device.\n\n## Why the difference matters\n\nOn-device processing means the data does not leave the phone. For a transcript of a private conversation or a photo of a document, that is a real privacy gain, and it is the kind of claim worth checking in the feature's own description rather than the marketing page.\n\nSpeed is the second gain: a small model on the handset answers in a fraction of a second, with no network round trip. The trade is capability. An on-device model is good at rewriting a sentence and bad at reasoning about a long contract.\n\nThe third effect is battery and heat. Running a model locally uses the same chip that games use. A phone that gets warm and loses ten percent of its charge during a long transcription session is doing real work, not misbehaving.\n\n## How to tell which one you are using\n\n- Turn on aeroplane mode and try the feature. If it still works, the model is on the device.\n- Read the feature's settings screen. On-device features usually say so, because it is a selling point.\n- Check the app's data use in the system settings: a feature that sends megabytes per request is talking to a server.\n\n## What to do with this\n\nUse the on-device features for anything private: transcripts, personal photos, drafts of messages. Keep the server-side assistant for work where the request is not sensitive. And when a phone maker promises AI, ask the aeroplane-mode question before you believe the privacy framing.",
+  "product": null
+ },
+ {
+  "slug": "new-phone-transfer",
+  "title": "Moving to a New Phone Without Losing Anything",
+  "excerpt": "The order to do it in, what the transfer tools miss, and the two things that are still lost most often.",
+  "category": "How-to",
+  "sections": [
+   "phones",
+   "howto"
+  ],
+  "query": "how to transfer data to new phone",
+  "image": "new-phone-transfer.jpg",
+  "body": "Moving phones is a fifteen-minute job that goes wrong in the same three places every time. Do it in this order and nothing important is left behind.\n\n## Before you touch the new phone\n\n1. Back up the old one completely. On iPhone, an iCloud backup plus a local backup to a computer if you have the space. On Android, check that Google backup is on and note which apps are excluded from it.\n2. Write down the accounts you are signed into, especially the two-factor app. If your second factor lives on the phone you are replacing, set up the new phone as a factor before you wipe the old one.\n3. Note the authenticator apps. Most let you export or transfer, and most people discover this too late.\n4. Photograph anything that is only on the phone: a screenshot of a chat, a saved boarding pass, a note in a local-only app.\n\n## The transfer itself\n\nBoth platforms now offer a direct cable or wireless transfer that copies accounts, apps, photos, messages and most settings. Use it. It is faster and more complete than restoring from a backup, and it moves app data that a backup often skips.\n\nDo it on Wi-Fi with both phones plugged in. A transfer that dies at eighty percent is worse than starting over.\n\n## What the transfer tools still miss\n\n- Banking and payment apps, which deliberately refuse to migrate and must be re-enrolled. Have the cards and the phone number handy.\n- Two-factor authenticators, if they were not exported first.\n- Local-only notes and recordings in apps that do not use the system backup.\n- Saved Wi-Fi passwords on some Android skins.\n- Downloaded media inside apps: offline maps, podcasts, music caches. Re-download rather than copy.\n\n## After the move, before you wipe\n\nOpen the ten apps you actually use and check you are signed in. Send a message, take a photo, make a call, play a video with sound. Check that notifications arrive. Then check your bank app, your email and your authenticator, in that order.\n\nOnly then sign out of the old phone, remove it from your account's device list, and wipe it. Removing it from the account first is what stops the \"find my phone\" lock from making the wipe fail.\n\n## The two things people lose most\n\nPhotos that were only in a chat app's cache, and the second factor. Both are avoidable in five minutes of preparation, and neither is recoverable afterwards.",
+  "product": null
+ },
+ {
+  "slug": "phone-screen-repair",
+  "title": "A Cracked Phone Screen: Repair Shop, Kit or New Phone",
+  "excerpt": "What a screen repair actually costs in time and risk, and when the money is better spent elsewhere.",
+  "category": "Buying",
+  "sections": [
+   "phones",
+   "reviews"
+  ],
+  "query": "phone screen repair cost",
+  "image": "phone-screen-repair.jpg",
+  "body": "A cracked screen is the most common phone repair, and the most commonly overpaid. The decision is not complicated once you separate three things: what is broken, who can fix it, and what the phone is still worth.\n\n## First, find out what is actually broken\n\n- Glass only, with the image perfect and touch working: the cheapest repair, and often the one a shop will quote as a full screen.\n- Display damaged: lines, black patches, a bleeding gradient. The panel has to be replaced.\n- Touch or digitiser failing: the panel assembly again.\n- Frame bent: the phone may not sit flat, and a new screen on a bent frame cracks again.\n\nLook at the phone in a dark room with the screen on: black patches and pressure marks show up that you cannot see in daylight.\n\n## The three routes\n\n**The manufacturer or an authorised shop.** The most expensive and the safest: original parts, warranty intact, and a calibration step that keeps features like the proximity sensor and face unlock working. Worth it on a phone still under warranty or still worth several hundred.\n\n**An independent shop.** Cheaper, faster, and variable. Ask three questions: original or aftermarket panel, is the repair warranted, and do they transfer the existing screen's sensor array (on some models a new panel without the original sensor breaks face unlock). Get the answer in writing on the receipt.\n\n**A kit and your own hands.** Fine for a patient person with the right tools and a phone that is already out of warranty and not worth much. The failure mode is not the glass: it is the ribbon cable, the adhesive, or a screw in the wrong hole. If the phone holds data you cannot lose, do not practise on it.\n\n## When to stop repairing\n\nTwo numbers decide it. The repair cost, and what the same phone sells for used in working condition. If the repair is more than half the used value, the money is better spent on a replacement, because a repaired phone still has an old battery and a limited software life.\n\nAdd the software question: if the phone no longer receives security updates, a new screen buys you a device that will not be patched. That is usually the moment to replace rather than repair.\n\n## Before you hand it over\n\nBack it up, sign out of nothing until the repair is done, and ask them to test the front camera, the proximity sensor and the earpiece before you pay. Those are the parts a rushed repair breaks and the parts you notice a week later.",
+  "product": null
+ },
+ {
+  "slug": "esim-vs-physical-sim",
+  "title": "eSIM vs a Physical SIM: What Actually Changes",
+  "excerpt": "The tray is going away. What an eSIM changes for travel, for switching phones and for getting locked out.",
+  "category": "Networking",
+  "sections": [
+   "phones",
+   "internet"
+  ],
+  "query": "esim vs physical sim",
+  "image": "esim-vs-physical-sim.jpg",
+  "body": "An eSIM is a SIM that lives as a downloaded profile instead of a piece of plastic. The network works the same. What changes is everything around the edges: how you switch phones, how you travel, and what happens when the phone dies.\n\n## What an eSIM is good at\n\n- Travel. You can buy a data plan for a country before you land, without hunting for a shop, and keep your home number active for calls and codes at the same time.\n- More than one line. Most eSIM phones hold several profiles and run two at once, which is how people keep a work and a personal number in one handset.\n- No tray, no tool, no tiny card to lose.\n\n## What it is worse at\n\n- Moving to a new phone. A physical SIM moves in ten seconds. An eSIM profile has to be reissued by the carrier, and some carriers charge for that or make you visit a shop.\n- Carrier lock-in is subtly different. Deleting a profile does not cancel the line, and re-adding it may need the carrier's help.\n- If the phone breaks or is stolen abroad, you cannot put the SIM in another handset. That is the scenario to plan for before you travel.\n\n## The practical travel setup\n\nKeep your home line active in the phone for calls and one-time codes. Add a travel data eSIM for the country you are in, and set it as the data line while leaving your home line for voice and SMS. Turn off data roaming on the home line so you are not billed for a background sync.\n\nCheck one thing before buying: whether the travel plan gives you a local number or data only. Data only is normal and fine for maps and messaging apps; it will not receive SMS codes.\n\n## Before you switch phones\n\nFind out how your carrier reissues an eSIM, and whether it charges. Save the QR code or activation details somewhere other than the phone itself. If you rely on SMS codes for banking, make sure you can still receive them on the new device before you wipe the old one.\n\n## Do you need one\n\nIf you never travel and change phones rarely, a physical SIM is still simpler. If you travel, run two numbers, or buy phones often, the eSIM is the better tool, as long as you know the recovery path before you need it.",
+  "product": null
  }
 ]
