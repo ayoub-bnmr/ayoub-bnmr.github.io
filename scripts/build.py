@@ -14,6 +14,7 @@ def load(name, default):
 site = load("site.json", {})
 posts = load("posts.json", [])
 ads = load("ads.json", {})
+products = load("products.json", {})
 
 SITE_NAME = site.get("name", "Ayoub Bnmr Tech")
 TAGLINE = site.get("tagline", "Practical technology, explained simply")
@@ -57,6 +58,17 @@ def mini_md(text):
         else:
             out.append("<p>%s</p>" % esc(" ".join(b.split())))
     return "\n".join(out)
+
+
+def inline_product(p):
+    """A single relevant product link inside the article body, not a banner."""
+    key = p.get("product")
+    prod = products.get(key) if key else None
+    if not prod:
+        return ""
+    return ('<p class="product-link"><span class="pl-label">%s:</span> %s '
+            '<a href="%s" rel="noopener">%s &rarr;</a></p>'
+            % (esc(prod["label"]), esc(prod["text"]), esc(prod["url"]), esc(prod["cta"])))
 
 def ad_slot(slot, seed=""):
     """Ad markup for a slot: network code if configured, plus a house ad for our own products."""
@@ -147,6 +159,7 @@ for p in PUBLISHED:
             '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
             '<img class="hero" src="/images/%s.jpg" alt="%s" width="960" height="540">' % (p["slug"], esc(p["title"])),
             ad_slot("post-top", p["slug"]),
+            inline_product(p),
             mini_md(p["body"]),
             ad_slot("post-bottom", p["slug"]),
             '</article>']

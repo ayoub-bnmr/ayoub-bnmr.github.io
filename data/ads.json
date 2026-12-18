@@ -1,29 +1,15 @@
 {
- "networks": [],
- "house": [
+ "networks": [
   {
-   "id": "automations",
-   "kicker": "From our shop",
-   "headline": "12 ready-made automations for Google Sheets and AI",
-   "body": "Invoices, backups, weekly digests and stock alerts. Built on free tools, set up once.",
-   "cta": "Get the pack \u2014 $19",
-   "url": "https://payhip.com/b/w3WM7"
-  },
-  {
-   "id": "playbook",
-   "kicker": "From our shop",
-   "headline": "The Dark Psychology Playbook",
-   "body": "How to read people, spot manipulation and stop being controlled. Ebook, 5.99 USD.",
-   "cta": "Read it \u2014 $5.99",
-   "url": "https://payhip.com/b/BkOq2"
-  },
-  {
-   "id": "apps",
-   "kicker": "From our shop",
-   "headline": "Three free web apps that work offline",
-   "body": "Unit converter, password generator, JSON formatter and more. Nothing to install.",
-   "cta": "Open the apps",
-   "url": "https://ayoub-apps.surge.sh/"
+   "name": "Adsterra",
+   "slots": {
+    "top": "<script type=\"text/javascript\">\n  atOptions = { 'key' : '12f88a0e06facee5999c736a1d1bcb18', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };\n</script>\n<script type=\"text/javascript\" src=\"https://bauval.org/22/12f88a0e06facee5999c736a1d1bcb18\"></script>",
+    "post-top": "<script type=\"text/javascript\">\n  atOptions = { 'key' : 'ddde3016dc3adc570a036c7e71e20496', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };\n</script>\n<script type=\"text/javascript\" src=\"https://bauval.org/22/ddde3016dc3adc570a036c7e71e20496\"></script>",
+    "post-bottom": "<script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div>",
+    "home-bottom": "<script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div>"
+   },
+   "ads_txt": []
   }
- ]
+ ],
+ "house": []
 }

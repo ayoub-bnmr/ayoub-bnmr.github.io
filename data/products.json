@@ -1,0 +1,14 @@
+{
+ "automations": {
+  "label": "Tools mentioned",
+  "text": "The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts.",
+  "cta": "See the pack (19 USD)",
+  "url": "https://payhip.com/b/w3WM7"
+ },
+ "apps": {
+  "label": "Tools mentioned",
+  "text": "TechKit is a free offline web app with a password generator, unit converter, JSON formatter and subnet calculator. Nothing to install.",
+  "cta": "Open TechKit",
+  "url": "https://ayoub-apps.surge.sh/"
+ }
+}
