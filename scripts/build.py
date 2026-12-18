@@ -35,10 +35,17 @@ def fmt_date(dt):
     return dt.strftime("%B %-d, %Y") if os.name != "nt" else dt.strftime("%B %d, %Y")
 
 def schedule():
-    out = []
-    for i, p in enumerate(posts):
+    """Publish times: an explicit publish_at wins; the rest run on the cadence from START."""
+    out, slot = [], 0
+    for p in posts:
         p = dict(p)
-        p["publish_at"] = START + STEP * i
+        if p.get("publish_at"):
+            p["publish_at"] = datetime.datetime.fromisoformat(p["publish_at"])
+            if p["publish_at"].tzinfo is None:
+                p["publish_at"] = p["publish_at"].replace(tzinfo=datetime.timezone.utc)
+        else:
+            p["publish_at"] = START + STEP * slot
+            slot += 1
         out.append(p)
     return out
 
