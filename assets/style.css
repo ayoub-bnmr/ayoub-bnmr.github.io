@@ -127,3 +127,47 @@ html[dir="rtl"] .crumbs { flex-direction: row-reverse; }
   .secbar a { font-size: 13px; padding: 10px 12px; }
   .secgrid { grid-template-columns: 1fr; }
 }
+
+/* --- tablet --- */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .wrap { padding: 0 24px; }
+  header.site .wrap { height: 68px; }
+  header.site nav a { font-size: 16px; padding: 12px 14px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .secbar a { font-size: 15px; padding: 10px 14px; }
+  h1 { font-size: 34px; }
+  .seccard strong { font-size: 18px; }
+  .lead img { max-height: 380px; object-fit: cover; }
+}
+
+/* --- keyboard focus, everywhere --- */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid #ffd54a; outline-offset: 3px; border-radius: 8px;
+}
+
+/* --- TV mode: big screen, read from a sofa --- */
+body.tv { font-size: 22px; }
+body.tv .wrap { max-width: 1680px; padding: 0 48px; }
+body.tv header.site .wrap { height: 96px; }
+body.tv .brand { font-size: 34px; }
+body.tv nav a { font-size: 26px; padding: 16px 22px; }
+body.tv .secbar a { font-size: 24px; padding: 16px 24px; }
+body.tv h1 { font-size: 64px; line-height: 1.1; }
+body.tv .tagline { font-size: 28px; }
+body.tv h2, body.tv .strip-head { font-size: 40px; }
+body.tv .seccard { padding: 28px; border-radius: 20px; }
+body.tv .seccard strong { font-size: 32px; }
+body.tv .seccard span { font-size: 22px; line-height: 1.45; }
+body.tv .seccard em { font-size: 20px; padding: 4px 12px; }
+body.tv .tv-secs { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; }
+body.tv .grid { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
+body.tv .card h3 { font-size: 28px; }
+body.tv .card p, body.tv .card .meta { font-size: 20px; }
+body.tv a:focus-visible { outline: 6px solid #ffd54a; outline-offset: 6px; }
+body.tv footer.site { font-size: 20px; }
+body.tv .ad, body.tv .ad iframe { max-width: 100%; }
+@media (min-width: 1700px) {
+  body.tv { font-size: 26px; }
+  body.tv h1 { font-size: 76px; }
+  body.tv .seccard strong { font-size: 36px; }
+}

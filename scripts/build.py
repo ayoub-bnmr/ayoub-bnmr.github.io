@@ -149,7 +149,7 @@ def url_page(lang, name):
 
 
 def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="website",
-         jsonld=None, lang="en", alts=None, noindex=False):
+         jsonld=None, lang="en", alts=None, noindex=False, body_class=""):
     u = lui(lang)
     rtl = lang == "ar"
     sec_nav = "".join('<a href="%s">%s</a>' % (url_sec(lang, s), esc(sec_label(lang, s))) for s in SECTIONS)
@@ -164,6 +164,7 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             '<p class="small"><a href="%s">%s</a> &middot; <a href="%s">%s</a>'
             ' &middot; <a href="%s">%s</a></p>'
             '<p class="langs">%s</p>'
+            '<p class="small"><a href="/tv/">TV mode</a> &mdash; big screen layout</p>'
             '<p class="small">%s: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a>'
             ' &mdash; football scores, tables and match reports.</p></div></footer>'
             ) % (NOW.year, esc(SITE_NAME), esc(u["topics"]), " &middot; ".join(
@@ -208,9 +209,10 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s%s"
             "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
             "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"%sfeed.xml\">\n"
-            "%s%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
+            "%s%s</head>\n<body%s>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
             ) % (esc(lang), ' dir="rtl"' if rtl else "", robots, esc(title), esc(desc), can, social, hl, ld,
-                 esc(SITE_NAME), url_home(lang), extra_head, analytics, nav, body, foot)
+                 esc(SITE_NAME), url_home(lang), extra_head, analytics,
+                 (' class="%s"' % esc(body_class)) if body_class else "", nav, body, foot)
 
 
 def ptitle(t):
@@ -457,12 +459,33 @@ pick = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' %
 write("index.html", page(SITE_NAME, UI["en"]["picker_line"], "\n".join(pick), BASE + "/",
                          lang="en", alts=home_alts))
 
+# ---- TV mode: one big-screen page, crawlable ----
+_tv = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p>'
+       '<p class="tagline">Big-screen mode: arrow keys or a remote move between items, Enter opens.</p></section>'
+       % (esc(SITE_NAME), esc(UI["en"]["tagline"])),
+       '<h2 class="strip-head">%s</h2>' % esc(UI["en"]["sections"]),
+       '<section class="secgrid tv-secs">%s</section>' % "".join(
+           '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
+           % (url_sec("en", s2), esc(sec_label("en", s2)), esc(sec_desc("en", s2)),
+              len([a for a in ART["en"] if s2 in (a.get("sections") or [])])) for s2 in SECTIONS),
+       '<h2 class="strip-head">%s</h2>' % esc(UI["en"]["latest"]),
+       '<section class="grid">%s</section>' % "".join(card(a, "en") for a in ART["en"][:9]),
+       '<p class="small"><a href="/en/">%s</a> &middot; <a href="/en/archive/">%s</a></p>'
+       % (esc(UI["en"]["home"]), esc(UI["en"]["archive"]))]
+write("tv/index.html",
+      page("Ayoub Bnmr Tech on a TV screen", "Big-screen layout of " + SITE_NAME
+           + ": large type, large targets and arrow-key navigation for TV browsers.",
+           "\n".join(_tv), BASE + "/tv/", lang="en", body_class="tv",
+           extra_head='<script src="/assets/tv.js" defer></script>\n'))
+
 # ---- sitemaps ----
 for LANG in ALL_LANGS:
     urls = [BASE + url_home(LANG), BASE + url_page(LANG, "archive"),
             BASE + url_page(LANG, "about"), BASE + url_page(LANG, "privacy"), BASE + url_page(LANG, "contact")]
     urls += [BASE + url_sec(LANG, s) for s in SECTIONS if any(s in (a.get("sections") or []) for a in ART[LANG])]
     urls += [BASE + url_post(LANG, a["slug"]) for a in ART[LANG]]
+    if LANG == "en":
+        urls.append(BASE + "/tv/")
     lm = {BASE + url_post(LANG, a["slug"]): a["publish_at"].strftime("%Y-%m-%d") for a in ART[LANG]}
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
