@@ -100,7 +100,7 @@ footer.site p{margin:0 0 6px}
 
 /* --- sections, edition nav, language switcher --- */
 .secbar { background: #101c2c; border-top: 1px solid #1d2f45; }
-.secbar .wrap { display: flex; gap: 6px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
+.secbar .wrap { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding: 8px 16px; scrollbar-width: none; }
 .secbar .wrap::-webkit-scrollbar { display: none; }
 .secbar a { flex: 0 0 auto; color: #cfe0f0; text-decoration: none; font-size: 14px;
   padding: 8px 12px; border-radius: 999px; background: #17283c; white-space: nowrap; }
