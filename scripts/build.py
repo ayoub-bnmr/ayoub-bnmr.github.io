@@ -249,6 +249,13 @@ sm.append("</urlset>")
 write("sitemap.xml", "\n".join(sm))
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
 
+# IndexNow key file: proves domain ownership for the change ping in scripts/indexnow.py
+_iq = ROOT / "data" / "indexnow.key"
+if _iq.exists():
+    _k = _iq.read_text().strip()
+    write(_k + ".txt", _k)
+
+
 items = []
 for p in PUBLISHED[:30]:
     items.append("<item><title>%s</title><link>%s/post/%s.html</link><guid>%s/post/%s.html</guid>"
