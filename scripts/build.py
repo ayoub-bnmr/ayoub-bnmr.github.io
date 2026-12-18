@@ -153,6 +153,12 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             "%s%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
             ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, analytics, nav, body, foot)
 
+def ptitle(t):
+    """Title tag: keep it inside ~62 chars so Google does not cut it; drop the brand suffix when it would."""
+    full = t + " \u2014 " + SITE_NAME
+    return full if len(full) <= 62 else t
+
+
 def catslug(cat):
     return re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
 
@@ -235,7 +241,7 @@ for p in PUBLISHED:
               {"@type": "ListItem", "position": 2, "name": p["category"],
                "item": BASE + "/category/%s.html" % catslug(p["category"])},
               {"@type": "ListItem", "position": 3, "name": p["title"]}]}]
-    write("post/%s.html" % p["slug"], page(p["title"] + " — " + SITE_NAME, desc, "\n".join(body),
+    write("post/%s.html" % p["slug"], page(ptitle(p["title"]), desc, "\n".join(body),
                                             BASE + "/post/%s.html" % p["slug"],
                                             image=BASE + "/images/%s.jpg" % p["slug"],
                                             og_type="article", jsonld=ld))
@@ -270,7 +276,7 @@ for c, ps in cats.items():
                  {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                  {"@type": "ListItem", "position": 2, "name": c}]}]
     write("category/%s.html" % cslug,
-          page(c + " — " + SITE_NAME, "Articles about " + c, "\n".join(body),
+          page(ptitle(c), "Articles about " + c, "\n".join(body),
                BASE + "/category/%s.html" % cslug, jsonld=clist))
 
 # ---- static pages ----
