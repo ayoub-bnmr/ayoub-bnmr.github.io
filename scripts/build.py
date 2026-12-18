@@ -140,11 +140,11 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
            esc(title), esc(desc), esc(img), esc(site.get("author", "Ayoub Bnmr")))
     )
     analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
-    ld = ""
-    if jsonld:
-        ld = '<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False)
+    lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
+    ld = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in lds)
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+            "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n"
             "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s"
             "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
             "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/feed.xml\">\n"
@@ -160,7 +160,7 @@ def chip(cat):
 
 
 def card(p):
-    return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="640" height="360"></a>'
+    return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="800" height="450"></a>'
             '<div class="card-body">%s'
             '<h3><a href="/post/%s.html">%s</a></h3>'
             '<p class="meta">%s</p><p>%s</p></div></article>'
@@ -179,7 +179,7 @@ home_body = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></sectio
 home_body.append(ad_slot("top", "home"))
 if lead:
     p = lead[0]
-    home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="960" height="540"></a>'
+    home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high"></a>'
                      '<div class="lead-body">%s<h2><a href="/post/%s.html">%s</a></h2>'
                      '<p class="meta">%s</p><p>%s</p><p><a class="more" href="/post/%s.html">Read the article &rarr;</a></p></div></article>'
                      % (p["slug"], p["slug"], esc(p["title"]), chip(p["category"]), p["slug"], esc(p["title"]),
@@ -197,28 +197,42 @@ write("index.html", page(SITE_NAME + " — " + TAGLINE,
 # ---- posts ----
 for p in PUBLISHED:
     related = [q for q in PUBLISHED if q["category"] == p["category"] and q["slug"] != p["slug"]][:3]
+    _next_link = ('<p class="inlink">Related reading: <a href="/post/%s.html">%s</a></p>'
+                  % (related[0]["slug"], esc(related[0]["title"]))) if related else ""
     body = ['<article class="post">',
             chip(p["category"]),
             '<h1>%s</h1>' % esc(p["title"]),
             '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
-            '<img class="hero" src="/images/%s.jpg" alt="%s" width="960" height="540">' % (p["slug"], esc(p["title"])),
+            '<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">' % (p["slug"], esc(p["title"])),
             ad_slot("post-top", p["slug"]),
             inline_product(p),
             mini_md(p["body"]),
+            _next_link,
             ad_slot("post-bottom", p["slug"]),
             '</article>']
     if related:
         body.append('<section class="related"><h2>More in %s</h2><div class="grid">%s</div></section>'
                     % (esc(p["category"]), "".join(card(q) for q in related)))
     desc = p.get("excerpt", "")[:155]
-    ld = {"@context": "https://schema.org", "@type": "TechArticle",
-          "headline": p["title"], "description": desc,
-          "image": [BASE + "/images/%s.jpg" % p["slug"]],
-          "datePublished": p["publish_at"].isoformat(),
-          "dateModified": p["publish_at"].isoformat(),
-          "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr")},
-          "publisher": {"@type": "Organization", "name": SITE_NAME},
-          "mainEntityOfPage": BASE + "/post/%s.html" % p["slug"]}
+    curl = BASE + "/post/%s.html" % p["slug"]
+    ld = [{"@context": "https://schema.org", "@type": "TechArticle",
+           "headline": p["title"][:110], "description": desc,
+           "image": [BASE + "/images/%s.jpg" % p["slug"]],
+           "datePublished": p["publish_at"].isoformat(),
+           "dateModified": p["publish_at"].isoformat(),
+           "inLanguage": "en",
+           "articleSection": p["category"],
+           "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr"),
+                      "url": BASE + "/about.html"},
+           "publisher": {"@type": "Organization", "name": SITE_NAME,
+                         "logo": {"@type": "ImageObject", "url": BASE + "/images/share-default.jpg"}},
+           "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + "/"},
+           "mainEntityOfPage": {"@type": "WebPage", "@id": curl}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+              {"@type": "ListItem", "position": 2, "name": p["category"],
+               "item": BASE + "/category/%s.html" % catslug(p["category"])},
+              {"@type": "ListItem", "position": 3, "name": p["title"]}]}]
     write("post/%s.html" % p["slug"], page(p["title"] + " — " + SITE_NAME, desc, "\n".join(body),
                                             BASE + "/post/%s.html" % p["slug"],
                                             image=BASE + "/images/%s.jpg" % p["slug"],
@@ -244,7 +258,18 @@ for p in PUBLISHED:
 for c, ps in cats.items():
     cslug = re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
     body = ['<h1>%s</h1>' % esc(c), '<div class="grid">%s</div>' % "".join(card(p) for p in ps)]
-    write("category/%s.html" % cslug, page(c + " — " + SITE_NAME, "Articles about " + c, "\n".join(body)))
+    clist = [{"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": c, "url": BASE + "/category/%s.html" % cslug,
+              "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + "/"},
+              "mainEntity": {"@type": "ItemList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "url": BASE + "/post/%s.html" % q["slug"],
+                   "name": q["title"]} for i, q in enumerate(ps[:20])]}},
+             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                 {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                 {"@type": "ListItem", "position": 2, "name": c}]}]
+    write("category/%s.html" % cslug,
+          page(c + " — " + SITE_NAME, "Articles about " + c, "\n".join(body),
+               BASE + "/category/%s.html" % cslug, jsonld=clist))
 
 # ---- static pages ----
 about = mini_md(site.get("about_md", ""))
@@ -262,8 +287,11 @@ urls = [BASE + "/", BASE + "/archive.html", BASE + "/about.html", BASE + "/priva
 urls += [BASE + "/post/%s.html" % p["slug"] for p in PUBLISHED]
 urls += [BASE + "/category/%s.html" % catslug(c) for c in sorted({p["category"] for p in PUBLISHED})]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+_lm = {BASE + "/post/%s.html" % p["slug"]: p["publish_at"].strftime("%Y-%m-%d") for p in PUBLISHED}
+_lm[BASE + "/"] = PUBLISHED[0]["publish_at"].strftime("%Y-%m-%d") if PUBLISHED else ""
 for u in urls:
-    sm.append("<url><loc>%s</loc></url>" % esc(u))
+    d = _lm.get(u)
+    sm.append("<url><loc>%s</loc>%s</url>" % (esc(u), ("<lastmod>%s</lastmod>" % d) if d else ""))
 sm.append("</urlset>")
 write("sitemap.xml", "\n".join(sm))
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
