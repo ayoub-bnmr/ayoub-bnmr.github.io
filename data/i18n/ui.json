@@ -1,0 +1,548 @@
+{
+ "languages": [
+  "en",
+  "ar",
+  "fr",
+  "es",
+  "de",
+  "it",
+  "pt",
+  "tr"
+ ],
+ "ui": {
+  "en": {
+   "name": "English",
+   "home": "Home",
+   "sections": "Sections",
+   "latest": "Latest",
+   "read": "Read the article",
+   "more_in": "More in",
+   "related": "Related reading",
+   "archive": "Archive",
+   "about": "About",
+   "privacy": "Privacy",
+   "contact": "Contact",
+   "topics": "Topics",
+   "also": "Also from us",
+   "by": "By",
+   "sofar": "posts published so far",
+   "empty": "Nothing here yet. This section is being filled.",
+   "picker_title": "Choose your edition",
+   "picker_line": "Technology and AI, in your language.",
+   "tagline": "Practical technology, explained simply",
+   "about_md": "## About\n\nAyoub Bnmr Tech publishes practical technology writing every day: security and privacy, phones, computers, artificial intelligence, the internet and the business of tech. Every article is written to answer one question properly, with the checks and the trade-offs that matter.",
+   "privacy_md": "## Privacy\n\nThis site does not ask you to register and does not build profiles of readers. It counts visits with a cookie-less analytics script that records the page and the referrer, not who you are. Advertising is served by third-party networks which may set their own cookies under their own policies; we do not control those. Contact us if you want a page removed or corrected.",
+   "contact_md": "## Contact\n\nWrite to us with corrections, questions or a story you think we should cover. We read everything and we correct errors in the article itself."
+  },
+  "ar": {
+   "name": "العربية",
+   "home": "الرئيسية",
+   "sections": "الأقسام",
+   "latest": "الأحدث",
+   "read": "اقرأ المقال",
+   "more_in": "المزيد في",
+   "related": "اقرأ أيضاً",
+   "archive": "الأرشيف",
+   "about": "عن الموقع",
+   "privacy": "الخصوصية",
+   "contact": "اتصل بنا",
+   "topics": "المواضيع",
+   "also": "أيضاً منّا",
+   "by": "بقلم",
+   "sofar": "مقالاً منشوراً حتى الآن",
+   "empty": "لا يوجد شيء هنا بعد. هذا القسم قيد التعبئة.",
+   "picker_title": "اختر نسختك",
+   "picker_line": "التقنية والذكاء الاصطناعي بلغتك.",
+   "tagline": "التقنية ببساطة، وبالعربية",
+   "about_md": "## عن الموقع\n\nينشر Ayoub Bnmr Tech كل يوم مقالات تقنية عملية: الأمن والخصوصية، الهواتف، الحواسيب، الذكاء الاصطناعي، الإنترنت، واقتصاد التقنية. كل مقال يجيب عن سؤال واحد بدقة، مع الفحوصات والمقايضات التي تهم فعلاً.",
+   "privacy_md": "## الخصوصية\n\nهذا الموقع لا يطلب منك التسجيل ولا يبني ملفات عن القراء. يعدّ الزيارات بسكربت تحليلات لا يستخدم الكوكيز ويسجل الصفحة والمصدر، لا هويتك. الإعلانات تقدمها شبكات خارجية قد تضع كوكيز خاصة بها وفق سياساتها، ولا نتحكم فيها. راسلنا إذا أردت حذف صفحة أو تصحيحها.",
+   "contact_md": "## اتصل بنا\n\nراسلنا بالتصحيحات أو الأسئلة أو الموضوعات التي ترى أننا يجب أن نغطيها. نقرأ كل شيء ونصحح الأخطاء في المقال نفسه."
+  },
+  "fr": {
+   "name": "Français",
+   "home": "Accueil",
+   "sections": "Rubriques",
+   "latest": "À la une",
+   "read": "Lire l'article",
+   "more_in": "Plus dans",
+   "related": "À lire aussi",
+   "archive": "Archives",
+   "about": "À propos",
+   "privacy": "Confidentialité",
+   "contact": "Contact",
+   "topics": "Sujets",
+   "also": "Aussi chez nous",
+   "by": "Par",
+   "sofar": "articles publiés à ce jour",
+   "empty": "Rien ici pour l'instant. Cette rubrique se remplit.",
+   "picker_title": "Choisissez votre édition",
+   "picker_line": "La technologie et l'IA, dans votre langue.",
+   "tagline": "La technologie expliquée simplement",
+   "about_md": "## À propos\n\nAyoub Bnmr Tech publie chaque jour des articles de technologie pratique : sécurité et vie privée, téléphones, ordinateurs, intelligence artificielle, internet et économie de la tech. Chaque article répond sérieusement à une seule question, avec les vérifications et les compromis qui comptent.",
+   "privacy_md": "## Confidentialité\n\nCe site ne demande aucune inscription et ne construit pas de profils de lecteurs. Les visites sont comptées par un script d'analyse sans cookies qui enregistre la page et la provenance, pas votre identité. La publicité est servie par des réseaux tiers qui peuvent poser leurs propres cookies selon leurs règles ; nous n'en avons pas le contrôle. Écrivez-nous pour faire retirer ou corriger une page.",
+   "contact_md": "## Contact\n\nÉcrivez-nous pour une correction, une question ou un sujet à couvrir. Nous lisons tout et nous corrigeons les erreurs dans l'article lui-même."
+  },
+  "es": {
+   "name": "Español",
+   "home": "Inicio",
+   "sections": "Secciones",
+   "latest": "Últimas",
+   "read": "Leer el artículo",
+   "more_in": "Más en",
+   "related": "Lee también",
+   "archive": "Archivo",
+   "about": "Acerca de",
+   "privacy": "Privacidad",
+   "contact": "Contacto",
+   "topics": "Temas",
+   "also": "También nuestro",
+   "by": "Por",
+   "sofar": "artículos publicados hasta hoy",
+   "empty": "Aquí todavía no hay nada. Estamos llenando esta sección.",
+   "picker_title": "Elige tu edición",
+   "picker_line": "Tecnología e IA, en tu idioma.",
+   "tagline": "Tecnología práctica, explicada con claridad",
+   "about_md": "## Acerca de\n\nAyoub Bnmr Tech publica cada día artículos de tecnología práctica: seguridad y privacidad, teléfonos, ordenadores, inteligencia artificial, internet y el negocio de la tecnología. Cada artículo responde bien a una sola pregunta, con las comprobaciones y los compromisos que importan.",
+   "privacy_md": "## Privacidad\n\nEste sitio no pide registro y no crea perfiles de lectores. Las visitas se cuentan con un script de analítica sin cookies que registra la página y la procedencia, no quién eres. La publicidad la sirven redes externas que pueden usar sus propias cookies según sus políticas; no las controlamos. Escríbenos para retirar o corregir una página.",
+   "contact_md": "## Contacto\n\nEscríbenos con correcciones, preguntas o un tema que creas que debemos cubrir. Leemos todo y corregimos los errores en el propio artículo."
+  },
+  "de": {
+   "name": "Deutsch",
+   "home": "Start",
+   "sections": "Rubriken",
+   "latest": "Aktuell",
+   "read": "Artikel lesen",
+   "more_in": "Mehr aus",
+   "related": "Auch lesen",
+   "archive": "Archiv",
+   "about": "Über uns",
+   "privacy": "Datenschutz",
+   "contact": "Kontakt",
+   "topics": "Themen",
+   "also": "Auch von uns",
+   "by": "Von",
+   "sofar": "bisher veröffentlichte Artikel",
+   "empty": "Hier ist noch nichts. Dieser Bereich wird gefüllt.",
+   "picker_title": "Wählen Sie Ihre Ausgabe",
+   "picker_line": "Technik und KI in Ihrer Sprache.",
+   "tagline": "Technik verständlich erklärt",
+   "about_md": "## Über uns\n\nAyoub Bnmr Tech veröffentlicht jeden Tag praxisnahe Technikbeiträge: Sicherheit und Datenschutz, Smartphones, Computer, künstliche Intelligenz, Internet und Tech-Wirtschaft. Jeder Artikel beantwortet eine Frage gründlich, mit den Prüfungen und Abwägungen, auf die es ankommt.",
+   "privacy_md": "## Datenschutz\n\nDiese Seite verlangt keine Anmeldung und legt keine Leserprofile an. Besuche werden mit einem cookie-losen Analyseskript gezählt, das Seite und Herkunft erfasst, nicht Ihre Identität. Werbung liefern externe Netzwerke, die nach eigenen Regeln eigene Cookies setzen können; darauf haben wir keinen Einfluss. Schreiben Sie uns, wenn eine Seite entfernt oder korrigiert werden soll.",
+   "contact_md": "## Kontakt\n\nSchreiben Sie uns mit Korrekturen, Fragen oder Themenvorschlägen. Wir lesen alles und korrigieren Fehler im Artikel selbst."
+  },
+  "it": {
+   "name": "Italiano",
+   "home": "Home",
+   "sections": "Sezioni",
+   "latest": "Ultimi",
+   "read": "Leggi l'articolo",
+   "more_in": "Altro in",
+   "related": "Leggi anche",
+   "archive": "Archivio",
+   "about": "Chi siamo",
+   "privacy": "Privacy",
+   "contact": "Contatti",
+   "topics": "Argomenti",
+   "also": "Anche nostro",
+   "by": "Di",
+   "sofar": "articoli pubblicati finora",
+   "empty": "Qui non c'è ancora nulla. Sezione in preparazione.",
+   "picker_title": "Scegli la tua edizione",
+   "picker_line": "Tecnologia e IA, nella tua lingua.",
+   "tagline": "La tecnologia spiegata semplice",
+   "about_md": "## Chi siamo\n\nAyoub Bnmr Tech pubblica ogni giorno articoli di tecnologia pratica: sicurezza e privacy, telefoni, computer, intelligenza artificiale, internet ed economia della tecnologia. Ogni articolo risponde bene a una sola domanda, con i controlli e i compromessi che contano.",
+   "privacy_md": "## Privacy\n\nQuesto sito non chiede registrazione e non crea profili dei lettori. Le visite sono contate con uno script di analisi senza cookie che registra la pagina e la provenienza, non chi sei. La pubblicità è servita da reti esterne che possono impostare propri cookie secondo le loro regole; non le controlliamo. Scrivici per rimuovere o correggere una pagina.",
+   "contact_md": "## Contatti\n\nScrivici per correzioni, domande o un argomento da coprire. Leggiamo tutto e correggiamo gli errori nell'articolo stesso."
+  },
+  "pt": {
+   "name": "Português",
+   "home": "Início",
+   "sections": "Seções",
+   "latest": "Últimas",
+   "read": "Ler o artigo",
+   "more_in": "Mais em",
+   "related": "Leia também",
+   "archive": "Arquivo",
+   "about": "Sobre",
+   "privacy": "Privacidade",
+   "contact": "Contato",
+   "topics": "Tópicos",
+   "also": "Também nosso",
+   "by": "Por",
+   "sofar": "artigos publicados até agora",
+   "empty": "Ainda não há nada aqui. Esta seção está sendo preenchida.",
+   "picker_title": "Escolha a sua edição",
+   "picker_line": "Tecnologia e IA, no seu idioma.",
+   "tagline": "Tecnologia prática, explicada com clareza",
+   "about_md": "## Sobre\n\nAyoub Bnmr Tech publica todos os dias artigos de tecnologia prática: segurança e privacidade, celulares, computadores, inteligência artificial, internet e o negócio da tecnologia. Cada artigo responde bem a uma única pergunta, com as verificações e as trocas que importam.",
+   "privacy_md": "## Privacidade\n\nEste site não pede cadastro e não cria perfis de leitores. As visitas são contadas por um script de análise sem cookies que registra a página e a origem, não quem você é. A publicidade é servida por redes externas que podem usar cookies próprios segundo as suas regras; não controlamos isso. Escreva para remover ou corrigir uma página.",
+   "contact_md": "## Contato\n\nEscreva com correções, perguntas ou um assunto que devemos cobrir. Lemos tudo e corrigimos os erros no próprio artigo."
+  },
+  "tr": {
+   "name": "Türkçe",
+   "home": "Ana sayfa",
+   "sections": "Bölümler",
+   "latest": "Son eklenenler",
+   "read": "Yazıyı oku",
+   "more_in": "Daha fazla",
+   "related": "Şunu da okuyun",
+   "archive": "Arşiv",
+   "about": "Hakkında",
+   "privacy": "Gizlilik",
+   "contact": "İletişim",
+   "topics": "Konular",
+   "also": "Bizden",
+   "by": "Yazan",
+   "sofar": "yayımlanmış yazı",
+   "empty": "Burada henüz bir şey yok. Bu bölüm dolduruluyor.",
+   "picker_title": "Sürümünüzü seçin",
+   "picker_line": "Teknoloji ve yapay zekâ, kendi dilinizde.",
+   "tagline": "Teknoloji, sade biçimde anlatıldı",
+   "about_md": "## Hakkında\n\nAyoub Bnmr Tech her gün pratik teknoloji yazıları yayımlar: güvenlik ve gizlilik, telefonlar, bilgisayarlar, yapay zekâ, internet ve teknoloji ekonomisi. Her yazı tek bir soruyu hakkıyla yanıtlar; önemli olan kontrolleri ve ödünleşimleri verir.",
+   "privacy_md": "## Gizlilik\n\nBu site kayıt istemez ve okuyucu profili oluşturmaz. Ziyaretler çerez kullanmayan bir analiz betiğiyle sayılır; sayfa ve kaynak kaydedilir, kim olduğunuz değil. Reklamlar kendi kurallarıyla çerez koyabilen dış ağlar tarafından sunulur; bunları kontrol etmiyoruz. Bir sayfanın kaldırılması veya düzeltilmesi için yazın.",
+   "contact_md": "## İletişim\n\nDüzeltme, soru veya ele almamız gerektiğini düşündüğünüz bir konu için yazın. Hepsini okuyoruz ve hataları yazının kendisinde düzeltiyoruz."
+  }
+ },
+ "sections": {
+  "ai": {
+   "en": [
+    "Artificial Intelligence",
+    "Models, tools and the practical side of AI."
+   ],
+   "ar": [
+    "الذكاء الاصطناعي",
+    "النماذج والأدوات والجانب العملي للذكاء الاصطناعي."
+   ],
+   "fr": [
+    "Intelligence artificielle",
+    "Modèles, outils et usage concret de l'IA."
+   ],
+   "es": [
+    "Inteligencia artificial",
+    "Modelos, herramientas y el lado práctico de la IA."
+   ],
+   "de": [
+    "Künstliche Intelligenz",
+    "Modelle, Werkzeuge und die Praxis der KI."
+   ],
+   "it": [
+    "Intelligenza artificiale",
+    "Modelli, strumenti e il lato pratico dell'IA."
+   ],
+   "pt": [
+    "Inteligência artificial",
+    "Modelos, ferramentas e o lado prático da IA."
+   ],
+   "tr": [
+    "Yapay zekâ",
+    "Modeller, araçlar ve yapay zekânın pratik yanı."
+   ]
+  },
+  "phones": {
+   "en": [
+    "Phones",
+    "Buying, fixing and getting more out of a phone."
+   ],
+   "ar": [
+    "الهواتف",
+    "الشراء والإصلاح والاستفادة أكثر من الهاتف."
+   ],
+   "fr": [
+    "Téléphones",
+    "Acheter, réparer et mieux utiliser son téléphone."
+   ],
+   "es": [
+    "Teléfonos",
+    "Comprar, reparar y sacar más partido al móvil."
+   ],
+   "de": [
+    "Smartphones",
+    "Kaufen, reparieren und mehr aus dem Gerät holen."
+   ],
+   "it": [
+    "Telefoni",
+    "Comprare, riparare e usare meglio il telefono."
+   ],
+   "pt": [
+    "Celulares",
+    "Comprar, consertar e usar melhor o celular."
+   ],
+   "tr": [
+    "Telefonlar",
+    "Telefon almak, onarmak ve daha iyi kullanmak."
+   ]
+  },
+  "apps": {
+   "en": [
+    "Apps",
+    "Software you install, and what it does behind your back."
+   ],
+   "ar": [
+    "التطبيقات",
+    "البرامج التي تثبتها وما تفعله من خلفك."
+   ],
+   "fr": [
+    "Applications",
+    "Les logiciels que vous installez et ce qu'ils font dans votre dos."
+   ],
+   "es": [
+    "Aplicaciones",
+    "El software que instalas y lo que hace a tus espaldas."
+   ],
+   "de": [
+    "Apps",
+    "Software, die Sie installieren, und was sie im Hintergrund tun."
+   ],
+   "it": [
+    "App",
+    "I programmi che installi e quello che fanno alle tue spalle."
+   ],
+   "pt": [
+    "Aplicativos",
+    "O software que você instala e o que ele faz pelas suas costas."
+   ],
+   "tr": [
+    "Uygulamalar",
+    "Kurduğunuz yazılımlar ve arkanızdan yaptıkları."
+   ]
+  },
+  "computers": {
+   "en": [
+    "Computers & Hardware",
+    "Laptops, desktops, drives and the parts inside them."
+   ],
+   "ar": [
+    "الحواسيب والعتاد",
+    "الحواسيب المحمولة والمكتبية والأقراص ومكوناتها."
+   ],
+   "fr": [
+    "Ordinateurs et matériel",
+    "Portables, tours, disques et composants."
+   ],
+   "es": [
+    "Ordenadores y hardware",
+    "Portátiles, sobremesas, discos y componentes."
+   ],
+   "de": [
+    "Computer und Hardware",
+    "Notebooks, Rechner, Laufwerke und Bauteile."
+   ],
+   "it": [
+    "Computer e hardware",
+    "Portatili, desktop, dischi e componenti."
+   ],
+   "pt": [
+    "Computadores e hardware",
+    "Notebooks, desktops, discos e componentes."
+   ],
+   "tr": [
+    "Bilgisayarlar ve donanım",
+    "Dizüstü, masaüstü, diskler ve bileşenler."
+   ]
+  },
+  "security": {
+   "en": [
+    "Security & Privacy",
+    "What attacks look like and the settings that stop them."
+   ],
+   "ar": [
+    "الأمن والخصوصية",
+    "كيف تبدو الهجمات والإعدادات التي توقفها."
+   ],
+   "fr": [
+    "Sécurité et vie privée",
+    "À quoi ressemblent les attaques et les réglages qui les arrêtent."
+   ],
+   "es": [
+    "Seguridad y privacidad",
+    "Cómo son los ataques y los ajustes que los frenan."
+   ],
+   "de": [
+    "Sicherheit und Datenschutz",
+    "Wie Angriffe aussehen und welche Einstellungen helfen."
+   ],
+   "it": [
+    "Sicurezza e privacy",
+    "Come sono fatti gli attacchi e le impostazioni che li fermano."
+   ],
+   "pt": [
+    "Segurança e privacidade",
+    "Como são os ataques e os ajustes que os barram."
+   ],
+   "tr": [
+    "Güvenlik ve gizlilik",
+    "Saldırılar nasıl görünür ve hangi ayarlar durdurur."
+   ]
+  },
+  "internet": {
+   "en": [
+    "Internet & Social",
+    "Networks, platforms, and how they treat your traffic."
+   ],
+   "ar": [
+    "الإنترنت والشبكات الاجتماعية",
+    "الشبكات والمنصات وكيف تتعامل مع بياناتك."
+   ],
+   "fr": [
+    "Internet et réseaux sociaux",
+    "Réseaux, plateformes et ce qu'elles font de votre trafic."
+   ],
+   "es": [
+    "Internet y redes sociales",
+    "Redes, plataformas y qué hacen con tu tráfico."
+   ],
+   "de": [
+    "Internet und soziale Netze",
+    "Netze, Plattformen und was sie mit Ihrem Verkehr tun."
+   ],
+   "it": [
+    "Internet e social",
+    "Reti, piattaforme e cosa fanno del tuo traffico."
+   ],
+   "pt": [
+    "Internet e redes sociais",
+    "Redes, plataformas e o que fazem com o seu tráfego."
+   ],
+   "tr": [
+    "İnternet ve sosyal medya",
+    "Ağlar, platformlar ve trafiğinize ne yaptıkları."
+   ]
+  },
+  "gadgets": {
+   "en": [
+    "Gadgets",
+    "Small devices that earn their place, and the ones that don't."
+   ],
+   "ar": [
+    "الأجهزة",
+    "أجهزة صغيرة تستحق مكانها، وأخرى لا."
+   ],
+   "fr": [
+    "Gadgets",
+    "Les petits appareils qui méritent leur place, et les autres."
+   ],
+   "es": [
+    "Gadgets",
+    "Aparatos pequeños que se ganan su sitio, y los que no."
+   ],
+   "de": [
+    "Gadgets",
+    "Kleine Geräte, die ihren Platz verdienen, und die anderen."
+   ],
+   "it": [
+    "Gadget",
+    "Piccoli dispositivi che si guadagnano il posto, e gli altri."
+   ],
+   "pt": [
+    "Gadgets",
+    "Aparelhos pequenos que merecem o lugar, e os que não."
+   ],
+   "tr": [
+    "Gadget'lar",
+    "Yerini hak eden küçük cihazlar ve etmeyenler."
+   ]
+  },
+  "howto": {
+   "en": [
+    "How-tos & Guides",
+    "Step by step, tested on real devices."
+   ],
+   "ar": [
+    "الشروحات والأدلة",
+    "خطوة بخطوة، مجرّبة على أجهزة حقيقية."
+   ],
+   "fr": [
+    "Tutoriels et guides",
+    "Pas à pas, testés sur de vrais appareils."
+   ],
+   "es": [
+    "Guías y tutoriales",
+    "Paso a paso, probado en equipos reales."
+   ],
+   "de": [
+    "Anleitungen",
+    "Schritt für Schritt, an echten Geräten geprüft."
+   ],
+   "it": [
+    "Guide e tutorial",
+    "Passo dopo passo, provati su dispositivi reali."
+   ],
+   "pt": [
+    "Guias e tutoriais",
+    "Passo a passo, testado em aparelhos reais."
+   ],
+   "tr": [
+    "Nasıl yapılır ve rehberler",
+    "Adım adım, gerçek cihazlarda denendi."
+   ]
+  },
+  "reviews": {
+   "en": [
+    "Reviews & Comparisons",
+    "What is worth buying, and what to buy instead."
+   ],
+   "ar": [
+    "المراجعات والمقارنات",
+    "ما يستحق الشراء، وما تشتريه بدلاً منه."
+   ],
+   "fr": [
+    "Tests et comparatifs",
+    "Ce qui vaut l'achat, et quoi acheter à la place."
+   ],
+   "es": [
+    "Análisis y comparativas",
+    "Qué merece la compra y qué comprar en su lugar."
+   ],
+   "de": [
+    "Tests und Vergleiche",
+    "Was sich lohnt und was stattdessen."
+   ],
+   "it": [
+    "Recensioni e confronti",
+    "Cosa vale l'acquisto e cosa comprare invece."
+   ],
+   "pt": [
+    "Análises e comparações",
+    "O que vale a compra e o que comprar no lugar."
+   ],
+   "tr": [
+    "İncelemeler ve karşılaştırmalar",
+    "Neye değer, yerine ne alınır."
+   ]
+  },
+  "business": {
+   "en": [
+    "Business of Tech",
+    "Who makes money, how, and what it costs the rest of us."
+   ],
+   "ar": [
+    "اقتصاد التقنية",
+    "من يربح، وكيف، وبأي ثمن علينا."
+   ],
+   "fr": [
+    "L'économie de la tech",
+    "Qui gagne de l'argent, comment, et à quel prix pour nous."
+   ],
+   "es": [
+    "El negocio de la tecnología",
+    "Quién gana dinero, cómo y a qué precio para nosotros."
+   ],
+   "de": [
+    "Tech-Wirtschaft",
+    "Wer verdient, wie, und was es uns kostet."
+   ],
+   "it": [
+    "Economia della tecnologia",
+    "Chi guadagna, come e a che prezzo per noi."
+   ],
+   "pt": [
+    "O negócio da tecnologia",
+    "Quem ganha dinheiro, como e a que preço para nós."
+   ],
+   "tr": [
+    "Teknoloji ekonomisi",
+    "Kim kazanıyor, nasıl ve bize neye mal oluyor."
+   ]
+  }
+ }
+}

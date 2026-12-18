@@ -1,42 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://ayoub-bnmr.github.io/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/archive.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/about.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/privacy.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/contact.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/post/router-default-settings.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/smart-tv-privacy.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/printer-problems.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/cloud-storage-free-tiers.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/budget-laptop-guide.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/spot-fake-apps.html</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/usb-c-cables.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/what-vpn-does.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/free-software-alternatives.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/slow-windows-pc.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/smart-home-matter.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/raspberry-pi-uses.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/password-manager-basics.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/photo-backup-plan.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/ai-study-tools.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/what-dns-does.html</loc><lastmod>2026-12-17</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/gmail-storage-cleanup.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/mesh-wifi-guide.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/refurbished-laptop-checklist.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/spot-ai-generated-images.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/two-factor-authentication.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/android-storage-space.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/laptop-fan-noise.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/passkeys-explained.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/email-phishing-signs.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/post/phone-battery-health.html</loc><lastmod>2026-12-16</lastmod></url>
-<url><loc>https://ayoub-bnmr.github.io/category/ai.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/buying.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/hardware.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/how-to.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/networking.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/security.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/smart-home.html</loc></url>
-<url><loc>https://ayoub-bnmr.github.io/category/software.html</loc></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap><loc>https://ayoub-bnmr.github.io/sitemap-en.xml</loc></sitemap>
+</sitemapindex>

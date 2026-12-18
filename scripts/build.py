@@ -110,17 +110,69 @@ def ad_slot(slot, seed=""):
 
 CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8") if (ROOT / "assets" / "style.css").exists() else ""
 
-def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="website", jsonld=None):
-    nav = ('<header class="site"><div class="wrap"><a class="brand" href="/">%s</a>'
-           '<nav><a href="/">Home</a><a href="/archive.html">Archive</a>'
-           '<a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>'
-           '</div></header>') % esc(SITE_NAME)
+LANGUI = load("i18n/ui.json", {})
+LANGS = LANGUI.get("languages", ["en"])
+UI = LANGUI.get("ui", {})
+SEC_I18N = LANGUI.get("sections", {})
+SECTIONS = ["ai", "phones", "apps", "computers", "security", "internet", "gadgets", "howto", "reviews", "business"]
+LANG_NAMES = {l: UI.get(l, {}).get("name", l) for l in LANGS}
+
+
+def lui(lang):
+    return UI.get(lang) or UI["en"]
+
+
+def sec_label(lang, sec):
+    d = SEC_I18N.get(sec, {})
+    return (d.get(lang) or d.get("en") or (sec, ""))[0]
+
+
+def sec_desc(lang, sec):
+    d = SEC_I18N.get(sec, {})
+    return (d.get(lang) or d.get("en") or ("", ""))[1]
+
+
+def url_home(lang):
+    return "/%s/" % lang
+
+
+def url_sec(lang, sec):
+    return "/%s/%s/" % (lang, sec)
+
+
+def url_post(lang, slug):
+    return "/%s/post/%s/" % (lang, slug)
+
+
+def url_page(lang, name):
+    return "/%s/%s/" % (lang, name)
+
+
+def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="website",
+         jsonld=None, lang="en", alts=None, noindex=False):
+    u = lui(lang)
+    rtl = lang == "ar"
+    sec_nav = "".join('<a href="%s">%s</a>' % (url_sec(lang, s), esc(sec_label(lang, s))) for s in SECTIONS)
+    nav = ('<header class="site"><div class="wrap"><a class="brand" href="%s">%s</a>'
+           '<nav><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a><a href="%s">%s</a></nav>'
+           '</div><div class="secbar"><div class="wrap">%s</div></div></header>'
+           ) % (url_home(lang), esc(SITE_NAME), url_home(lang), esc(u["home"]),
+                url_page(lang, "archive"), esc(u["archive"]), url_page(lang, "about"), esc(u["about"]),
+                url_page(lang, "contact"), esc(u["contact"]), sec_nav)
     foot = ('<footer class="site"><div class="wrap"><p>&copy; %d %s. All rights reserved.</p>'
-            '<p class="topics">Topics: %s</p>'
-            '<p class="small"><a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a>'
-            ' &middot; <a href="/contact.html">Contact</a></p>'
-            '<p class="small">Also from us: <a href="https://kooranow.surge.sh/">Koora Now</a>'
-            ' &mdash; football scores, tables and match reports.</p></div></footer>') % (NOW.year, esc(SITE_NAME), _topics())
+            '<p class="topics">%s: %s</p>'
+            '<p class="small"><a href="%s">%s</a> &middot; <a href="%s">%s</a>'
+            ' &middot; <a href="%s">%s</a></p>'
+            '<p class="langs">%s</p>'
+            '<p class="small">%s: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a>'
+            ' &mdash; football scores, tables and match reports.</p></div></footer>'
+            ) % (NOW.year, esc(SITE_NAME), esc(u["topics"]), " &middot; ".join(
+                '<a href="%s">%s</a>' % (url_sec(lang, s), esc(sec_label(lang, s))) for s in SECTIONS),
+                url_page(lang, "about"), esc(u["about"]), url_page(lang, "privacy"), esc(u["privacy"]),
+                url_page(lang, "contact"), esc(u["contact"]),
+                " &middot; ".join(('<strong>%s</strong>' % esc(LANG_NAMES[l])) if l == lang else
+                                  ('<a href="%s">%s</a>' % (url_home(l), esc(LANG_NAMES[l]))) for l in LANGS),
+                esc(u["also"]))
     can = ('<link rel="canonical" href="%s">' % esc(canonical)) if canonical else ""
     img = image or (BASE + "/images/share-default.jpg")
     social = (
@@ -131,30 +183,38 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
         '<meta property="og:image" content="%s">\n'
         '<meta property="og:image:width" content="1200">\n'
         '<meta property="og:image:height" content="630">\n'
+        '<meta property="og:locale" content="%s">\n'
         '%s'
         '<meta name="twitter:card" content="summary_large_image">\n'
         '<meta name="twitter:title" content="%s">\n'
         '<meta name="twitter:description" content="%s">\n'
         '<meta name="twitter:image" content="%s">\n'
         '<meta name="author" content="%s">\n'
-        % (esc(SITE_NAME), esc(og_type), esc(title), esc(desc), esc(img),
+        % (esc(SITE_NAME), esc(og_type), esc(title), esc(desc), esc(img), esc(lang),
            ('<meta property="og:url" content="%s">\n' % esc(canonical)) if canonical else "",
            esc(title), esc(desc), esc(img), esc(site.get("author", "Ayoub Bnmr")))
     )
+    hl = ""
+    if alts:
+        hl = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (esc(l), esc(alts[l])) for l in LANGS if l in alts)
+        if "en" in alts:
+            hl += '<link rel="alternate" hreflang="x-default" href="%s">\n' % esc(alts["en"])
     analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in lds)
-    return ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n"
-            "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s"
+    robots = '<meta name="robots" content="noindex,follow">\n' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">\n'
+    return ("<!doctype html>\n<html lang=\"%s\"%s>\n<head>\n<meta charset=\"utf-8\">\n"
+            "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n%s"
+            "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s%s"
             "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
-            "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/feed.xml\">\n"
+            "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"%sfeed.xml\">\n"
             "%s%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
-            ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, analytics, nav, body, foot)
+            ) % (esc(lang), ' dir="rtl"' if rtl else "", robots, esc(title), esc(desc), can, social, hl, ld,
+                 esc(SITE_NAME), url_home(lang), extra_head, analytics, nav, body, foot)
+
 
 def ptitle(t):
-    """Title tag: keep it inside ~62 chars so Google does not cut it; drop the brand suffix when it would."""
+    """Title tag: keep it inside ~62 chars; drop the brand suffix when it would be cut."""
     full = t + " \u2014 " + SITE_NAME
     return full if len(full) <= 62 else t
 
@@ -163,177 +223,303 @@ def catslug(cat):
     return re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
 
 
-def chip(cat):
-    return '<a class="cat" href="/category/%s.html">%s</a>' % (catslug(cat), esc(cat))
+def chip(cat, lang="en"):
+    sec = SEC_OF.get(cat)
+    if sec:
+        return '<a class="cat" href="%s">%s</a>' % (url_sec(lang, sec), esc(sec_label(lang, sec)))
+    return '<span class="cat">%s</span>' % esc(cat)
 
 
-def card(p):
-    return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="800" height="450"></a>'
+SEC_OF = {}
+
+
+def card(p, lang="en"):
+    return ('<article class="card"><a href="%s"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="800" height="450"></a>'
             '<div class="card-body">%s'
-            '<h3><a href="/post/%s.html">%s</a></h3>'
+            '<h3><a href="%s">%s</a></h3>'
             '<p class="meta">%s</p><p>%s</p></div></article>'
-            ) % (p["slug"], p["slug"], esc(p["title"]), chip(p["category"]),
-                 p["slug"], esc(p["title"]), fmt_date(p["publish_at"]), esc(p.get("excerpt", "")))
+            ) % (url_post(lang, p["slug"]), p["slug"], esc(p["title"]), chip(p.get("category", ""), lang),
+                 url_post(lang, p["slug"]), esc(p["title"]), fmt_date(p["publish_at"]), esc(p.get("excerpt", "")))
+
 
 def write(rel, content):
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
 
-# ---- home ----
-lead = PUBLISHED[:1]
-rest = PUBLISHED[1:13]
-home_body = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' % (esc(SITE_NAME), esc(TAGLINE))]
-home_body.append(ad_slot("top", "home"))
-if lead:
-    p = lead[0]
-    home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high"></a>'
-                     '<div class="lead-body">%s<h2><a href="/post/%s.html">%s</a></h2>'
-                     '<p class="meta">%s</p><p>%s</p><p><a class="more" href="/post/%s.html">Read the article &rarr;</a></p></div></article>'
-                     % (p["slug"], p["slug"], esc(p["title"]), chip(p["category"]), p["slug"], esc(p["title"]),
-                        fmt_date(p["publish_at"]), esc(p.get("excerpt", "")), p["slug"]))
-if rest:
-    home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
-home_body.append(ad_slot("home-bottom", "home-bottom"))
-home_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
-           "url": BASE + "/", "description": TAGLINE,
-           "publisher": {"@type": "Organization", "name": SITE_NAME}}
-write("index.html", page(SITE_NAME + " — " + TAGLINE,
-                         TAGLINE + ". Daily posts on security, hardware, AI and practical how-tos.",
-                         "\n".join(home_body), BASE + "/", jsonld=home_ld))
 
-# ---- posts ----
-for p in PUBLISHED:
-    related = [q for q in PUBLISHED if q["category"] == p["category"] and q["slug"] != p["slug"]][:3]
-    _next_link = ('<p class="inlink">Related reading: <a href="/post/%s.html">%s</a></p>'
-                  % (related[0]["slug"], esc(related[0]["title"]))) if related else ""
-    body = ['<article class="post">',
-            chip(p["category"]),
-            '<h1>%s</h1>' % esc(p["title"]),
-            '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
-            '<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">' % (p["slug"], esc(p["title"])),
-            ad_slot("post-top", p["slug"]),
-            inline_product(p),
-            mini_md(p["body"]),
-            _next_link,
-            ad_slot("post-bottom", p["slug"]),
-            '</article>']
-    if related:
-        body.append('<section class="related"><h2>More in %s</h2><div class="grid">%s</div></section>'
-                    % (esc(p["category"]), "".join(card(q) for q in related)))
-    desc = p.get("excerpt", "")[:155]
-    curl = BASE + "/post/%s.html" % p["slug"]
-    ld = [{"@context": "https://schema.org", "@type": "TechArticle",
-           "headline": p["title"][:110], "description": desc,
-           "image": [BASE + "/images/%s.jpg" % p["slug"]],
-           "datePublished": p["publish_at"].isoformat(),
-           "dateModified": p["publish_at"].isoformat(),
-           "inLanguage": "en",
-           "articleSection": p["category"],
-           "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr"),
-                      "url": BASE + "/about.html"},
-           "publisher": {"@type": "Organization", "name": SITE_NAME,
-                         "logo": {"@type": "ImageObject", "url": BASE + "/images/share-default.jpg"}},
-           "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + "/"},
-           "mainEntityOfPage": {"@type": "WebPage", "@id": curl}},
-          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-              {"@type": "ListItem", "position": 2, "name": p["category"],
-               "item": BASE + "/category/%s.html" % catslug(p["category"])},
-              {"@type": "ListItem", "position": 3, "name": p["title"]}]}]
-    write("post/%s.html" % p["slug"], page(ptitle(p["title"]), desc, "\n".join(body),
-                                            BASE + "/post/%s.html" % p["slug"],
-                                            image=BASE + "/images/%s.jpg" % p["slug"],
-                                            og_type="article", jsonld=ld))
+# ---- translations ----
+def load_lang(lang):
+    if lang == "en":
+        return None
+    f = DATA / "i18n" / lang / "articles.json"
+    if not f.exists():
+        return {}
+    return json.loads(f.read_text(encoding="utf-8"))
 
-# ---- archive ----
-by_date = {}
-for p in PUBLISHED:
-    by_date.setdefault(fmt_date(p["publish_at"]), []).append(p)
-arch = ['<h1>Archive</h1>', '<p class="tagline">%d posts published so far.</p>' % len(PUBLISHED)]
-for d, ps in by_date.items():
-    arch.append('<h2 class="date">%s</h2><ul class="list">' % esc(d))
-    for p in ps:
-        arch.append('<li><a href="/post/%s.html">%s</a> <span class="cat">%s</span></li>'
-                    % (p["slug"], esc(p["title"]), esc(p["category"])))
-    arch.append("</ul>")
-write("archive.html", page("Archive — " + SITE_NAME, "Every article published on " + SITE_NAME, "\n".join(arch), BASE + "/archive.html"))
 
-# ---- categories ----
-cats = {}
-for p in PUBLISHED:
-    cats.setdefault(p["category"], []).append(p)
-for c, ps in cats.items():
-    cslug = re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
-    body = ['<h1>%s</h1>' % esc(c), '<div class="grid">%s</div>' % "".join(card(p) for p in ps)]
-    clist = [{"@context": "https://schema.org", "@type": "CollectionPage",
-              "name": c, "url": BASE + "/category/%s.html" % cslug,
-              "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + "/"},
-              "mainEntity": {"@type": "ItemList", "itemListElement": [
-                  {"@type": "ListItem", "position": i + 1, "url": BASE + "/post/%s.html" % q["slug"],
-                   "name": q["title"]} for i, q in enumerate(ps[:20])]}},
-             {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                 {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-                 {"@type": "ListItem", "position": 2, "name": c}]}]
-    write("category/%s.html" % cslug,
-          page(ptitle(c), "Articles about " + c, "\n".join(body),
-               BASE + "/category/%s.html" % cslug, jsonld=clist))
+TRANS = {l: load_lang(l) for l in LANGS}
 
-# ---- static pages ----
-about = mini_md(site.get("about_md", ""))
-write("about.html", page("About — " + SITE_NAME, "About " + SITE_NAME, "<h1>About</h1>\n" + about, BASE + "/about.html"))
-privacy = mini_md(site.get("privacy_md", ""))
-write("privacy.html", page("Privacy Policy — " + SITE_NAME, "Privacy policy for " + SITE_NAME,
-                           "<h1>Privacy Policy</h1>\n" + privacy, BASE + "/privacy.html"))
-contact = mini_md(site.get("contact_md", ""))
-write("contact.html", page("Contact — " + SITE_NAME, "Contact " + SITE_NAME, "<h1>Contact</h1>\n" + contact, BASE + "/contact.html"))
-write("404.html", page("Page not found — " + SITE_NAME, "Page not found",
-                       '<h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page</a>.</p>'))
 
-# ---- sitemap, feed, robots ----
-urls = [BASE + "/", BASE + "/archive.html", BASE + "/about.html", BASE + "/privacy.html", BASE + "/contact.html"]
-urls += [BASE + "/post/%s.html" % p["slug"] for p in PUBLISHED]
-urls += [BASE + "/category/%s.html" % catslug(c) for c in sorted({p["category"] for p in PUBLISHED})]
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-_lm = {BASE + "/post/%s.html" % p["slug"]: p["publish_at"].strftime("%Y-%m-%d") for p in PUBLISHED}
-_lm[BASE + "/"] = PUBLISHED[0]["publish_at"].strftime("%Y-%m-%d") if PUBLISHED else ""
-for u in urls:
-    d = _lm.get(u)
-    sm.append("<url><loc>%s</loc>%s</url>" % (esc(u), ("<lastmod>%s</lastmod>" % d) if d else ""))
-sm.append("</urlset>")
-write("sitemap.xml", "\n".join(sm))
+def articles(lang):
+    """Localised article list for one edition. Non-English editions carry only real translations."""
+    out = []
+    for p in PUBLISHED:
+        if lang == "en":
+            out.append(p)
+            continue
+        t = (TRANS.get(lang) or {}).get(p["slug"])
+        if not t:
+            continue
+        q = dict(p)
+        q.update(title=t["title"], excerpt=t["excerpt"], body=t["body"])
+        if t.get("query"):
+            q["query"] = t["query"]
+        out.append(q)
+    return out
+
+
+ART = {l: articles(l) for l in LANGS}
+
+for _p in PUBLISHED:
+    _s = (_p.get("sections") or [])
+    if _p.get("category"):
+        SEC_OF.setdefault(_p["category"], _s[0] if _s else None)
+
+ALL_LANGS = [l for l in LANGS if ART[l]]
+
+# ---- per-language build ----
+for LANG in LANGS:
+    U = lui(LANG)
+    ARTS = ART[LANG]
+    populated = bool(ARTS)
+    home_alts = {l: url_home(l) for l in ALL_LANGS}
+
+    # -- article pages --
+    for a in ARTS:
+        slug = a["slug"]
+        secs = a.get("sections") or []
+        main_sec = secs[0] if secs else None
+        related = [q for q in ARTS if q["slug"] != slug and set(q.get("sections", [])) & set(secs)][:3]
+        inlink = ('<p class="inlink">%s: <a href="%s">%s</a></p>'
+                  % (esc(U["related"]), url_post(LANG, related[0]["slug"]), esc(related[0]["title"]))) if related else ""
+        body = ['<article class="post">']
+        crumb = ['<nav class="crumbs"><a href="%s">%s</a>' % (url_home(LANG), esc(U["home"]))]
+        if main_sec:
+            crumb.append('<a href="%s">%s</a>' % (url_sec(LANG, main_sec), esc(sec_label(LANG, main_sec))))
+        crumb.append('<span>%s</span></nav>' % esc(a["title"]))
+        body.append("".join(crumb))
+        body.append("<h1>%s</h1>" % esc(a["title"]))
+        body.append('<p class="meta">%s %s &middot; %s</p>'
+                    % (esc(U["by"]), esc(site.get("author", "Ayoub Bnmr")), fmt_date(a["publish_at"])))
+        body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
+                    % (slug, esc(a["title"])))
+        body.append(ad_slot("post-top", slug))
+        body.append(inline_product(a))
+        body.append(mini_md(a["body"]))
+        body.append(inlink)
+        body.append(ad_slot("post-bottom", slug))
+        body.append("</article>")
+        if related:
+            body.append('<section class="related"><h2>%s %s</h2><div class="grid">%s</div></section>'
+                        % (esc(U["more_in"]), esc(sec_label(LANG, main_sec) if main_sec else ""),
+                           "".join(card(q, LANG) for q in related)))
+        alts = {l: url_post(l, slug) for l in ALL_LANGS if l == "en" or ((TRANS.get(l) or {}).get(slug))}
+        desc = a.get("excerpt", "")[:155]
+        curl = BASE + url_post(LANG, slug)
+        ld = [{"@context": "https://schema.org", "@type": "TechArticle",
+               "headline": a["title"][:110], "description": desc,
+               "image": [BASE + "/images/%s.jpg" % slug],
+               "datePublished": a["publish_at"].isoformat(), "dateModified": a["publish_at"].isoformat(),
+               "inLanguage": LANG, "articleSection": sec_label(LANG, main_sec) if main_sec else "",
+               "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr"), "url": BASE + url_page(LANG, "about")},
+               "publisher": {"@type": "Organization", "name": SITE_NAME,
+                             "logo": {"@type": "ImageObject", "url": BASE + "/images/share-default.jpg"}},
+               "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + url_home(LANG)},
+               "mainEntityOfPage": {"@type": "WebPage", "@id": curl}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": U["home"], "item": BASE + url_home(LANG)}] +
+                  ([{"@type": "ListItem", "position": 2, "name": sec_label(LANG, main_sec),
+                     "item": BASE + url_sec(LANG, main_sec)}] if main_sec else []) +
+                  [{"@type": "ListItem", "position": 3 if main_sec else 2, "name": a["title"]}]}]
+        write("%s/post/%s/index.html" % (LANG, slug),
+              page(ptitle(a["title"]), desc, "\n".join(body), curl, image=BASE + "/images/%s.jpg" % slug,
+                   og_type="article", jsonld=ld, lang=LANG, alts=alts))
+
+    # -- section pages --
+    sec_counts = {s: [a for a in ARTS if s in (a.get("sections") or [])] for s in SECTIONS}
+    for sec in SECTIONS:
+        items = sec_counts[sec]
+        label = sec_label(LANG, sec)
+        body = ['<nav class="crumbs"><a href="%s">%s</a><span>%s</span></nav>' % (url_home(LANG), esc(U["home"]), esc(label)),
+                "<h1>%s</h1>" % esc(label), '<p class="tagline">%s</p>' % esc(sec_desc(LANG, sec)),
+                ad_slot("top", "sec-" + sec)]
+        if items:
+            body.append('<section class="grid">%s</section>' % "".join(card(a, LANG) for a in items[:12]))
+            if len(items) > 12:
+                body.append('<ul class="list">%s</ul>' % "".join(
+                    '<li><a href="%s">%s</a> <span class="cat">%s</span></li>'
+                    % (url_post(LANG, a["slug"]), esc(a["title"]), fmt_date(a["publish_at"])) for a in items[12:]))
+        else:
+            body.append('<p class="tagline">%s</p>' % esc(U["empty"]))
+            body.append('<p><a href="%s">%s</a></p>' % (url_home(LANG), esc(U["home"])))
+        body.append(ad_slot("home-bottom", "sec-" + sec))
+        ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": label,
+               "url": BASE + url_sec(LANG, sec), "inLanguage": LANG,
+               "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE + url_home(LANG)},
+               "mainEntity": {"@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "url": BASE + url_post(LANG, a["slug"]), "name": a["title"]}
+                   for i, a in enumerate(items[:20])]}},
+              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": 1, "name": U["home"], "item": BASE + url_home(LANG)},
+                  {"@type": "ListItem", "position": 2, "name": label}]}]
+        alts = {l: url_sec(l, sec) for l in ALL_LANGS}
+        write("%s/%s/index.html" % (LANG, sec),
+              page(ptitle(label), sec_desc(LANG, sec), "\n".join(body), BASE + url_sec(LANG, sec),
+                   jsonld=ld, lang=LANG, alts=alts, noindex=not items))
+
+    # -- edition home --
+    body = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' % (esc(SITE_NAME), esc(U["tagline"])),
+            ad_slot("top", "home-" + LANG)]
+    if ARTS:
+        lead = ARTS[0]
+        body.append('<article class="lead"><a href="%s"><img src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high"></a>'
+                    '<div class="lead-body">%s<h2><a href="%s">%s</a></h2>'
+                    '<p class="meta">%s</p><p>%s</p><p><a class="more" href="%s">%s &rarr;</a></p></div></article>'
+                    % (url_post(LANG, lead["slug"]), lead["slug"], esc(lead["title"]), chip(lead.get("category", ""), LANG),
+                       url_post(LANG, lead["slug"]), esc(lead["title"]), fmt_date(lead["publish_at"]),
+                       esc(lead.get("excerpt", "")), url_post(LANG, lead["slug"]), esc(U["read"])))
+        rest = ARTS[1:13]
+        if rest:
+            body.append('<section class="grid">%s</section>' % "".join(card(a, LANG) for a in rest))
+    else:
+        body.append('<p class="tagline">%s</p>' % esc(U["empty"]))
+    body.append('<h2 class="strip-head">%s</h2>' % esc(U["sections"]))
+    body.append('<section class="secgrid">%s</section>' % "".join(
+        '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
+        % (url_sec(LANG, s), esc(sec_label(LANG, s)), esc(sec_desc(LANG, s)), len(sec_counts[s])) for s in SECTIONS))
+    body.append(ad_slot("home-bottom", "home-bottom-" + LANG))
+    home_ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,
+                "url": BASE + url_home(LANG), "inLanguage": LANG, "description": U["tagline"],
+                "publisher": {"@type": "Organization", "name": SITE_NAME,
+                              "logo": {"@type": "ImageObject", "url": BASE + "/images/share-default.jpg"}}},
+               {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+                   {"@type": "ListItem", "position": i + 1, "url": BASE + url_sec(LANG, s), "name": sec_label(LANG, s)}
+                   for i, s in enumerate(SECTIONS)]}]
+    write("%s/index.html" % LANG,
+          page(ptitle(SITE_NAME + " \\u2014 " + U["tagline"]) if len(SITE_NAME + " " + U["tagline"]) < 45 else SITE_NAME,
+               U["tagline"] + ". " + sec_desc(LANG, "ai"), "\n".join(body), BASE + url_home(LANG),
+               jsonld=home_ld, lang=LANG, alts=home_alts, noindex=not ARTS))
+
+    # -- archive --
+    by_date = {}
+    for a in ARTS:
+        by_date.setdefault(fmt_date(a["publish_at"]), []).append(a)
+    arch = ['<h1>%s</h1>' % esc(U["archive"]), '<p class="tagline">%d %s</p>' % (len(ARTS), esc(U["sofar"]))]
+    for d, ps in by_date.items():
+        arch.append('<h2 class="date">%s</h2><ul class="list">' % esc(d))
+        for a in ps:
+            arch.append('<li><a href="%s">%s</a> <span class="cat">%s</span></li>'
+                        % (url_post(LANG, a["slug"]), esc(a["title"]), esc(sec_label(LANG, (a.get("sections") or ["howto"])[0]))))
+        arch.append("</ul>")
+    write("%s/archive/index.html" % LANG,
+          page(ptitle(U["archive"]), "%s %s" % (U["archive"], SITE_NAME), "\n".join(arch),
+               BASE + url_page(LANG, "archive"), lang=LANG, alts={l: url_page(l, "archive") for l in ALL_LANGS},
+               noindex=not ARTS))
+
+    # -- static pages --
+    for name, key in (("about", "about_md"), ("privacy", "privacy_md"), ("contact", "contact_md")):
+        txt = U.get(key) or lui("en").get(key, "")
+        if name == "contact" and CONTACT:
+            txt = txt + "\n\n%s" % CONTACT
+        write("%s/%s/index.html" % (LANG, name),
+              page(ptitle(U[name]), "%s - %s" % (U[name], SITE_NAME), mini_md(txt),
+                   BASE + url_page(LANG, name), lang=LANG,
+                   alts={l: url_page(l, name) for l in ALL_LANGS}))
+
+    # -- feed --
+    items = []
+    for a in ARTS[:30]:
+        items.append("<item><title>%s</title><link>%s%s</link><guid>%s%s</guid>"
+                     "<pubDate>%s</pubDate><description>%s</description></item>"
+                     % (esc(a["title"]), BASE, url_post(LANG, a["slug"]), BASE, url_post(LANG, a["slug"]),
+                        a["publish_at"].strftime("%a, %d %b %Y %H:%M:%S +0000"), esc(a.get("excerpt", ""))))
+    write("%s/feed.xml" % LANG,
+          '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>%s</title>'
+          '<link>%s%s</link><description>%s</description><language>%s</language>%s</channel></rss>\n'
+          % (esc(SITE_NAME), BASE, url_home(LANG), esc(U["tagline"]), esc(LANG), "".join(items)))
+
+# ---- root: language picker ----
+pick = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' % (esc(SITE_NAME), esc(UI["en"]["picker_line"])),
+        '<section class="secgrid">%s</section>' % "".join(
+            '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
+            % (url_home(l), esc(LANG_NAMES[l]), esc(lui(l)["tagline"]), len(ART[l])) for l in LANGS)]
+write("index.html", page(SITE_NAME, UI["en"]["picker_line"], "\n".join(pick), BASE + "/",
+                         lang="en", alts=home_alts))
+
+# ---- sitemaps ----
+for LANG in ALL_LANGS:
+    urls = [BASE + url_home(LANG), BASE + url_page(LANG, "archive"),
+            BASE + url_page(LANG, "about"), BASE + url_page(LANG, "privacy"), BASE + url_page(LANG, "contact")]
+    urls += [BASE + url_sec(LANG, s) for s in SECTIONS if any(s in (a.get("sections") or []) for a in ART[LANG])]
+    urls += [BASE + url_post(LANG, a["slug"]) for a in ART[LANG]]
+    lm = {BASE + url_post(LANG, a["slug"]): a["publish_at"].strftime("%Y-%m-%d") for a in ART[LANG]}
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        d = lm.get(u)
+        sm.append("<url><loc>%s</loc>%s</url>" % (esc(u), ("<lastmod>%s</lastmod>" % d) if d else ""))
+    sm.append("</urlset>")
+    write("sitemap-%s.xml" % LANG, "\n".join(sm))
+
+smi = ['<?xml version="1.0" encoding="UTF-8"?>',
+       '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for LANG in ALL_LANGS:
+    smi.append("<sitemap><loc>%s/sitemap-%s.xml</loc></sitemap>" % (BASE, LANG))
+smi.append("</sitemapindex>")
+write("sitemap.xml", "\n".join(smi))
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
 
-# Root verification files (ad networks, search consoles): data/verify/<name>.txt -> /<name>.txt
-_vdir = ROOT / "data" / "verify"
-if _vdir.exists():
-    for _f in sorted(list(_vdir.glob("*.txt")) + list(_vdir.glob("*.html"))):
-        write(_f.name, _f.read_text(encoding="utf-8").strip() + "\n")
+# ---- redirect stubs for the old English URLs ----
+for a in PUBLISHED:
+    write("post/%s.html" % a["slug"],
+          '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+          '<meta http-equiv="refresh" content="0; url=%s">'
+          '<link rel="canonical" href="%s"><meta name="robots" content="noindex,follow">'
+          '<title>%s</title></head><body><p>This article has moved to '
+          '<a href="%s">%s</a>.</p></body></html>'
+          % (url_post("en", a["slug"]), BASE + url_post("en", a["slug"]), esc(a["title"]),
+             url_post("en", a["slug"]), url_post("en", a["slug"])))
+for _old, _new in (("archive.html", "archive"), ("about.html", "about"),
+                   ("privacy.html", "privacy"), ("contact.html", "contact")):
+    write(_old, '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                '<meta http-equiv="refresh" content="0; url=%s">'
+                '<link rel="canonical" href="%s"><meta name="robots" content="noindex,follow">'
+                '<title>Moved</title></head><body><p><a href="%s">Continue</a></p></body></html>'
+                % (url_page("en", _new), BASE + url_page("en", _new), url_page("en", _new)))
+for _p in sorted((ROOT / "category").glob("*.html")) if (ROOT / "category").exists() else []:
+    _p.write_text('<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                  '<meta http-equiv="refresh" content="0; url=%s">'
+                  '<link rel="canonical" href="%s"><meta name="robots" content="noindex,follow">'
+                  '<title>Moved</title></head><body><p><a href="%s">Continue</a></p></body></html>'
+                  % (url_home("en"), BASE + url_home("en"), url_home("en")))
 
-# IndexNow key file: proves domain ownership for the change ping in scripts/indexnow.py
-_iq = ROOT / "data" / "indexnow.key"
-if _iq.exists():
-    _k = _iq.read_text().strip()
-    write(_k + ".txt", _k)
-
-
-items = []
-for p in PUBLISHED[:30]:
-    items.append("<item><title>%s</title><link>%s/post/%s.html</link><guid>%s/post/%s.html</guid>"
-                 "<pubDate>%s</pubDate><description>%s</description></item>"
-                 % (esc(p["title"]), BASE, p["slug"], BASE, p["slug"],
-                    p["publish_at"].strftime("%a, %d %b %Y %H:%M:%S +0000"), esc(p.get("excerpt", ""))))
-write("feed.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>%s</title>'
-                  '<link>%s</link><description>%s</description>%s</channel></rss>\n'
-                  % (esc(SITE_NAME), BASE, esc(TAGLINE), "".join(items)))
-
-# ---- ads.txt ----
+# ---- ads.txt, verification files, IndexNow key ----
 lines = []
 for net in ads.get("networks", []):
     for line in net.get("ads_txt", []) or []:
         lines.append(line)
 write("ads.txt", "\n".join(lines) + ("\n" if lines else ""))
 
-print("built: %d published of %d queued; next post %s" % (
-    len(PUBLISHED), len(SCHED),
-    (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))
+_vdir = DATA / "verify"
+if _vdir.exists():
+    for _f in sorted(list(_vdir.glob("*.txt")) + list(_vdir.glob("*.html"))):
+        write(_f.name, _f.read_text(encoding="utf-8").strip() + "\n")
+
+_iq = DATA / "indexnow.key"
+if _iq.exists():
+    _k = _iq.read_text().strip()
+    write(_k + ".txt", _k)
+
+print("built: editions=%s english=%d | %s" % (
+    ",".join("%s:%d" % (l, len(ART[l])) for l in LANGS), len(ART["en"]),
+    "next post %s" % (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))

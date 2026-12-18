@@ -12,11 +12,19 @@ KEY = (ROOT / "data" / "indexnow.key").read_text().strip()
 BASE = "https://ayoub-bnmr.github.io"
 HOST = "ayoub-bnmr.github.io"
 
+def locs(xml):
+    return [c.split("</loc>")[0].strip() for c in xml.split("<loc>")[1:]]
+
 urls = [BASE + "/"]
 sitemap = (ROOT / "sitemap.xml").read_text()
-for chunk in sitemap.split("<loc>")[1:]:
-    loc = chunk.split("</loc>")[0].strip()
-    if loc and loc not in urls:
+for loc in locs(sitemap):
+    if loc.endswith(".xml"):  # sitemap index: expand each child sitemap from disk
+        child = ROOT / loc.rsplit("/", 1)[-1]
+        if child.exists():
+            for u in locs(child.read_text()):
+                if u and u not in urls:
+                    urls.append(u)
+    elif loc and loc not in urls:
         urls.append(loc)
 
 payload = {
