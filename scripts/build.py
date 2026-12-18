@@ -129,6 +129,7 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
            ('<meta property="og:url" content="%s">\n' % esc(canonical)) if canonical else "",
            esc(title), esc(desc), esc(img), esc(site.get("author", "Ayoub Bnmr")))
     )
+    analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
     ld = ""
     if jsonld:
         ld = '<script type="application/ld+json">%s</script>\n' % json.dumps(jsonld, ensure_ascii=False)
@@ -137,8 +138,8 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             "<title>%s</title>\n<meta name=\"description\" content=\"%s\">\n%s\n%s%s"
             "<link rel=\"stylesheet\" href=\"/assets/style.css\">\n"
             "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/feed.xml\">\n"
-            "%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
-            ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, nav, body, foot)
+            "%s%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
+            ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, analytics, nav, body, foot)
 
 def card(p):
     return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="640" height="360"></a>'
