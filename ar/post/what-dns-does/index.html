@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً — Ayoub Bnmr Tech</title>
+<meta name="description" content="DNS يحوّل الأسماء إلى عناوين. ما يفعله، ولماذا يجعل خادم الأسماء البطيء الصفحات تبدو ثقيلة، وكيف تغيّره.">
+<link rel="canonical" href="https://ayoub-bnmr.github.io/ar/post/what-dns-does/">
+<meta property="og:site_name" content="Ayoub Bnmr Tech">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً — Ayoub Bnmr Tech">
+<meta property="og:description" content="DNS يحوّل الأسماء إلى عناوين. ما يفعله، ولماذا يجعل خادم الأسماء البطيء الصفحات تبدو ثقيلة، وكيف تغيّره.">
+<meta property="og:image" content="https://ayoub-bnmr.github.io/images/what-dns-does.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar">
+<meta property="og:url" content="https://ayoub-bnmr.github.io/ar/post/what-dns-does/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً — Ayoub Bnmr Tech">
+<meta name="twitter:description" content="DNS يحوّل الأسماء إلى عناوين. ما يفعله، ولماذا يجعل خادم الأسماء البطيء الصفحات تبدو ثقيلة، وكيف تغيّره.">
+<meta name="twitter:image" content="https://ayoub-bnmr.github.io/images/what-dns-does.jpg">
+<meta name="author" content="Ayoub Bnmr">
+<link rel="alternate" hreflang="en" href="/en/post/what-dns-does/">
+<link rel="alternate" hreflang="ar" href="/ar/post/what-dns-does/">
+<link rel="alternate" hreflang="fr" href="/fr/post/what-dns-does/">
+<link rel="alternate" hreflang="x-default" href="/en/post/what-dns-does/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً", "description": "DNS يحوّل الأسماء إلى عناوين. ما يفعله، ولماذا يجعل خادم الأسماء البطيء الصفحات تبدو ثقيلة، وكيف تغيّره.", "image": ["https://ayoub-bnmr.github.io/images/what-dns-does.jpg"], "datePublished": "2026-12-17T02:00:00+00:00", "dateModified": "2026-12-17T02:00:00+00:00", "inLanguage": "ar", "articleSection": "الإنترنت والشبكات الاجتماعية", "author": {"@type": "Person", "name": "Ayoub Bnmr", "url": "https://ayoub-bnmr.github.io/ar/about/"}, "publisher": {"@type": "Organization", "name": "Ayoub Bnmr Tech", "logo": {"@type": "ImageObject", "url": "https://ayoub-bnmr.github.io/images/share-default.jpg"}}, "isPartOf": {"@type": "WebSite", "name": "Ayoub Bnmr Tech", "url": "https://ayoub-bnmr.github.io/ar/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ayoub-bnmr.github.io/ar/post/what-dns-does/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ayoub-bnmr.github.io/ar/"}, {"@type": "ListItem", "position": 2, "name": "الإنترنت والشبكات الاجتماعية", "item": "https://ayoub-bnmr.github.io/ar/internet/"}, {"@type": "ListItem", "position": 3, "name": "ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً"}]}</script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Ayoub Bnmr Tech" href="/ar/feed.xml">
+<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/ar/">Ayoub Bnmr Tech</a><nav><a href="/ar/">الرئيسية</a><a href="/ar/archive/">الأرشيف</a><a href="/ar/about/">عن الموقع</a><a href="/ar/contact/">اتصل بنا</a></nav></div><div class="secbar"><div class="wrap"><a href="/ar/ai/">الذكاء الاصطناعي</a><a href="/ar/phones/">الهواتف</a><a href="/ar/apps/">التطبيقات</a><a href="/ar/computers/">الحواسيب والعتاد</a><a href="/ar/security/">الأمن والخصوصية</a><a href="/ar/internet/">الإنترنت والشبكات الاجتماعية</a><a href="/ar/gadgets/">الأجهزة</a><a href="/ar/howto/">الشروحات والأدلة</a><a href="/ar/reviews/">المراجعات والمقارنات</a><a href="/ar/business/">اقتصاد التقنية</a></div></div></header>
+<main class="wrap">
+<article class="post">
+<nav class="crumbs"><a href="/ar/">الرئيسية</a><a href="/ar/internet/">الإنترنت والشبكات الاجتماعية</a><span>ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً</span></nav>
+<h1>ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً</h1>
+<p class="meta">بقلم Ayoub Bnmr &middot; December 17, 2026</p>
+<img class="hero" src="/images/what-dns-does.jpg" alt="ما هو DNS، ولماذا يجعل التصفح يبدو بطيئاً" width="800" height="450" fetchpriority="high">
+<div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-top"><script type="text/javascript">
+  atOptions = { 'key' : 'ddde3016dc3adc570a036c7e71e20496', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script type="text/javascript" src="https://bauval.org/22/ddde3016dc3adc570a036c7e71e20496"></script></div></div>
+<p class="product-link"><span class="pl-label">Tools mentioned:</span> TechKit is a free offline web app with a password generator, unit converter, JSON formatter and subnet calculator. Nothing to install. <a href="https://ayoub-apps.surge.sh/" rel="noopener">Open TechKit &rarr;</a></p>
+<p>كل رابط تنقره يبدأ ببحث لا يراه أحد تقريباً. الـ DNS يحوّل اسماً مقروءاً إلى عنوان تفهمه الأجهزة. وحين تتأخر هذه الخطوة يبدو كل شيء بطيئاً، حتى مع اتصال جيد.</p>
+<h2>ما يحدث في جزء من الثانية</h2>
+<p>يسأل جهازك خادم الأسماء: ما عنوان هذا الاسم؟ فيسأل الخادم سلسلة الخوادم المرجعية، ويحصل على الجواب، ويعطيه لك ويحتفظ به قليلاً. بعدها يفتح جهازك الاتصال بذلك العنوان.</p>
+<p>شيئان يستهلكان الوقت: خادم بعيد أو مزدحم، وجواب غير محفوظ في الذاكرة يجبر النظام على إعادة البحث في كل زيارة.</p>
+<h2>علامات DNS بطيء</h2>
+<ul><li>أول زيارة لموقع تأخذ ثانية إضافية ثم يعود كل شيء طبيعياً.</li><li>الصفحات تفتح بسرعة لكن الصور أو الخطوط القادمة من نطاق آخر تتأخر.</li><li>المشكلة تظهر على كل أجهزة الشبكة نفسها وتختفي عند استخدام بيانات الهاتف.</li></ul>
+<h2>كيف تغيّر خادم الأسماء</h2>
+<p>إعداد يستغرق دقائق، على الراوتر لتغطية الشبكة كلها أو على الجهاز وحده. خوادم الأسماء العامة من المزوّدين الكبار مجانية وغالباً أسرع من خادم المشغّل، مع تحفظ واحد: أنت تسلّم قائمة زياراتك لشركة أخرى.</p>
+<p>خيارَان معقولان: خادم عام سريع، أو خادم مشفّر يمنع المشغّل من قراءة استعلاماتك. الثاني قرار خصوصية بقدر ما هو قرار سرعة.</p>
+<h2>ما لا يفعله DNS</h2>
+<p>لا يسرّع تحميل صفحة ثقيلة، ولا يزيد سرعة اتصالك، ولا يحمي مرورك. تغيير DNS لا يعوّض اتصالاً ضعيفاً ولا VPN.</p>
+<h2>قِس قبل أن تغيّر</h2>
+<p>سجّل زمن تحميل ثلاثة مواقع تزورها يومياً، غيّر الخادم، ثم قِس مرة أخرى. بلا قياس تغيّر عشوائياً وتظن أنك ربحت. وإن لم يتغيّر شيء فأعد الإعداد الأصلي: لم يكن الـ DNS هو السبب.</p>
+
+<div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-bottom"><script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div></div></div>
+</article>
+</main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Ayoub Bnmr Tech. All rights reserved.</p><p class="topics">المواضيع: <a href="/ar/ai/">الذكاء الاصطناعي</a> &middot; <a href="/ar/phones/">الهواتف</a> &middot; <a href="/ar/apps/">التطبيقات</a> &middot; <a href="/ar/computers/">الحواسيب والعتاد</a> &middot; <a href="/ar/security/">الأمن والخصوصية</a> &middot; <a href="/ar/internet/">الإنترنت والشبكات الاجتماعية</a> &middot; <a href="/ar/gadgets/">الأجهزة</a> &middot; <a href="/ar/howto/">الشروحات والأدلة</a> &middot; <a href="/ar/reviews/">المراجعات والمقارنات</a> &middot; <a href="/ar/business/">اقتصاد التقنية</a></p><p class="small"><a href="/ar/about/">عن الموقع</a> &middot; <a href="/ar/privacy/">الخصوصية</a> &middot; <a href="/ar/contact/">اتصل بنا</a></p><p class="langs"><a href="/en/">English</a> &middot; <strong>العربية</strong> &middot; <a href="/fr/">Français</a> &middot; <a href="/es/">Español</a> &middot; <a href="/de/">Deutsch</a> &middot; <a href="/it/">Italiano</a> &middot; <a href="/pt/">Português</a> &middot; <a href="/tr/">Türkçe</a></p><p class="small">أيضاً منّا: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a> &mdash; football scores, tables and match reports.</p></div></footer>
+</body>
+</html>
