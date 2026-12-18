@@ -1,0 +1,45 @@
+[
+ {
+  "at": "2026-12-18T13:28:12Z",
+  "page": "/",
+  "placement": "top-728x90",
+  "creatives_served": 1,
+  "flags": [
+   "scareware"
+  ],
+  "note": "fake security alert with install button"
+ },
+ {
+  "at": "2026-12-18T13:28:12Z",
+  "page": "/",
+  "placement": "native-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "adult",
+   "dating",
+   "gambling",
+   "piracy"
+  ],
+  "note": "four creatives: adult invitation, casino win headline, dating, film for free"
+ },
+ {
+  "at": "2026-12-18T13:28:12Z",
+  "page": "/post/what-dns-does.html",
+  "placement": "post-top-300x250",
+  "creatives_served": 1,
+  "flags": [],
+  "note": "slot present, no creative captured"
+ },
+ {
+  "at": "2026-12-18T13:28:12Z",
+  "page": "/post/what-dns-does.html",
+  "placement": "native-bottom",
+  "creatives_served": 3,
+  "flags": [
+   "dating",
+   "gambling",
+   "piracy"
+  ],
+  "note": "dating, casino win headline, film for free"
+ }
+]
