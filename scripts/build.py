@@ -118,7 +118,9 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
     foot = ('<footer class="site"><div class="wrap"><p>&copy; %d %s. All rights reserved.</p>'
             '<p class="topics">Topics: %s</p>'
             '<p class="small"><a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a>'
-            ' &middot; <a href="/contact.html">Contact</a></p></div></footer>') % (NOW.year, esc(SITE_NAME), _topics())
+            ' &middot; <a href="/contact.html">Contact</a></p>'
+            '<p class="small">Also from us: <a href="https://kooranow.surge.sh/">Koora Now</a>'
+            ' &mdash; football scores, tables and match reports.</p></div></footer>') % (NOW.year, esc(SITE_NAME), _topics())
     can = ('<link rel="canonical" href="%s">' % esc(canonical)) if canonical else ""
     img = image or (BASE + "/images/share-default.jpg")
     social = (
