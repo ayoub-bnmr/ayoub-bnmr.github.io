@@ -407,7 +407,7 @@ for LANG in LANGS:
                    {"@type": "ListItem", "position": i + 1, "url": BASE + url_sec(LANG, s), "name": sec_label(LANG, s)}
                    for i, s in enumerate(SECTIONS)]}]
     write("%s/index.html" % LANG,
-          page(ptitle(SITE_NAME + " \\u2014 " + U["tagline"]) if len(SITE_NAME + " " + U["tagline"]) < 45 else SITE_NAME,
+          page(ptitle(SITE_NAME + " \u2014 " + U["tagline"]) if len(SITE_NAME + " " + U["tagline"]) < 45 else SITE_NAME,
                U["tagline"] + ". " + sec_desc(LANG, "ai"), "\n".join(body), BASE + url_home(LANG),
                jsonld=home_ld, lang=LANG, alts=home_alts, noindex=not ARTS))
 
