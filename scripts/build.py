@@ -44,6 +44,15 @@ def schedule():
 
 SCHED = schedule()
 PUBLISHED = [p for p in SCHED if p["publish_at"] <= EFFECTIVE]
+
+def _topics():
+    seen = []
+    for _p in PUBLISHED:
+        if _p["category"] not in seen:
+            seen.append(_p["category"])
+    return " &middot; ".join(chip(c) for c in sorted(seen))
+
+
 PUBLISHED.sort(key=lambda p: p["publish_at"], reverse=True)
 
 def mini_md(text):
@@ -107,8 +116,9 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
            '<a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>'
            '</div></header>') % esc(SITE_NAME)
     foot = ('<footer class="site"><div class="wrap"><p>&copy; %d %s. All rights reserved.</p>'
+            '<p class="topics">Topics: %s</p>'
             '<p class="small"><a href="/about.html">About</a> &middot; <a href="/privacy.html">Privacy</a>'
-            ' &middot; <a href="/contact.html">Contact</a></p></div></footer>') % (NOW.year, esc(SITE_NAME))
+            ' &middot; <a href="/contact.html">Contact</a></p></div></footer>') % (NOW.year, esc(SITE_NAME), _topics())
     can = ('<link rel="canonical" href="%s">' % esc(canonical)) if canonical else ""
     img = image or (BASE + "/images/share-default.jpg")
     social = (
@@ -141,12 +151,20 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             "%s%s</head>\n<body>\n%s\n<main class=\"wrap\">\n%s\n</main>\n%s\n</body>\n</html>\n"
             ) % (esc(title), esc(desc), can, social, ld, esc(SITE_NAME), extra_head, analytics, nav, body, foot)
 
+def catslug(cat):
+    return re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
+
+
+def chip(cat):
+    return '<a class="cat" href="/category/%s.html">%s</a>' % (catslug(cat), esc(cat))
+
+
 def card(p):
     return ('<article class="card"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" loading="lazy" width="640" height="360"></a>'
-            '<div class="card-body"><span class="cat">%s</span>'
+            '<div class="card-body">%s'
             '<h3><a href="/post/%s.html">%s</a></h3>'
             '<p class="meta">%s</p><p>%s</p></div></article>'
-            ) % (p["slug"], p["slug"], esc(p["title"]), esc(p["category"]),
+            ) % (p["slug"], p["slug"], esc(p["title"]), chip(p["category"]),
                  p["slug"], esc(p["title"]), fmt_date(p["publish_at"]), esc(p.get("excerpt", "")))
 
 def write(rel, content):
@@ -162,9 +180,9 @@ home_body.append(ad_slot("top", "home"))
 if lead:
     p = lead[0]
     home_body.append('<article class="lead"><a href="/post/%s.html"><img src="/images/%s.jpg" alt="%s" width="960" height="540"></a>'
-                     '<div class="lead-body"><span class="cat">%s</span><h2><a href="/post/%s.html">%s</a></h2>'
+                     '<div class="lead-body">%s<h2><a href="/post/%s.html">%s</a></h2>'
                      '<p class="meta">%s</p><p>%s</p><p><a class="more" href="/post/%s.html">Read the article &rarr;</a></p></div></article>'
-                     % (p["slug"], p["slug"], esc(p["title"]), esc(p["category"]), p["slug"], esc(p["title"]),
+                     % (p["slug"], p["slug"], esc(p["title"]), chip(p["category"]), p["slug"], esc(p["title"]),
                         fmt_date(p["publish_at"]), esc(p.get("excerpt", "")), p["slug"]))
 if rest:
     home_body.append('<section class="grid">%s</section>' % "".join(card(p) for p in rest))
@@ -180,7 +198,7 @@ write("index.html", page(SITE_NAME + " — " + TAGLINE,
 for p in PUBLISHED:
     related = [q for q in PUBLISHED if q["category"] == p["category"] and q["slug"] != p["slug"]][:3]
     body = ['<article class="post">',
-            '<span class="cat">%s</span>' % esc(p["category"]),
+            chip(p["category"]),
             '<h1>%s</h1>' % esc(p["title"]),
             '<p class="meta">By %s &middot; %s</p>' % (esc(site.get("author", "Ayoub Bnmr")), fmt_date(p["publish_at"])),
             '<img class="hero" src="/images/%s.jpg" alt="%s" width="960" height="540">' % (p["slug"], esc(p["title"])),
@@ -242,6 +260,7 @@ write("404.html", page("Page not found — " + SITE_NAME, "Page not found",
 # ---- sitemap, feed, robots ----
 urls = [BASE + "/", BASE + "/archive.html", BASE + "/about.html", BASE + "/privacy.html", BASE + "/contact.html"]
 urls += [BASE + "/post/%s.html" % p["slug"] for p in PUBLISHED]
+urls += [BASE + "/category/%s.html" % catslug(c) for c in sorted({p["category"] for p in PUBLISHED})]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
     sm.append("<url><loc>%s</loc></url>" % esc(u))
