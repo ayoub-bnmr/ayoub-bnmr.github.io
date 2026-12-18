@@ -171,3 +171,5 @@ body.tv .ad, body.tv .ad iframe { max-width: 100%; }
   body.tv h1 { font-size: 76px; }
   body.tv .seccard strong { font-size: 36px; }
 }
+/* TV: no scroll-only strip; the sections grid below is the navigation */
+body.tv .secbar { display: none; }
