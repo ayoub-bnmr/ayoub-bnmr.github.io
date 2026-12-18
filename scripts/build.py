@@ -307,7 +307,7 @@ write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
 # Root verification files (ad networks, search consoles): data/verify/<name>.txt -> /<name>.txt
 _vdir = ROOT / "data" / "verify"
 if _vdir.exists():
-    for _f in sorted(_vdir.glob("*.txt")):
+    for _f in sorted(list(_vdir.glob("*.txt")) + list(_vdir.glob("*.html"))):
         write(_f.name, _f.read_text(encoding="utf-8").strip() + "\n")
 
 # IndexNow key file: proves domain ownership for the change ping in scripts/indexnow.py
