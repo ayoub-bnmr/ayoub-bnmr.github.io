@@ -8,7 +8,9 @@
     "post-bottom": "<script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div>",
     "home-bottom": "<script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div>"
    },
-   "ads_txt": []
+   "ads_txt": [],
+   "enabled": false,
+   "disabled_reason": "Haram creative categories unblocked on the network; slots off until account-wide category block is confirmed. Re-enable by setting enabled=true."
   }
  ],
  "house": []

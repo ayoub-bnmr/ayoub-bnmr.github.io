@@ -90,6 +90,8 @@ def ad_slot(slot, seed=""):
     """Ad markup for a slot: network code if configured, plus a house ad for our own products."""
     parts = []
     for net in ads.get("networks", []):
+        if net.get("enabled", True) is False:
+            continue  # switched off in data/ads.json; nothing from this network is emitted
         code = (net.get("slots") or {}).get(slot)
         if code:
             parts.append('<div class="ad" data-net="%s" data-slot="%s">%s</div>' % (esc(net.get("name", "")), esc(slot), code))
