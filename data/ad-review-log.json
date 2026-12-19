@@ -100,5 +100,36 @@
    "adult"
   ],
   "note": "singles/dating profiles, beauty blogger item, horror streaming item"
+ },
+ {
+  "at": "2026-12-19T23:38:34Z",
+  "page": "/en/post/email-aliases/",
+  "placement": "post-bottom-native",
+  "creatives_served": 1,
+  "flags": [
+   "dating",
+   "adult"
+  ],
+  "note": "free dating network creative"
+ },
+ {
+  "at": "2026-12-19T23:38:34Z",
+  "page": "/en/ai/",
+  "placement": "home-bottom-native",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "free cricket streaming creative"
+ },
+ {
+  "at": "2026-12-19T23:38:34Z",
+  "page": "/en/archive/",
+  "placement": "home-bottom-native",
+  "creatives_served": 1,
+  "flags": [
+   "gambling"
+  ],
+  "note": "roulette gambling creative"
  }
 ]
