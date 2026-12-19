@@ -426,13 +426,15 @@ for LANG in LANGS:
     by_date = {}
     for a in ARTS:
         by_date.setdefault(fmt_date(a["publish_at"]), []).append(a)
-    arch = ['<h1>%s</h1>' % esc(U["archive"]), '<p class="tagline">%d %s</p>' % (len(ARTS), esc(U["sofar"]))]
+    arch = ['<h1>%s</h1>' % esc(U["archive"]), '<p class="tagline">%d %s</p>' % (len(ARTS), esc(U["sofar"])),
+            ad_slot("top", "archive-" + LANG)]
     for d, ps in by_date.items():
         arch.append('<h2 class="date">%s</h2><ul class="list">' % esc(d))
         for a in ps:
             arch.append('<li><a href="%s">%s</a> <span class="cat">%s</span></li>'
                         % (url_post(LANG, a["slug"]), esc(a["title"]), esc(sec_label(LANG, (a.get("sections") or ["howto"])[0]))))
         arch.append("</ul>")
+    arch.append(ad_slot("home-bottom", "archive-bottom-" + LANG))
     write("%s/archive/index.html" % LANG,
           page(ptitle(U["archive"]), "%s %s" % (U["archive"], SITE_NAME), "\n".join(arch),
                BASE + url_page(LANG, "archive"), lang=LANG, alts={l: url_page(l, "archive") for l in ALL_LANGS},
