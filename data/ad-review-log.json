@@ -41,5 +41,45 @@
    "piracy"
   ],
   "note": "dating, casino win headline, film for free"
+ },
+ {
+  "at": "2026-12-19T07:57:20Z",
+  "page": "/en/",
+  "placement": "top-728x90",
+  "creatives_served": 1,
+  "flags": [],
+  "note": "AliExpress shopping banner"
+ },
+ {
+  "at": "2026-12-19T07:57:20Z",
+  "page": "/en/",
+  "placement": "home-bottom-native",
+  "creatives_served": 4,
+  "flags": [
+   "adult",
+   "dating",
+   "scareware"
+  ],
+  "note": "dating/adult profiles, fake security-alert style items, horror streaming"
+ },
+ {
+  "at": "2026-12-19T07:57:20Z",
+  "page": "/en/post/phone-updates-matter/",
+  "placement": "post-top-300x250",
+  "creatives_served": 1,
+  "flags": [],
+  "note": "AliExpress shopping banner"
+ },
+ {
+  "at": "2026-12-19T07:57:20Z",
+  "page": "/en/post/phone-updates-matter/",
+  "placement": "post-bottom-native",
+  "creatives_served": 4,
+  "flags": [
+   "gambling",
+   "scareware",
+   "piracy"
+  ],
+  "note": "slot games with RTP, ISP-logging scare item, free football streaming, instagram profiles"
  }
 ]
