@@ -23,6 +23,16 @@ a.app p{margin:0;color:var(--dim);font-size:15px}
 .links{margin-top:8px;font-size:14px}
 .links a{color:var(--acc);text-decoration:none;margin-right:14px}
 .note{color:var(--dim);font-size:14px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.offer{margin-top:34px;border-top:1px solid var(--line);padding-top:26px}
+.offer h2{font-size:24px;margin:0 0 8px}
+.offer p{margin:0 0 14px;color:var(--dim);font-size:15px}
+.tiers{display:grid;gap:12px;margin:0 0 16px}
+@media(min-width:640px){.tiers{grid-template-columns:1fr 1fr 1fr}}
+.tier{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.tier h3{margin:0 0 6px;font-size:16px}
+.tier p{margin:0 0 8px;font-size:14px}
+.tier .meta{margin:0;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.cta a{color:var(--acc);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -59,6 +69,17 @@ a.app p{margin:0;color:var(--dim);font-size:15px}
 </a>
 
 <p class="note">All three run in the browser and can be added to a phone's home screen. The Android files are the same apps packaged to install directly. Nothing here needs an account, and none of them sends your data anywhere.</p>
+<section class="offer" id="build">
+<h2>Need an app built?</h2>
+<p>I build small apps like the three above: one clear job, fast, no account needed, works offline, installs to a phone home screen. Fixed price agreed before I start.</p>
+<div class="tiers">
+<div class="tier"><h3>Basic &mdash; $45</h3><p>One screen, one job: a converter, calculator, generator or checker.</p><p class="meta">3 days &middot; 1 revision</p></div>
+<div class="tier"><h3>Standard &mdash; $120</h3><p>Up to five functions, offline support, installs to a phone home screen.</p><p class="meta">5 days &middot; 2 revisions</p></div>
+<div class="tier"><h3>Premium &mdash; $240</h3><p>The Standard build plus a signed Android APK and a store-listing pack.</p><p class="meta">7 days &middot; 3 revisions</p></div>
+</div>
+<p class="cta"><a href="mailto:ayoubtest07@gmail.com?subject=App%20build%20enquiry">Email about an app</a> &middot; replies usually within a few hours.</p>
+</section>
 </main>
 </body>
 </html>
+
