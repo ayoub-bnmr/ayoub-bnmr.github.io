@@ -81,5 +81,24 @@
    "piracy"
   ],
   "note": "slot games with RTP, ISP-logging scare item, free football streaming, instagram profiles"
+ },
+ {
+  "at": "2026-12-19T10:09:39Z",
+  "page": "/en/",
+  "placement": "top-728x90",
+  "creatives_served": 1,
+  "flags": [],
+  "note": "banner slot rendering again after re-enable; creative inside iframe"
+ },
+ {
+  "at": "2026-12-19T10:09:39Z",
+  "page": "/en/",
+  "placement": "home-bottom-native",
+  "creatives_served": 3,
+  "flags": [
+   "dating",
+   "adult"
+  ],
+  "note": "singles/dating profiles, beauty blogger item, horror streaming item"
  }
 ]
