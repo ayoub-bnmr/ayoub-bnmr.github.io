@@ -7,20 +7,29 @@
  },
  "apps": {
   "label": "Tools mentioned",
+  "label_ar": "أدوات مذكورة",
   "text": "TechKit is a free offline web app: password generator, unit converter, JSON formatter, Base64 and subnet calculator in one page. Nothing to install, works on a phone, and there is an Android file if you want it as an app.",
+  "text_ar": "TechKit تطبيق ويب مجاني يعمل بدون إنترنت: مولّد كلمات مرور، محوّل وحدات، منسّق JSON، Base64 وحاسبة شبكات في صفحة واحدة. لا يحتاج تثبيتاً، ويعمل على الهاتف، وفيه ملف أندرويد لمن يريده تطبيقاً.",
   "cta": "Open TechKit",
+  "cta_ar": "افتح TechKit",
   "url": "https://ayoub-techkit.surge.sh/"
  },
  "salat": {
   "label": "Tools mentioned",
-  "text": "مواقيت الصلاة تطبيق مجاني يحسب الأوقات على الهاتف دون اتصال، 39 مدينة، الطريقة المغربية، القبلة والتاريخ الهجري.",
-  "cta": "افتح مواقيت الصلاة",
+  "label_ar": "أدوات مذكورة",
+  "text": "Salat Times is a free app that calculates the prayer times on the phone with the Moroccan method, adds the Dhuhr and Maghrib offsets, covers 39 cities, and works with the connection off. Qibla and Hijri date included.",
+  "text_ar": "مواقيت الصلاة تطبيق مجاني يحسب الأوقات داخل الهاتف بالطريقة المغربية، ويضيف إضافتي الظهر والمغرب، ويغطي 39 مدينة، ويعمل والاتصال مغلق. مع اتجاه القبلة والتاريخ الهجري.",
+  "cta": "Open Salat Times",
+  "cta_ar": "افتح مواقيت الصلاة",
   "url": "https://ayoub-salat.surge.sh/"
  },
  "promptvault": {
   "label": "Tools mentioned",
+  "label_ar": "أدوات مذكورة",
   "text": "PromptVault is a free library of 40 working AI prompts for writing, marketing, business and coding, with a builder that turns a rough idea into a proper prompt. No account needed.",
+  "text_ar": "PromptVault مكتبة مجانية فيها 40 أمراً جاهزاً للذكاء الاصطناعي في الكتابة والتسويق والأعمال والبرمجة، مع أداة تحوّل فكرة بسيطة إلى أمر منظّم. لا يحتاج حساباً.",
   "cta": "Open PromptVault",
+  "cta_ar": "افتح PromptVault",
   "url": "https://ayoub-promptvault.surge.sh/"
  }
 }
