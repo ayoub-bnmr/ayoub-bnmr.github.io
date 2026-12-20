@@ -7,9 +7,19 @@ What we have added to these sites, so nothing is discovered months later.
 | Where | Key name on GitHub | Added | What it can do | How to remove |
 | --- | --- | --- | --- | --- |
 | repo `ayoub-bnmr/malaabnow` (football site, served at /malaabnow/) | `agent publishing (football site)` | 2026-12-20 | write, so the ad guard could be deployed | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_malaabnow` |
+| repo `ayoub-bnmr/arssi` (Arssi (Moroccan weddings), served at /arssi/) | `agent publishing (arssi) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_arssi` |
+| repo `ayoub-bnmr/darsghira` (Darsghira (small apartments), served at /darsghira/) | `agent publishing (darsghira) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_darsghira` |
+| repo `ayoub-bnmr/choghlmaroc` (Choghlmaroc (first job), served at /choghlmaroc/) | `agent publishing (choghlmaroc) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_choghlmaroc` |
+| repo `ayoub-bnmr/wirdi` (Wirdi (daily Islamic practice), served at /wirdi/) | `agent publishing (wirdi) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_wirdi` |
+| repo `ayoub-bnmr/mizaniya` (Mizaniya (halal personal finance), served at /mizaniya/) | `agent publishing (mizaniya) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_mizaniya` |
+| repo `ayoub-bnmr/dar-matbakh` (Dar Matbakh (Moroccan cooking), served at /dar-matbakh/) | `agent publishing (dar-matbakh) 20 Dec` | 2026-12-20 | write, so the site could move from surge.sh to github.io and be verified in Search Console | GitHub: repo Settings -> Deploy keys -> delete that key. Local private key: `~/.ssh/gh_dar-matbakh` |
 | repo `ayoub-bnmr/ayoub-bnmr.github.io` (this site) | read-only deploy key used for publishing (key comment `agent-publishing`) | before 2026-12-17 | read only; pushes to this repo use the same key and are accepted | GitHub: repo Settings -> Deploy keys -> delete it. Local private key: `~/.ssh/gh_deploy` |
 
 If a private key file is lost or leaked, delete the key on GitHub first, then generate a new pair and add it back. Do not keep using a key whose file may have left the machine.
+
+## Sites that moved off surge.sh (2026-12-20)
+
+Six sites were served from `*.surge.sh`. Surge replaces every subdomain's `robots.txt` with its own, which contains `Disallow: /` and the line "surge.sh subdomains are not indexed by search engines", so none of them could ever be indexed. They now serve from `https://ayoub-bnmr.github.io/<name>/` with canonical and sitemap pointing there. The old surge copies are left in place and are not linked from anywhere; they cannot rank.
 
 ## Standing rules
 
