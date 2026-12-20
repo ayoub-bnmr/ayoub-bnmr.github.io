@@ -518,7 +518,7 @@ for LANG in ALL_LANGS:
     smi.append("<sitemap><loc>%s/sitemap-%s.xml</loc></sitemap>" % (BASE, LANG))
 smi.append("</sitemapindex>")
 write("sitemap.xml", "\n".join(smi))
-write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE)
+write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\nSitemap: https://ayoub-bnmr.github.io/malaabnow/sitemap.xml\n" % BASE)
 
 # ---- redirect stubs for the old English URLs ----
 for a in PUBLISHED:
