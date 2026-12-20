@@ -212,7 +212,11 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
     analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
     analytics += '<script src="/assets/ad-guard.js" defer></script>\n'
     analytics += '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
-    analytics += '<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">\n'
+    _csp = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org "
+            "https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; "
+            "connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'")
+    analytics += '<meta http-equiv="Content-Security-Policy" content="%s">\n' % _csp
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in lds)
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">\n'
