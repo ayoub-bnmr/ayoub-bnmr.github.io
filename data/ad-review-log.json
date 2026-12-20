@@ -299,5 +299,15 @@
    "piracy"
   ],
   "note": "football site: guard not deployed yet (repo write denied to deploy key); streaming tiles still serve there"
+ },
+ {
+  "at": "2026-12-20T01:18:47Z",
+  "page": "/malaabnow/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "ad guard live on football site: dropped 1 streaming tile, kept 3 non-streaming tiles which rendered"
  }
 ]
