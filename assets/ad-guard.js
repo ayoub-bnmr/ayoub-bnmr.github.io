@@ -82,7 +82,29 @@
   "sports betting",
   "poker",
   "roulette",
-  "crypto casino"
+  "crypto casino",
+  "lonely",
+  "lonely tonight",
+  "waiting for you",
+  "waitng for you",
+  "are you alone",
+  "meet local",
+  "local girls",
+  "girls near you",
+  "women near you",
+  "men near you",
+  "discreet",
+  "no strings",
+  "flirt",
+  "flirting",
+  "chat with her",
+  "chat with him",
+  "mature women",
+  "sugar",
+  "dating app",
+  "find a date",
+  "date tonight",
+  "singles near"
  ]
 };
   var state = { dropped: [], kept: 0, checked: 0 };
