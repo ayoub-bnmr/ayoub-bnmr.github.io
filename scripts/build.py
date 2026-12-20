@@ -76,15 +76,18 @@ def mini_md(text):
     return "\n".join(out)
 
 
-def inline_product(p):
+def inline_product(p, lang="en"):
     """A single relevant product link inside the article body, not a banner."""
     key = p.get("product")
     prod = products.get(key) if key else None
     if not prod:
         return ""
+    text = prod.get("text_" + lang) or prod.get("text", "")
+    cta = prod.get("cta_" + lang) or prod.get("cta", "")
+    label = prod.get("label_" + lang) or prod.get("label", "")
     return ('<p class="product-link"><span class="pl-label">%s:</span> %s '
             '<a href="%s" rel="noopener">%s &rarr;</a></p>'
-            % (esc(prod["label"]), esc(prod["text"]), esc(prod["url"]), esc(prod["cta"])))
+            % (esc(label), esc(text), esc(prod["url"]), esc(cta)))
 
 def ad_slot(slot, seed=""):
     """Ad markup for a slot: network code if configured, plus a house ad for our own products."""
@@ -333,7 +336,7 @@ for LANG in LANGS:
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
                     % (slug, esc(a["title"])))
         body.append(ad_slot("post-top", slug))
-        body.append(inline_product(a))
+        body.append(inline_product(a, LANG))
         body.append(mini_md(a["body"]))
         body.append(inlink)
         body.append(ad_slot("post-bottom", slug))
@@ -564,3 +567,4 @@ if _iq.exists():
 print("built: editions=%s english=%d | %s" % (
     ",".join("%s:%d" % (l, len(ART[l])) for l in LANGS), len(ART["en"]),
     "next post %s" % (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))
+
