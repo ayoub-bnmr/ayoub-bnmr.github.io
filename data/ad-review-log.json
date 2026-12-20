@@ -309,5 +309,23 @@
    "piracy"
   ],
   "note": "ad guard live on football site: dropped 1 streaming tile, kept 3 non-streaming tiles which rendered"
+ },
+ {
+  "at": "2026-12-20T07:48:12Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [],
+  "note": "daily review: 4 native tiles (Stanley Cup, VPN 'public Wi-Fi', French Open, bank protection); 0 dropped by guard; top slot served 1 gaming banner"
+ },
+ {
+  "at": "2026-12-20T07:48:12Z",
+  "page": "/en/post/phone-repair-data/",
+  "placement": "post-bottom",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "daily review: guard dropped 3 streaming tiles (watch/stream/streaming), kept 1 sports tile; post-top served 1 app ad"
  }
 ]
