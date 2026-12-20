@@ -282,6 +282,11 @@ def load_lang(lang):
 TRANS = {l: load_lang(l) for l in LANGS}
 
 
+def img_slug(a):
+    """Image name for an article: a per-edition override from the translation file, else the slug."""
+    return a.get("image_override") or a["slug"]
+
+
 def articles(lang):
     """Localised article list for one edition. Non-English editions carry only real translations."""
     out = []
@@ -296,6 +301,8 @@ def articles(lang):
         q.update(title=t["title"], excerpt=t["excerpt"], body=t["body"])
         if t.get("query"):
             q["query"] = t["query"]
+        if t.get("image"):
+            q["image_override"] = t["image"]
         out.append(q)
     return out
 
@@ -334,7 +341,7 @@ for LANG in LANGS:
         body.append('<p class="meta">%s %s &middot; %s</p>'
                     % (esc(U["by"]), esc(site.get("author", "Ayoub Bnmr")), fmt_date(a["publish_at"])))
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
-                    % (slug, esc(a["title"])))
+                    % (img_slug(a), esc(a["title"])))
         body.append(ad_slot("post-top", slug))
         body.append(inline_product(a, LANG))
         body.append(mini_md(a["body"]))
@@ -350,7 +357,7 @@ for LANG in LANGS:
         curl = BASE + url_post(LANG, slug)
         ld = [{"@context": "https://schema.org", "@type": "TechArticle",
                "headline": a["title"][:110], "description": desc,
-               "image": [BASE + "/images/%s.jpg" % slug],
+               "image": [BASE + "/images/%s.jpg" % img_slug(a)],
                "datePublished": a["publish_at"].isoformat(), "dateModified": a["publish_at"].isoformat(),
                "inLanguage": LANG, "articleSection": sec_label(LANG, main_sec) if main_sec else "",
                "author": {"@type": "Person", "name": site.get("author", "Ayoub Bnmr"), "url": BASE + url_page(LANG, "about")},
@@ -364,7 +371,7 @@ for LANG in LANGS:
                      "item": BASE + url_sec(LANG, main_sec)}] if main_sec else []) +
                   [{"@type": "ListItem", "position": 3 if main_sec else 2, "name": a["title"]}]}]
         write("%s/post/%s/index.html" % (LANG, slug),
-              page(ptitle(a["title"]), desc, "\n".join(body), curl, image=BASE + "/images/%s.jpg" % slug,
+              page(ptitle(a["title"]), desc, "\n".join(body), curl, image=BASE + "/images/%s.jpg" % img_slug(a),
                    og_type="article", jsonld=ld, lang=LANG, alts=alts))
 
     # -- section pages --
