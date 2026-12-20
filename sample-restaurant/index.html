@@ -7,121 +7,223 @@
 <meta name="description" content="A sample one-page site for a small restaurant: menu, hours, address and a WhatsApp order button.">
 <style>
   :root{
-    --ink:#201914; --ink-2:#5d5047; --sand:#faf6f1; --card:#fffdfa;
-    --line:#e7ddd2; --terra:#b4552d; --terra-dark:#8f3f1f;
+    --ink:#171310; --ink-2:#6b5f55; --sand:#fbf8f4; --card:#ffffff;
+    --line:#ece5dc; --accent:#b4552d; --accent-soft:#f4e6de;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --shadow:0 1px 2px rgba(23,19,16,.04), 0 12px 32px rgba(23,19,16,.07);
+    --shadow-soft:0 1px 2px rgba(23,19,16,.03), 0 6px 18px rgba(23,19,16,.05);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-  header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-  .sample{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark);border:1px solid var(--terra);border-radius:999px;padding:5px 12px;margin-bottom:22px}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,9vw,60px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
-  .loc{color:var(--ink-2);font-size:15px;margin:0 0 18px}
-  .intro{font-size:18px;color:var(--ink-2);margin:0;max-width:56ch}
-  .photos{display:grid;grid-template-columns:1fr;gap:12px;margin:28px 0 10px}
-  @media(min-width:640px){.photos{grid-template-columns:1.2fr 1fr 1fr;align-items:start}}
-  .photos img{width:100%;height:auto;display:block;border-radius:10px;background:#eee6dc}
-  .credit{font-size:12px;color:var(--ink-2);margin:6px 0 0}
-  section{padding:34px 0;border-bottom:1px solid var(--line)}
-  h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 18px}
-  dl.facts{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
-  @media(min-width:640px){dl.facts{grid-template-columns:180px 1fr}}
-  dl.facts dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding-top:3px}
-  dl.facts dd{margin:0}
-  ul.menu{list-style:none;margin:0;padding:0}
-  ul.menu li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}
-  ul.menu li:last-child{border-bottom:0}
-  .dish{font-weight:600}
-  .desc{display:block;font-weight:400;color:var(--ink-2);font-size:15px}
-  .price{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--terra-dark);font-weight:600}
-  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 8px}
-  .cta h2{margin-top:0}
-  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;margin-top:6px}
-  .btn:hover{background:var(--terra-dark)}
-  .btn-sample{cursor:default;opacity:.95}
-  .note{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
-  .map{position:relative;margin:18px 0 0;height:180px;border:1px solid var(--line);border-radius:12px;background:
-    repeating-linear-gradient(0deg,transparent 0 23px,rgba(93,80,71,.07) 23px 24px),
-    repeating-linear-gradient(90deg,transparent 0 23px,rgba(93,80,71,.07) 23px 24px),
-    linear-gradient(160deg,#f3ece3,#e9e0d4);display:flex;align-items:center;justify-content:center}
-  .map-pin{position:absolute;left:50%;top:46%;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);background:var(--terra);box-shadow:0 0 0 6px rgba(180,85,45,.15)}
-  .map-label{position:absolute;left:50%;top:calc(46% + 26px);transform:translateX(-50%);font-size:13px;color:var(--ink-2)}
-  .call-row{margin:18px 0 0}
-  ol.included{margin:0;padding-left:22px}
-  ol.included li{margin:9px 0}
-  footer{padding:28px 0 56px;font-size:13px;color:var(--ink-2)}
-  footer p{margin:0 0 8px}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .narrow{max-width:760px}
+
+  /* hero */
+  .hero{position:relative;min-height:clamp(420px,72vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#2b2320}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.42) 0%,rgba(12,9,7,.12) 34%,rgba(12,9,7,.62) 78%,rgba(12,9,7,.86) 100%)}
+  .hero-inner{position:relative;z-index:2;width:100%;padding:0 22px 44px;max-width:1080px;margin:0 auto;color:#fff}
+  .sample{position:absolute;z-index:3;top:18px;left:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(12,9,7,.42);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,10vw,92px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
+  .lede{font-size:clamp(16px,2.2vw,19px);color:rgba(255,255,255,.92);margin:0;max-width:34ch}
+
+  /* sections */
+  section{padding:clamp(44px,7vw,80px) 0}
+  section + section{padding-top:0}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+  .sub{color:var(--ink-2);margin:0 0 28px;font-size:15px}
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow-soft);padding:22px}
+
+  /* facts */
+  .facts{display:grid;gap:14px;grid-template-columns:1fr}
+  @media(min-width:720px){.facts{grid-template-columns:repeat(3,1fr)}}
+  .fact{background:var(--card);border-radius:16px;box-shadow:var(--shadow-soft);padding:18px 20px}
+  .fact dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+  .fact dd{margin:0;font-size:16px;line-height:1.45}
+
+  /* map */
+  .map{position:relative;margin:22px 0 0;height:200px;border-radius:18px;overflow:hidden;background:
+    repeating-linear-gradient(0deg,transparent 0 26px,rgba(107,95,85,.08) 26px 27px),
+    repeating-linear-gradient(90deg,transparent 0 26px,rgba(107,95,85,.08) 26px 27px),
+    linear-gradient(160deg,#f2ece3,#e6ded2);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
+  .pin{position:absolute;left:50%;top:44%;width:18px;height:18px;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);background:var(--accent);box-shadow:0 0 0 8px rgba(180,85,45,.14)}
+  .map-label{position:absolute;left:50%;top:calc(44% + 30px);transform:translateX(-50%);font-size:13px;color:var(--ink-2);white-space:nowrap}
+
+  /* buttons (non-clickable samples) */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(180,85,45,.22);cursor:default;user-select:none}
+  .btn-ghost{background:var(--card);color:var(--accent);box-shadow:var(--shadow-soft)}
+  .note{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2);max-width:44ch}
+
+  /* menu */
+  .menu{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;box-shadow:var(--shadow-soft);padding:6px 22px}
+  .menu li{display:flex;align-items:baseline;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .menu li:last-child{border-bottom:0}
+  .dish{flex:1;min-width:0}
+  .dish strong{display:block;font-weight:600;font-size:17px}
+  .dish span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:3px}
+  .price{font-family:var(--serif);font-size:22px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gallery figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft);background:#eee6dc}
+  .gallery figure:first-child{grid-column:1 / -1}
+  .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .gallery figure:first-child img{aspect-ratio:16/10}
+  @media(min-width:720px){
+    .gallery{grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;height:460px}
+    .gallery figure:first-child{grid-column:1;grid-row:1 / span 2}
+    .gallery img{aspect-ratio:auto;height:100%}
+  }
+
+  /* order card */
+  .order{background:linear-gradient(180deg,#fff, #fdf9f5);border-radius:22px;box-shadow:var(--shadow);padding:clamp(24px,4vw,38px)}
+  .order h2{margin-bottom:10px}
+  .order p{margin:0 0 20px;color:var(--ink-2);max-width:46ch}
+
+  /* included list */
+  ol.included{margin:0;padding:0;list-style:none;counter-reset:i;display:grid;gap:12px}
+  ol.included li{counter-increment:i;position:relative;padding:16px 18px 16px 54px;background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft);font-size:15.5px}
+  ol.included li:before{content:counter(i);position:absolute;left:16px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+
+  footer{padding:36px 0 120px;color:var(--ink-2);font-size:13px}
+  footer p{margin:0 0 8px;max-width:70ch}
+
+  /* sticky order bar on phones */
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,244,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .28s ease}
+  .sticky.show{transform:translateY(0)}
+  .sticky .btn{flex:1;padding:13px 18px;font-size:15px}
+  .sticky .s-note{font-size:11px;line-height:1.35;color:var(--ink-2);max-width:40%}
+  @media(min-width:820px){.sticky{display:none} footer{padding-bottom:56px}}
+
+  /* gentle motion */
+  .rise{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .rise.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}.sticky{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="hero">
-    <span class="sample">Sample page · not a real restaurant</span>
+
+<header class="hero">
+  <span class="sample">Sample page · not a real restaurant</span>
+  <img src="room.jpg" alt="Dining room with vaulted arches, a brass lamp and set tables" width="864" height="1152" fetchpriority="high">
+  <div class="hero-inner">
     <h1>Dar Zitoun</h1>
-    <p class="loc">Moroccan kitchen · sample location</p>
-    <p class="intro">This is what a one-page site looks like for a small restaurant: the menu, the hours, the address, and a button that sends the order straight to WhatsApp. Your name, your photos and your menu replace these.</p>
-    <div class="photos">
-      <img src="room.jpg" alt="A small dining room with carved plaster walls and low light" width="864" height="1152">
-      <img src="tagine-olives.jpg" alt="A meat tagine with olives and vegetables in a clay dish" width="939" height="1200">
-      <img src="tagine.jpg" alt="A vegetable tagine with carrots and potatoes in a clay dish" width="1200" height="900">
-    </div>
-    <p class="credit">Sample photographs from Wikimedia Commons under CC BY-SA: Anderson Sady, and two CC BY-SA 4.0 contributors. A client's own photos replace them.</p>
-  </header>
+    <p class="lede">Moroccan kitchen · sample location. This is what a one-page site looks like: the menu, the hours, the address and an order button.</p>
+  </div>
+</header>
 
+<main>
   <section>
-    <h2>Find us</h2>
-    <dl class="facts">
-      <dt>Address</dt><dd>12 Market Lane</dd>
-      <dt>Hours</dt><dd>Monday to Saturday, 12:00 to 23:00. Closed Sunday.</dd>
-      <dt>Orders</dt><dd>Eat in, takeaway, or delivery within 3 km</dd>
-    </dl>
-    <div class="map" aria-label="Map placeholder">
-      <span class="map-pin"></span>
-      <span class="map-label">Map of the restaurant's street</span>
-    </div>
-    <p class="note">Sample map, not interactive: a real site embeds the restaurant's own address here, tappable to open in their maps app.</p>
-    <p class="call-row"><span class="btn btn-sample btn-call">Call the restaurant</span></p>
-    <p class="note">Sample call button, not clickable: on a real site it dials the restaurant's own number in one tap.</p>
-  </section>
-
-  <section>
-    <h2>The menu</h2>
-    <ul class="menu">
-      <li><span class="dish">Tajine de poulet, citron confit<span class="desc">Chicken, preserved lemon, green olives</span></span><span class="price">$14</span></li>
-      <li><span class="dish">Tajine d’agneau, pruneaux et amandes<span class="desc">Lamb, prunes, toasted almonds</span></span><span class="price">$18</span></li>
-      <li><span class="dish">Harira<span class="desc">Tomato, lentil and chickpea soup</span></span><span class="price">$6</span></li>
-      <li><span class="dish">Couscous royal<span class="desc">Friday only, seven vegetables</span></span><span class="price">$17</span></li>
-      <li><span class="dish">Thé à la menthe<span class="desc">Gunpowder green tea, fresh mint</span></span><span class="price">$4</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="cta">
-      <h2>Order on WhatsApp</h2>
-      <p>One tap and the order is already written: two chicken tagines, one harira, delivery to their street. No app to install, no commission, and it lands on the number you already use.</p>
-      <span class="btn btn-sample">Order on WhatsApp</span>
-      <p class="note">Sample button, not clickable: on a real site it opens WhatsApp with the order already written, addressed to the restaurant's own number.</p>
+    <div class="wrap">
+      <h2 class="rise">Find us</h2>
+      <p class="sub rise">A quiet room, a short menu, and orders that go straight to your phone.</p>
+      <dl class="facts rise">
+        <div class="fact"><dt>Address</dt><dd>12 Market Lane</dd></div>
+        <div class="fact"><dt>Hours</dt><dd>Monday to Saturday<br>12:00 to 23:00 · closed Sunday</dd></div>
+        <div class="fact"><dt>Orders</dt><dd>Eat in, takeaway, or delivery within 3 km</dd></div>
+      </dl>
+      <div class="map rise" aria-label="Map placeholder">
+        <span class="pin"></span>
+        <span class="map-label">Map of the restaurant's street</span>
+      </div>
+      <p class="note rise">Sample map, not interactive: a real site embeds the restaurant's own address here, tappable to open in their maps app.</p>
+      <p class="rise" style="margin:20px 0 0"><span class="btn btn-ghost">Call the restaurant</span></p>
+      <p class="note rise">Sample call button, not clickable: on a real site it dials the restaurant's own number in one tap.</p>
     </div>
   </section>
 
   <section>
-    <h2>What the $99 includes</h2>
-    <ol class="included">
-      <li>A page that opens in under a second on a phone, on a slow connection too.</li>
-      <li>Menu, hours, address, a map and a tap-to-call button.</li>
-      <li>A WhatsApp button that opens with the order already written out.</li>
-      <li>Your own photos, cropped and sized properly, plus a still image for the page.</li>
-      <li>Live in three days, on your own domain or a free address.</li>
-    </ol>
+    <div class="wrap">
+      <h2 class="rise">The menu</h2>
+      <p class="sub rise">Five dishes, cooked the same way every day.</p>
+      <ul class="menu rise">
+        <li><span class="dish"><strong>Tajine de poulet, citron confit</strong><span>Chicken, preserved lemon, green olives</span></span><span class="price">$14</span></li>
+        <li><span class="dish"><strong>Tajine d’agneau, pruneaux et amandes</strong><span>Lamb, prunes, toasted almonds</span></span><span class="price">$18</span></li>
+        <li><span class="dish"><strong>Harira</strong><span>Tomato, lentil and chickpea soup</span></span><span class="price">$6</span></li>
+        <li><span class="dish"><strong>Couscous royal</strong><span>Friday only, seven vegetables</span></span><span class="price">$17</span></li>
+        <li><span class="dish"><strong>Thé à la menthe</strong><span>Gunpowder green tea, fresh mint</span></span><span class="price">$4</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="rise">The room and the plates</h2>
+      <p class="sub rise">Your own photos replace these, cropped and sized the same way.</p>
+      <div class="gallery rise">
+        <figure><img src="room.jpg" alt="Interior of the dining room" width="864" height="1152" loading="lazy"></figure>
+        <figure><img src="tagine-olives.jpg" alt="Chicken tagine with green olives and preserved lemon" width="939" height="1200" loading="lazy"></figure>
+        <figure><img src="tagine.jpg" alt="Vegetable tagine with carrots and potatoes in a clay dish" width="1200" height="900" loading="lazy"></figure>
+      </div>
+      <p class="note rise">Sample photographs from Wikimedia Commons under CC BY-SA: Anderson Sady, and two CC BY-SA 4.0 contributors. A client's own photos replace them.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <div class="order rise">
+        <h2>Order on WhatsApp</h2>
+        <p>One tap and the order is already written: two chicken tagines, one harira, delivery to their street. No app to install, no commission, and it lands on the number you already use.</p>
+        <span class="btn">Order on WhatsApp</span>
+        <p class="note">Sample button, not clickable: on a real site it opens WhatsApp with the order already written, addressed to the restaurant's own number.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 class="rise">What the $99 includes</h2>
+      <ol class="included rise">
+        <li>A page that opens in under a second on a phone, on a slow connection too.</li>
+        <li>Menu, hours, address, a map and a tap-to-call button.</li>
+        <li>A WhatsApp button that opens with the order already written out.</li>
+        <li>Your own photos, cropped and sized properly, plus a still image for the page.</li>
+        <li>Live in three days, on your own domain or a free address.</li>
+      </ol>
+    </div>
   </section>
 
   <footer>
-    <p>Sample page built on 20 December 2026 as a demonstration. It is not a real restaurant: the address and the prices are placeholders.</p>
-    <p>Photographs: Wikimedia Commons, CC BY-SA, credited above.</p>
+    <div class="wrap">
+      <p>Sample page built on 20 December 2026 as a demonstration. It is not a real restaurant: the address and the prices are placeholders.</p>
+      <p>Photographs: Wikimedia Commons, CC BY-SA, credited above.</p>
+    </div>
   </footer>
+</main>
+
+<div class="sticky" id="orderBar">
+  <span class="btn">Order on WhatsApp</span>
+  <span class="s-note">Sample, not clickable</span>
 </div>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".rise");
+  if (!("IntersectionObserver" in window) || reduced) {
+    for (var i=0;i<items.length;i++) items[i].classList.add("in");
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    for (var j=0;j<items.length;j++) io.observe(items[j]);
+  }
+  var bar = document.getElementById("orderBar");
+  var last = 0;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if (y > 320) bar.classList.add("show"); else bar.classList.remove("show");
+    last = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
