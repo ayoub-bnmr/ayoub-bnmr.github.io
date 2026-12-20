@@ -491,7 +491,8 @@ pick = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' %
             '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
             % (url_home(l), esc(LANG_NAMES[l]), esc(lui(l)["tagline"]), len(ART[l])) for l in LANGS)]
 write("index.html", page(SITE_NAME, UI["en"]["picker_line"], "\n".join(pick), BASE + "/",
-                         lang="en", alts=home_alts))
+                         lang="en", alts=home_alts,
+                         extra_head='<meta name="p:domain_verify" content="04c209a4db5cfd1ecd406dd6b497faf3"/>\n'))
 
 # ---- TV mode: one big-screen page, crawlable ----
 _tv = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p>'
