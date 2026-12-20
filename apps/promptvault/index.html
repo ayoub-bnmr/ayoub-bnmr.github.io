@@ -247,5 +247,6 @@ function fallback(t, done){
 paintCats(); render();
 if("serviceWorker" in navigator){ addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
 </script>
+<script src="ad-guard.js" defer></script>
 </body>
 </html>
