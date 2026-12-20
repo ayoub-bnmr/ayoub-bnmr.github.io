@@ -1,0 +1,18 @@
+{
+  "name": "مواقيت الصلاة - Salat Times",
+  "short_name": "مواقيت الصلاة",
+  "description": "مواقيت الصلاة الخمس، اتجاه القبلة، التاريخ الهجري، ومسبحة. تعمل بدون إنترنت.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#07130f",
+  "theme_color": "#07130f",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concrete mix and cement bags</title>
+<link rel="canonical" href="https://ayoub-bnmr.github.io/apps/hub/tools/concrete-mix/">
+<meta name="description" content="Cement bags, sand, gravel and water for a slab or footing at a chosen mix.">
+<meta name="theme-color" content="#0f1424">
+<style>
+:root{--bg:#0f1424;--card:#16203a;--line:#26314d;--txt:#eef2ff;--dim:#9fb0d0;--acc:#2b5cff;--warn:#e2a33c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.out .big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.out .k{font-size:13px;color:var(--dim);margin-top:2px}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600}
+.note{font-size:12px;color:var(--dim);margin-top:16px;line-height:1.5}
+.warn{color:var(--warn)}
+.ad{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>Concrete mix and cement bags</h1>
+<p class="sub">Cement bags, sand, gravel and water for a slab or footing at a chosen mix.</p>
+
+<div class="row">
+<div><label>Length (m)</label><input id="L" type="number" inputmode="decimal" value="4" step="0.01" min="0"></div>
+<div><label>Width (m)</label><input id="W" type="number" inputmode="decimal" value="3" step="0.01" min="0"></div>
+<div><label>Thickness (cm)</label><input id="T" type="number" inputmode="decimal" value="10" step="0.5" min="0"></div>
+</div>
+<label>Mix by volume (cement : sand : gravel)</label>
+<select id="mix">
+<option value="1,2,3">1 : 2 : 3  (C25, slabs and general work)</option>
+<option value="1,1.5,3" selected>1 : 1.5 : 3  (C30, structural)</option>
+<option value="1,3,6">1 : 3 : 6  (C15, blinding and fill)</option>
+</select>
+<label>Bag size (kg)</label>
+<input id="bag" type="number" inputmode="decimal" value="50" step="5" min="5">
+<div class="out" id="out"></div>
+
+<p class="note">Works offline. No account, no sign-in, nothing sent anywhere.</p>
+<div class="ad">Ad space</div>
+</main>
+<script>
+function calc(){
+  var L=+document.getElementById('L').value||0, W=+document.getElementById('W').value||0, T=(+document.getElementById('T').value||0)/100;
+  var mix=document.getElementById('mix').value.split(',').map(Number);
+  var bag=+document.getElementById('bag').value||50;
+  var out=document.getElementById('out');
+  if(!(L>0&&W>0&&T>0)){out.innerHTML='<div class="k">Enter length, width and thickness.</div>';return;}
+  var wet=L*W*T;
+  var dry=wet*1.54;
+  var parts=mix[0]+mix[1]+mix[2];
+  var cementVol=dry*mix[0]/parts;
+  var sandVol=dry*mix[1]/parts;
+  var gravelVol=dry*mix[2]/parts;
+  var cementKg=cementVol*1440;
+  var bags=Math.ceil(cementKg/bag);
+  var water=cementKg*0.5;
+  out.innerHTML='<div class="big">'+bags+' bags</div><div class="k">of '+bag+' kg cement for '+wet.toFixed(2)+' m³ of concrete</div>'+
+   '<div class="line"><span>Wet volume</span><b>'+wet.toFixed(2)+' m³</b></div>'+
+   '<div class="line"><span>Cement</span><b>'+Math.round(cementKg)+' kg ('+cementVol.toFixed(2)+' m³)</b></div>'+
+   '<div class="line"><span>Sand</span><b>'+sandVol.toFixed(2)+' m³</b></div>'+
+   '<div class="line"><span>Gravel</span><b>'+gravelVol.toFixed(2)+' m³</b></div>'+
+   '<div class="line"><span>Water, approx.</span><b>'+Math.round(water)+' L</b></div>';
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>

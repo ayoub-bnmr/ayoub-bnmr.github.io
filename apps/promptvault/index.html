@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PromptVault - 40 AI prompts that actually work</title>
+<link rel="canonical" href="https://ayoub-bnmr.github.io/apps/promptvault/">
+<meta name="description" content="A free, offline library of tested AI prompts for writing, marketing, business, coding and study, plus a prompt builder. Works with ChatGPT, Claude, Gemini and any assistant.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d0b1f">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#0d0b1f;--card:#171334;--card2:#1e1940;--line:#2c2456;--txt:#ecebff;--dim:#9c96c9;--acc:#a78bfa;--acc2:#7c5cff;--gold:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 20% -10%,#241a52,#0d0b1f 60%);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
+header{max-width:900px;margin:0 auto;padding:20px 16px 8px}
+h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.2px}
+.sub{color:var(--dim);font-size:12.5px;margin-top:3px}
+main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input[type=search]{flex:1 1 200px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--txt);font:inherit;outline:none}
+input[type=search]:focus{border-color:#4b3f8f}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.chips button.on{background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(124,92,255,.25));color:var(--txt);border-color:#4b3f8f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{font-size:10.5px;color:var(--acc);background:rgba(167,139,250,.12);border:1px solid #3b2f76;border-radius:6px;padding:2px 7px;white-space:nowrap;font-weight:600;letter-spacing:.3px}
+.p{color:#c9c4ee;font-size:13.5px;white-space:pre-wrap;margin:8px 0 0;display:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.55}
+.card.open .p{display:block}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#120c2e;border:0;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+.star{background:none;border:0;color:var(--dim);font-size:17px;cursor:pointer;padding:0 2px;line-height:1}
+.star.on{color:var(--gold)}
+.builder label{display:block;font-size:11.5px;color:var(--dim);margin:10px 0 5px;text-transform:uppercase;letter-spacing:.6px}
+.builder input,.builder textarea{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--txt);font:inherit;outline:none}
+.builder textarea{min-height:64px;resize:vertical}
+.out{margin-top:12px;background:#0f0c26;border:1px dashed var(--line);border-radius:10px;padding:12px;font-family:ui-monospace,Menlo,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;min-height:20px}
+.ad-slot{margin:12px 0}
+.ad-slot[data-on="1"]{min-height:90px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+
+.house{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.house b{display:block;font-size:14px;margin-bottom:2px}
+.house span{color:var(--dim);font-size:12.5px}
+footer{max-width:900px;margin:0 auto;padding:0 16px 30px;color:var(--dim);font-size:12px;text-align:center}
+footer a{color:var(--dim)}
+.count{color:var(--dim);font-size:12px;margin:4px 0 8px}
+h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:22px 0 8px}
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PromptVault - 40 AI prompts">
+<meta property="og:description" content="40 tested AI prompts for writing, marketing, business and coding, plus a prompt builder. Free, works offline.">
+<meta property="og:url" content="https://ayoub-bnmr.github.io/apps/promptvault/">
+<meta property="og:image" content="/apps/promptvault/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+  <h1>PromptVault</h1>
+  <div class="sub">40 tested prompts for real work. Copy, paste, done. Works with any assistant.</div>
+</header>
+<main>
+  <div class="ad-slot" id="ad-top"></div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search prompts (e.g. cold email, resume, bug)">
+    <button class="btn alt" id="favBtn">★ Favorites</button>
+  </div>
+  <div class="chips" id="cats"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+
+  <h2 class="sec">Prompt builder</h2>
+  <div class="card builder">
+    <label>Role - who should the assistant be?</label>
+    <input id="b-role" placeholder="a senior product marketer at a SaaS company">
+    <label>Task - what exactly do you want?</label>
+    <textarea id="b-task" placeholder="write a 120-word launch email for our new time-tracking feature"></textarea>
+    <label>Context - what it must know</label>
+    <textarea id="b-ctx" placeholder="audience: 2,000 existing users on the free plan; tone: friendly, no hype"></textarea>
+    <label>Constraints</label>
+    <input id="b-cons" placeholder="no buzzwords, no em dashes, one clear call to action">
+    <label>Output format</label>
+    <input id="b-fmt" placeholder="subject line + body, plain text">
+    <div class="acts">
+      <button class="btn" id="b-build">Build prompt</button>
+      <button class="btn alt" id="b-copy">Copy</button>
+    </div>
+    <div class="out" id="b-out">Fill the fields and press Build prompt.</div>
+  </div>
+
+  <div class="ad-slot" id="ad-bottom"></div>
+</main>
+<a class="house" href="https://payhip.com/b/BkOq2">
+  <b>The Dark Psychology Playbook</b>
+  <span>How to read people, spot manipulation and never be controlled again. 5.99 USD &rarr;</span>
+</a>
+<a class="house" href="/apps/hub/">
+  <b>More apps by Ayoub Bnmr</b>
+  <span>PromptVault is one of three free apps. See the others &rarr;</span>
+</a>
+<footer><p>PromptVault by Ayoub Bnmr &middot; <a href="privacy.html">Privacy</a></p></footer>
+<script src="ads.js"></script>
+<script>
+"use strict";
+const PROMPTS = [
+{c:"Writing",t:"Cut the fluff",p:"You are a ruthless copy editor. Rewrite the text below so every sentence earns its place.\nRules: keep the meaning and the facts, cut at least 30% of the words, remove filler, buzzwords, cliches and hedging, keep the author's voice, no em dashes.\nReturn only the rewritten text, then a one-line note on what you cut.\n\nTEXT:\n[paste here]"},
+{c:"Writing",t:"Turn notes into an article",p:"Turn the notes below into a 700-word article for [audience].\nStructure: a specific opening scene or number, 3 sections with subheads, a short practical checklist at the end.\nRules: no invented facts, no generic intros, active voice, sentences under 25 words on average. If a fact is missing, mark it [TODO] instead of guessing.\n\nNOTES:\n[paste here]"},
+{c:"Writing",t:"Email that gets a reply",p:"Write a short email to [person, role] about [topic].\nRules: under 120 words, subject line under 6 words, one ask only, no flattery, no 'I hope this finds you well', state the value in the first two lines, end with a concrete yes/no question.\nGive me 3 versions: direct, warm, and very short."},
+{c:"Writing",t:"Fix my grammar, keep my voice",p:"Correct grammar, spelling and punctuation in the text below. Do not rewrite my style, do not make it more formal, do not change word choice unless it is wrong.\nThen list the changes you made in a short table: original, corrected, reason.\n\nTEXT:\n[paste here]"},
+{c:"Writing",t:"Summarize anything",p:"Summarize the text below in three layers:\n1. One sentence a busy person can read in 5 seconds.\n2. Five bullet points with the substance.\n3. The three claims that matter most and, for each, whether the text supports it with evidence.\nDo not add information that is not in the text.\n\nTEXT:\n[paste here]"},
+{c:"Marketing",t:"Cold email sequence",p:"You are a B2B sales writer. Write a 3-email cold sequence to [role] at [company type] about [offer].\nEmail 1: problem-first, 90 words, one question. Email 2 (day 3): one concrete proof point, 70 words. Email 3 (day 7): short close, 45 words, easy no.\nRules: no hype, no 'revolutionary', no fake urgency, one idea per email, subject lines under 5 words."},
+{c:"Marketing",t:"Landing page copy",p:"Write landing page copy for [product] for [audience].\nDeliver: headline (max 10 words), subheadline (max 20), three benefit blocks with a bold lead and two lines each, an objection-handling section with 4 Q&As, and a final CTA.\nRules: lead with the outcome the buyer gets, use their words not ours, no superlatives without proof, flag any claim that needs a number."},
+{c:"Marketing",t:"Ad angles from one product",p:"Give me 10 ad angles for [product] aimed at [audience].\nFor each: the angle in 5 words, the hook line, the one emotion it targets, and who it will NOT work on.\nCover different motivations: saving time, saving money, status, fear of loss, curiosity, simplicity, trust, speed.\nNo generic angles like 'quality you can trust'."},
+{c:"Marketing",t:"SEO brief that ranks",p:"Build an SEO content brief for the keyword '[keyword]'.\nInclude: search intent in one line, the 5 questions a searcher actually wants answered, an outline with H2/H3, entities and terms to include, internal link ideas, and what most top-ranking pages miss.\nDo not invent search volumes; mark estimates as estimates."},
+{c:"Marketing",t:"Social post that isn't cringe",p:"Write 5 short social posts about [topic] for [platform].\nRules: first line must work alone as the hook, no hashtag spam, no 'game-changer', no emoji strings, one idea per post, each under 60 words, and one of them should be a plain-spoken contrarian take.\nAdd a one-line note on why each hook works."},
+{c:"Business",t:"Validate my idea",p:"Act as a skeptical early-stage investor. Here is my idea: [describe].\nGive me: the 3 assumptions that must be true for this to work, the cheapest test for each, the strongest reason it fails, who already does it and why I might still win, and the one question I am avoiding.\nBe blunt. Do not compliment the idea."},
+{c:"Business",t:"Pricing options",p:"I sell [product/service] to [customer]. Cost to deliver is [X], competitors charge [Y].\nPropose 3 pricing structures (not just numbers) and for each: what it signals, who it attracts, who it repels, the risk, and how to test it in 2 weeks without rebuilding anything.\nThen recommend one and say what evidence would change your mind."},
+{c:"Business",t:"One-page business plan",p:"Write a one-page plan for [business].\nSections: customer and the pain in their words, offer, price and unit economics, how the first 10 customers are found, what must be true in 90 days, the biggest risk.\nEvery number must be labeled as a guess or a fact. Keep it under 400 words."},
+{c:"Business",t:"Difficult client message",p:"Write a message to a client saying [bad news, e.g. the deadline moves by a week].\nRules: no excuses, own the delay in the first line, state the new date, state what you are doing to prevent a repeat, offer one concrete remedy, keep it under 120 words, calm tone, no grovelling."},
+{c:"Business",t:"Meeting to decisions",p:"Here are my raw meeting notes. Extract: decisions made, owners and dates, open questions, and anything that was discussed but not decided.\nFlag anything that looks like a decision but has no owner.\nReturn a table plus a 5-line summary I can send to the team.\n\nNOTES:\n[paste here]"},
+{c:"Coding",t:"Explain this code",p:"Explain the code below like a senior engineer onboarding me.\nCover: what it does in one sentence, the data flow step by step, the non-obvious parts, anything that looks like a bug or a trap, and how I would test it.\nThen give a shorter version if the intent was X.\n\nCODE:\n[paste here]"},
+{c:"Coding",t:"Find the bug",p:"Here is a bug report and the relevant code.\n1. Restate the bug in one sentence.\n2. List the 3 most likely causes, ranked, with the evidence for each.\n3. Give the smallest test that would confirm or kill each cause.\n4. Only after that, propose a fix.\nDo not rewrite the whole file.\n\nBUG:\n[paste here]\n\nCODE:\n[paste here]"},
+{c:"Coding",t:"Code review",p:"Review this code as a strict reviewer.\nReport only: correctness bugs, security issues, performance traps, and readability problems that will cost someone time later. For each: file/line, why it matters, and the smallest fix.\nSkip style preferences. If it is fine, say so in one line.\n\nCODE:\n[paste here]"},
+{c:"Coding",t:"Write tests first",p:"Write tests for this function before any implementation.\nCover: the happy path, empty and null input, boundary values, malformed input, and one case that would break a naive implementation.\nUse [framework]. Name each test after the behavior, not the method. Then list what you deliberately did not test and why.\n\nCODE:\n[paste here]"},
+{c:"Coding",t:"Regex, explained",p:"I need a regex that [describe what to match, with 3 examples that should match and 3 that should not].\nGive the regex, a plain-English line-by-line explanation, the edge cases it mishandles, and a safer alternative if regex is the wrong tool."},
+{c:"Coding",t:"SQL from a question",p:"Given these tables: [schema].\nWrite a SQL query that answers: [question].\nExplain the query in plain English, note the indexes it needs, and give a version that stays correct if the data has duplicates.\nIf my question is ambiguous, ask before writing."},
+{c:"Learning",t:"Learn anything in layers",p:"Teach me [topic] in four layers, stopping after each so I can say continue:\n1. The one idea, in two sentences.\n2. A concrete example I already understand.\n3. The parts that confuse most beginners and why.\n4. A 5-question self-test with answers hidden at the end.\nNo jargon without a plain definition."},
+{c:"Learning",t:"Socratic tutor",p:"Be my tutor for [topic]. Do not give me the answer.\nAsk me one question at a time, starting from what I already know, and adapt: if I am wrong, give a hint, not the solution; if I am right, push one level deeper.\nAfter 10 questions, tell me what I actually understand and what I only think I understand."},
+{c:"Learning",t:"Study plan that fits my life",p:"I want to learn [skill] and I can study [X] minutes a day, [Y] days a week, for [Z] weeks.\nBuild a plan with weekly outcomes (not topics), one small deliverable per week, spaced review points, and a way to test myself at week 2, 4 and 6.\nBe realistic: cut content rather than overloading days."},
+{c:"Learning",t:"Explain a paper or doc",p:"Explain the document below to someone with basic knowledge of the field.\nGive: the problem, the method in plain words, the result with the actual numbers, the limitation the authors admit, the limitation they do not admit, and why it matters (or does not).\n\nDOCUMENT:\n[paste here]"},
+{c:"Career",t:"Resume rewrite",p:"Rewrite these resume bullets for a [role] application.\nRules: start with a verb, lead with the result, add a number wherever one exists (ask me if missing), drop adjectives, one line each, ATS-friendly plain text.\nThen tell me which bullets are weak even after rewriting and what evidence would fix them.\n\nBULLETS:\n[paste here]"},
+{c:"Career",t:"Interview prep",p:"I am interviewing for [role] at [company type].\nGive me: the 8 questions most likely asked, what the interviewer is really testing with each, a strong answer structure (not a script), and 5 questions I should ask that show judgment.\nThen run a mock interview with me, one question at a time, and score my answers bluntly."},
+{c:"Career",t:"Salary negotiation",p:"Help me negotiate an offer: role [X], offer [Y], my evidence [Z], market [W].\nGive me the counter script in my voice, the number to anchor on and why, the three pushbacks I will hear with a reply for each, and the point where I should accept.\nKeep my leverage real: flag any claim I cannot back up."},
+{c:"Career",t:"Freelance proposal that wins",p:"Write a proposal for this job post: [paste post].\nStructure: one line proving I read the post, the outcome I will deliver, how I work in 3 steps, timeline, price with one option, one relevant proof point.\nRules: under 180 words, no 'I am excited', no list of skills, end with a question that moves to a call."},
+{c:"Design",t:"UX review of a screen",p:"Review this screen as a senior product designer.\nReport: the one action the user should take and whether it is obvious, 3 concrete friction points with the fix, accessibility issues (contrast, tap size, labels), and what to remove.\nOrder by impact. Be specific about elements, not generic advice.\n\nSCREEN: [describe or paste the copy/structure]"},
+{c:"Design",t:"Name and tagline",p:"Name a [product type] for [audience]. It does [one line]. Tone: [tone].\nGive 12 names in 3 groups (descriptive, evocative, invented), each with a one-line tagline, and flag any that will be hard to say, spell, or search.\nThen pick the 3 strongest and say why in one line each."},
+{c:"Design",t:"Microcopy pass",p:"Rewrite this interface copy: [paste].\nRules: buttons say what happens ('Save changes', not 'Submit'), errors say what went wrong and what to do next, empty states say what to do first, no exclamation marks, no humor in error states.\nReturn a table: location, before, after, why."},
+{c:"Productivity",t:"Plan my week",p:"Here is everything on my plate this week: [list]. My fixed commitments: [calendar].\nBuild a week plan: 3 outcomes that matter, what to drop or delay with a reason, a daily schedule with deep-work blocks, and the one thing I should say no to.\nBe honest if the list does not fit the time."},
+{c:"Productivity",t:"Inbox triage rules",p:"Design inbox rules for me. My role: [role]. My recurring email types: [list].\nGive: labels, filters (plain rules I can type into Gmail), what to auto-archive, what deserves a template reply, and a 2-minute daily routine.\nKeep it to what one person can maintain."},
+{c:"Productivity",t:"Decision helper",p:"I need to decide: [decision]. Options: [A], [B], [C].\nAsk me up to 5 questions that would actually change the answer, then give: a weighted comparison, the reversible vs irreversible parts, the cost of waiting, and a recommendation with the strongest argument against it."},
+{c:"Productivity",t:"Turn a goal into a system",p:"My goal is [goal] by [date]. My constraints: [time, money, energy].\nTurn it into a system: the daily minimum that counts, the weekly check, the leading indicator I can control, what to do on a bad day, and the first action in the next 10 minutes.\nNo motivation talk."},
+{c:"AI",t:"Better prompt from a rough one",p:"Here is my rough prompt: [paste].\nRewrite it into a precise prompt with: role, task, context, constraints, output format, and a success check.\nThen list what you had to guess about my intent, as questions I should answer.\nKeep it under 150 words."},
+{c:"AI",t:"Check the AI's own answer",p:"Before you answer, tell me: which parts of my question depend on facts you may not know, which parts depend on your training cutoff, and where you would need a current source.\nThen answer, and mark every claim that should be verified with [verify]."},
+{c:"AI",t:"Second opinion on a draft",p:"Here is a draft I wrote: [paste].\nReview it as the person it is for, not as a writing teacher.\nTell me: the one thing that would make them stop reading, the claim they will not believe, the question they will ask that the draft does not answer, and the sentence to delete first.\nThen give a revised version that keeps my voice. Be direct; do not soften it."},
+{c:"AI",t:"Extract structured data",p:"Extract the data below into a table with these columns: [columns].\nRules: leave a cell empty rather than guessing, keep original wording for names, normalize dates to YYYY-MM-DD, and add a final row 'unclear' listing anything you could not classify.\nOutput CSV only.\n\nDATA:\n[paste here]"}
+];
+const CATS = ["All","Writing","Marketing","Business","Coding","Learning","Career","Design","Productivity","AI"];
+let state = {cat:"All", q:"", favs:new Set(), favOnly:false};
+try{ state.favs = new Set(JSON.parse(localStorage.getItem("pv.favs")||"[]")); }catch(e){}
+const listEl = document.getElementById("list"), catsEl = document.getElementById("cats"), countEl = document.getElementById("count");
+
+CATS.forEach(function(c){
+  const b = document.createElement("button");
+  b.textContent = c; if(c===state.cat) b.className="on";
+  b.onclick = function(){ state.cat=c; state.favOnly=false; paintCats(); render(); };
+  catsEl.appendChild(b);
+});
+function paintCats(){
+  [...catsEl.children].forEach(function(b){ b.className = (b.textContent===state.cat && !state.favOnly) ? "on" : ""; });
+  document.getElementById("favBtn").className = state.favOnly ? "btn" : "btn alt";
+}
+function key(p){ return p.c+"|"+p.t; }
+function render(){
+  const q = state.q.toLowerCase();
+  const items = PROMPTS.filter(function(p){
+    if(state.favOnly && !state.favs.has(key(p))) return false;
+    if(!state.favOnly && state.cat!=="All" && p.c!==state.cat) return false;
+    if(q && !(p.t+" "+p.c+" "+p.p).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  countEl.textContent = items.length + " prompt" + (items.length===1?"":"s") + (state.favOnly?" in favorites":"");
+  listEl.innerHTML = "";
+  items.forEach(function(p){
+    const k = key(p);
+    const card = document.createElement("div");
+    card.className = "card";
+    const h = document.createElement("h3");
+    const left = document.createElement("span");
+    left.textContent = p.t;
+    const right = document.createElement("span");
+    right.style.display="flex"; right.style.gap="8px"; right.style.alignItems="center";
+    const tag = document.createElement("span"); tag.className="tag"; tag.textContent=p.c;
+    const star = document.createElement("button");
+    star.className = "star" + (state.favs.has(k)?" on":""); star.textContent = state.favs.has(k)?"★":"☆";
+    star.title = "Favorite";
+    star.onclick = function(e){
+      e.stopPropagation();
+      if(state.favs.has(k)) state.favs.delete(k); else state.favs.add(k);
+      try{ localStorage.setItem("pv.favs", JSON.stringify([...state.favs])); }catch(e2){}
+      render();
+    };
+    right.appendChild(tag); right.appendChild(star);
+    h.appendChild(left); h.appendChild(right);
+    const body = document.createElement("p"); body.className="p"; body.textContent = p.p;
+    const acts = document.createElement("div"); acts.className="acts";
+    const toggle = document.createElement("button"); toggle.className="btn alt"; toggle.textContent="Show prompt";
+    toggle.onclick = function(){ card.classList.toggle("open"); toggle.textContent = card.classList.contains("open")?"Hide prompt":"Show prompt"; };
+    const cp = document.createElement("button"); cp.className="btn"; cp.textContent="Copy";
+    cp.onclick = function(){ copyText(p.p, cp); };
+    acts.appendChild(toggle); acts.appendChild(cp);
+    card.appendChild(h); card.appendChild(acts); card.appendChild(body);
+    listEl.appendChild(card);
+  });
+  if(!items.length){
+    const d = document.createElement("div"); d.className="card"; d.textContent="No prompt matches that. Try another word or another category.";
+    listEl.appendChild(d);
+  }
+}
+document.getElementById("q").oninput = function(e){ state.q = e.target.value; render(); };
+document.getElementById("favBtn").onclick = function(){ state.favOnly = !state.favOnly; paintCats(); render(); };
+
+document.getElementById("b-build").onclick = function(){
+  const role = document.getElementById("b-role").value.trim();
+  const task = document.getElementById("b-task").value.trim();
+  const ctx = document.getElementById("b-ctx").value.trim();
+  const cons = document.getElementById("b-cons").value.trim();
+  const fmt = document.getElementById("b-fmt").value.trim();
+  if(!task){ document.getElementById("b-out").textContent = "Add at least the task."; return; }
+  let s = "";
+  if(role) s += "You are " + role.replace(/\.$/,"") + ".\n\n";
+  s += "TASK\n" + task + "\n";
+  if(ctx) s += "\nCONTEXT\n" + ctx + "\n";
+  if(cons) s += "\nCONSTRAINTS\n" + cons + "\n";
+  if(fmt) s += "\nOUTPUT FORMAT\n" + fmt + "\n";
+  s += "\nBEFORE YOU ANSWER\nAsk me up to 3 questions if something essential is missing. If nothing is missing, start.\n\nQUALITY CHECK\nBefore finishing, check your answer against the task and the constraints, and fix what fails.";
+  document.getElementById("b-out").textContent = s;
+};
+document.getElementById("b-copy").onclick = function(){
+  const t = document.getElementById("b-out").textContent;
+  copyText(t, document.getElementById("b-copy"));
+};
+function copyText(t, btn){
+  if(!t) return;
+  const done = function(){ const old = btn.textContent; btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = old; }, 1200); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){ fallback(t, done); }); }
+  else fallback(t, done);
+}
+function fallback(t, done){
+  const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){}
+  ta.remove();
+}
+paintCats(); render();
+if("serviceWorker" in navigator){ addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>
+</body>
+</html>

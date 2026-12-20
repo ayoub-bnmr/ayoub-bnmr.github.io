@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint and primer quantity</title>
+<link rel="canonical" href="https://ayoub-bnmr.github.io/apps/hub/tools/paint-coverage/">
+<meta name="description" content="Litres of paint and tins to buy for a room, by coats and coverage.">
+<meta name="theme-color" content="#0f1424">
+<style>
+:root{--bg:#0f1424;--card:#16203a;--line:#26314d;--txt:#eef2ff;--dim:#9fb0d0;--acc:#2b5cff;--warn:#e2a33c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.out .big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.out .k{font-size:13px;color:var(--dim);margin-top:2px}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600}
+.note{font-size:12px;color:var(--dim);margin-top:16px;line-height:1.5}
+.warn{color:var(--warn)}
+.ad{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>Paint and primer quantity</h1>
+<p class="sub">Litres of paint and tins to buy for a room, by coats and coverage.</p>
+
+<div class="row">
+<div><label>Wall length (m)</label><input id="wl" type="number" inputmode="decimal" value="4" step="0.01" min="0"></div>
+<div><label>Wall height (m)</label><input id="wh" type="number" inputmode="decimal" value="2.7" step="0.01" min="0"></div>
+</div>
+<div class="row">
+<div><label>Number of walls</label><input id="nw" type="number" inputmode="numeric" value="4" min="1" step="1"></div>
+<div><label>Coats</label><input id="coats" type="number" inputmode="numeric" value="2" min="1" step="1"></div>
+</div>
+<div class="row">
+<div><label>Doors and windows</label><input id="dwn" type="number" inputmode="numeric" value="2" min="0" step="1"></div>
+<div><label>Tin size (L)</label><input id="tin" type="number" inputmode="decimal" value="15" step="0.5" min="0.5"></div>
+</div>
+<label>Coverage of your paint (m² per litre)</label>
+<input id="cov" type="number" inputmode="decimal" value="10" step="0.5" min="1">
+<div class="out" id="out"></div>
+
+<p class="note">Works offline. No account, no sign-in, nothing sent anywhere.</p>
+<div class="ad">Ad space</div>
+</main>
+<script>
+function calc(){
+  var wl=+document.getElementById('wl').value||0, wh=+document.getElementById('wh').value||0;
+  var nw=+document.getElementById('nw').value||0, coats=+document.getElementById('coats').value||1;
+  var dwn=+document.getElementById('dwn').value||0, tin=+document.getElementById('tin').value||1;
+  var cov=+document.getElementById('cov').value||10;
+  var out=document.getElementById('out');
+  if(!(wl>0&&wh>0&&nw>0)){out.innerHTML='<div class="k">Fill in the wall size and how many walls.</div>';return;}
+  var gross=wl*wh*nw;
+  var openings=dwn*1.8;
+  var net=Math.max(0,gross-openings);
+  var litres=net*coats/cov;
+  var tins=Math.ceil(litres/tin);
+  var primer=Math.ceil(net/cov*1.0);
+  out.innerHTML='<div class="big">'+litres.toFixed(1)+' L</div><div class="k">for '+coats+' coat'+(coats>1?'s':'')+' over '+net.toFixed(1)+' m²</div>'+
+   '<div class="line"><span>Wall area, before openings</span><b>'+gross.toFixed(1)+' m²</b></div>'+
+   '<div class="line"><span>Doors and windows removed</span><b>'+openings.toFixed(1)+' m²</b></div>'+
+   '<div class="line"><span>Tins of '+tin+' L</span><b>'+tins+'</b></div>'+
+   '<div class="line"><span>Primer, one coat</span><b>'+primer+' L</b></div>';
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>

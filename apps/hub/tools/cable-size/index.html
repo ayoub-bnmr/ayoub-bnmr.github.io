@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable size and voltage drop</title>
+<link rel="canonical" href="https://ayoub-bnmr.github.io/apps/hub/tools/cable-size/">
+<meta name="description" content="Pick the cable section for a load, a run length and a voltage drop limit.">
+<meta name="theme-color" content="#0f1424">
+<style>
+:root{--bg:#0f1424;--card:#16203a;--line:#26314d;--txt:#eef2ff;--dim:#9fb0d0;--acc:#2b5cff;--warn:#e2a33c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.out .big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.out .k{font-size:13px;color:var(--dim);margin-top:2px}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600}
+.note{font-size:12px;color:var(--dim);margin-top:16px;line-height:1.5}
+.warn{color:var(--warn)}
+.ad{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>Cable size and voltage drop</h1>
+<p class="sub">Pick the cable section for a load, a run length and a voltage drop limit.</p>
+
+<label>Supply</label>
+<select id="ph"><option value="1">Single phase 230 V</option><option value="3">Three phase 400 V</option></select>
+<div class="row">
+<div><label>Load</label><input id="load" type="number" inputmode="decimal" value="16" min="0" step="0.1"></div>
+<div><label>Unit</label><select id="unit"><option value="a">Amps</option><option value="kw">kW</option></select></div>
+</div>
+<label>Cable length, one way (m)</label>
+<input id="len" type="number" inputmode="decimal" value="25" min="0" step="1">
+<div class="row">
+<div><label>Conductor</label><select id="mat"><option value="cu">Copper</option><option value="al">Aluminium</option></select></div>
+<div><label>Max voltage drop</label><select id="drop"><option value="3">3 %</option><option value="5" selected>5 %</option><option value="8">8 %</option></select></div>
+</div>
+<div class="out" id="out"></div>
+
+<p class="note">Works offline. No account, no sign-in, nothing sent anywhere.</p>
+<div class="ad">Ad space</div>
+</main>
+<script>
+var SEC=[1.5,2.5,4,6,10,16,25,35,50,70];
+var AMP_CU=[15.5,21,28,36,50,68,89,110,134,171];
+var AMP_AL=[12,16.5,22,28,39,53,70,86,104,133];
+var RHO={cu:0.0225,al:0.036};
+function calc(){
+  var ph=+document.getElementById('ph').value;
+  var raw=+document.getElementById('load').value||0;
+  var unit=document.getElementById('unit').value;
+  var L=+document.getElementById('len').value||0;
+  var mat=document.getElementById('mat').value;
+  var maxDrop=+document.getElementById('drop').value;
+  var V = ph===1?230:400;
+  var I = unit==='kw' ? (ph===1? raw*1000/V : raw*1000/(1.732*V)) : raw;
+  var amp = mat==='cu'?AMP_CU:AMP_AL;
+  var rho = RHO[mat];
+  var out=document.getElementById('out');
+  if(!(I>0)||!(L>0)){out.innerHTML='<div class="k">Enter a load and a length.</div>';return;}
+  var pick=null, drop=0;
+  for(var i=0;i<SEC.length;i++){
+    var S=SEC[i];
+    var d = (ph===1? 2:1.732) * rho * L * I / S;
+    var pct = d/V*100;
+    if(amp[i]>=I && pct<=maxDrop){pick=S;drop=pct;break;}
+  }
+  if(pick===null){
+    var S2=SEC[SEC.length-1];
+    var d2=(ph===1?2:1.732)*rho*L*I/S2;
+    out.innerHTML='<div class="big warn">Above the table</div><div class="k">No section up to 70 mm2 meets both the current and the drop limit. Use a bigger cable or shorten the run.</div>'+
+      '<div class="line"><span>Current</span><b>'+I.toFixed(1)+' A</b></div>'+
+      '<div class="line"><span>Drop at 70 mm2</span><b>'+(d2/V*100).toFixed(1)+' %</b></div>';
+    return;
+  }
+  out.innerHTML='<div class="big">'+pick+' mm²</div><div class="k">smallest section that carries the current and stays inside the drop limit</div>'+
+    '<div class="line"><span>Current</span><b>'+I.toFixed(1)+' A</b></div>'+
+    '<div class="line"><span>Cable rating at this section</span><b>'+amp[SEC.indexOf(pick)]+' A</b></div>'+
+    '<div class="line"><span>Voltage drop</span><b>'+drop.toFixed(2)+' % ('+(drop*V/100).toFixed(1)+' V)</b></div>'+
+    '<div class="line"><span>Length used</span><b>'+L+' m</b></div>';
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>

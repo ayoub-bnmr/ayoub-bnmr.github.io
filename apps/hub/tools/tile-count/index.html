@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tile count and boxes</title>
+<link rel="canonical" href="https://ayoub-bnmr.github.io/apps/hub/tools/tile-count/">
+<meta name="description" content="Tiles, boxes, adhesive and grout for a floor, with wastage.">
+<meta name="theme-color" content="#0f1424">
+<style>
+:root{--bg:#0f1424;--card:#16203a;--line:#26314d;--txt:#eef2ff;--dim:#9fb0d0;--acc:#2b5cff;--warn:#e2a33c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:22px;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;color:var(--dim);margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.out{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.out .big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.out .k{font-size:13px;color:var(--dim);margin-top:2px}
+.line{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line:last-child{border-bottom:0}
+.line b{font-weight:600}
+.note{font-size:12px;color:var(--dim);margin-top:16px;line-height:1.5}
+.warn{color:var(--warn)}
+.ad{margin-top:22px;border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+<h1>Tile count and boxes</h1>
+<p class="sub">Tiles, boxes, adhesive and grout for a floor, with wastage.</p>
+
+<div class="row">
+<div><label>Room length (m)</label><input id="rl" type="number" inputmode="decimal" value="4" step="0.01" min="0"></div>
+<div><label>Room width (m)</label><input id="rw" type="number" inputmode="decimal" value="3" step="0.01" min="0"></div>
+</div>
+<div class="row">
+<div><label>Tile length (cm)</label><input id="tl" type="number" inputmode="decimal" value="60" step="1" min="1"></div>
+<div><label>Tile width (cm)</label><input id="tw" type="number" inputmode="decimal" value="60" step="1" min="1"></div>
+</div>
+<div class="row">
+<div><label>Wastage</label><select id="w"><option value="5">5 %</option><option value="10" selected>10 %</option><option value="15">15 %</option></select></div>
+<div><label>Tiles per box</label><input id="pb" type="number" inputmode="numeric" value="4" min="1" step="1"></div>
+</div>
+<div class="out" id="out"></div>
+
+<p class="note">Works offline. No account, no sign-in, nothing sent anywhere.</p>
+<div class="ad">Ad space</div>
+</main>
+<script>
+function calc(){
+  var rl=+document.getElementById('rl').value||0, rw=+document.getElementById('rw').value||0;
+  var tl=+document.getElementById('tl').value||0, tw=+document.getElementById('tw').value||0;
+  var w=+document.getElementById('w').value, pb=+document.getElementById('pb').value||1;
+  var out=document.getElementById('out');
+  if(!(rl>0&&rw>0&&tl>0&&tw>0)){out.innerHTML='<div class="k">Fill in the room and the tile size.</div>';return;}
+  var area=rl*rw, tile= (tl/100)*(tw/100);
+  var exact=area/tile, withW=Math.ceil(exact*(1+w/100));
+  var boxes=Math.ceil(withW/pb);
+  var adhesive=Math.ceil(area*4), grout=Math.ceil(area*0.5);
+  out.innerHTML='<div class="big">'+withW+' tiles</div><div class="k">including '+w+' % wastage</div>'+
+   '<div class="line"><span>Floor area</span><b>'+area.toFixed(2)+' m²</b></div>'+
+   '<div class="line"><span>Tiles without wastage</span><b>'+Math.ceil(exact)+'</b></div>'+
+   '<div class="line"><span>Boxes to buy</span><b>'+boxes+' ('+(boxes*pb)+' tiles)</b></div>'+
+   '<div class="line"><span>Tile adhesive, approx.</span><b>'+adhesive+' kg</b></div>'+
+   '<div class="line"><span>Grout, approx.</span><b>'+grout+' kg</b></div>';
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc);});
+calc();
+</script>
+</body>
+</html>
