@@ -45,7 +45,10 @@
   "watch without signup",
   "without signup",
   "watch in hd",
-  "football matches"
+  "football matches",
+  "live in hd",
+  "live hd",
+  "hd live"
  ]
 };
   var state = { dropped: [], kept: 0, checked: 0 };
