@@ -171,5 +171,45 @@
    "other"
   ],
   "note": "gaming banner"
+ },
+ {
+  "at": "2026-12-20T00:52:16Z",
+  "page": "/en/",
+  "placement": "top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "native banner, public wi-fi clickbait, after category block"
+ },
+ {
+  "at": "2026-12-20T00:52:16Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "native banner tiles, free football streaming and movie watch-now offers, after category block"
+ },
+ {
+  "at": "2026-12-20T00:52:16Z",
+  "page": "/en/post/email-aliases/",
+  "placement": "post-top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "public wi-fi clickbait banner, after category block"
+ },
+ {
+  "at": "2026-12-20T00:52:16Z",
+  "page": "/malaabnow/",
+  "placement": "top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "public wi-fi clickbait banner, after category block"
  }
 ]
