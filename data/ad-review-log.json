@@ -241,5 +241,23 @@
    "other"
   ],
   "note": "public wi-fi clickbait 300x250 (dangers of using public wi-fi, learn more)"
+ },
+ {
+  "at": "2026-12-20T00:58:44Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "after Adsterra said streaming/piracy filter applied: still Mortal Kombat II full HD and FREE Football Streaming tiles plus two VPN tiles"
+ },
+ {
+  "at": "2026-12-20T00:58:44Z",
+  "page": "/malaabnow/",
+  "placement": "home-bottom",
+  "creatives_served": 0,
+  "flags": [],
+  "note": "after streaming filter claim: native banner slot empty (no tiles served this load)"
  }
 ]
