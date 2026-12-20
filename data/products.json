@@ -7,8 +7,20 @@
  },
  "apps": {
   "label": "Tools mentioned",
-  "text": "TechKit is a free offline web app with a password generator, unit converter, JSON formatter and subnet calculator. Nothing to install.",
+  "text": "TechKit is a free offline web app: password generator, unit converter, JSON formatter, Base64 and subnet calculator in one page. Nothing to install, works on a phone, and there is an Android file if you want it as an app.",
   "cta": "Open TechKit",
-  "url": "https://ayoub-apps.surge.sh/"
+  "url": "https://ayoub-techkit.surge.sh/"
+ },
+ "salat": {
+  "label": "Tools mentioned",
+  "text": "مواقيت الصلاة تطبيق مجاني يحسب الأوقات على الهاتف دون اتصال، 39 مدينة، الطريقة المغربية، القبلة والتاريخ الهجري.",
+  "cta": "افتح مواقيت الصلاة",
+  "url": "https://ayoub-salat.surge.sh/"
+ },
+ "promptvault": {
+  "label": "Tools mentioned",
+  "text": "PromptVault is a free library of 40 working AI prompts for writing, marketing, business and coding, with a builder that turns a rough idea into a proper prompt. No account needed.",
+  "cta": "Open PromptVault",
+  "url": "https://ayoub-promptvault.surge.sh/"
  }
 }
