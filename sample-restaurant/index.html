@@ -24,8 +24,9 @@
 
   /* hero */
   .hero{position:relative;min-height:clamp(420px,72vh,640px);display:flex;align-items:flex-end;overflow:hidden;background:#2b2320}
-  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
   .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.42) 0%,rgba(12,9,7,.12) 34%,rgba(12,9,7,.62) 78%,rgba(12,9,7,.86) 100%)}
+  @media(min-width:900px){.hero{min-height:clamp(360px,50vh,500px)}}
   .hero-inner{position:relative;z-index:2;width:100%;padding:0 22px 44px;max-width:1080px;margin:0 auto;color:#fff}
   .sample{position:absolute;z-index:3;top:18px;left:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(12,9,7,.42);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:6px 12px;backdrop-filter:blur(6px)}
   h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,10vw,92px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
@@ -109,7 +110,7 @@
 
 <header class="hero">
   <span class="sample">Sample page · not a real restaurant</span>
-  <img src="room.jpg" alt="Dining room with vaulted arches, a brass lamp and set tables" width="864" height="1152" fetchpriority="high">
+  <img src="tagine.jpg" alt="Vegetable tagine with carrots, potatoes and green beans in a clay dish" width="1200" height="900" fetchpriority="high">
   <div class="hero-inner">
     <h1>Dar Zitoun</h1>
     <p class="lede">Moroccan kitchen · sample location. This is what a one-page site looks like: the menu, the hours, the address and an order button.</p>
@@ -157,7 +158,7 @@
       <div class="gallery rise">
         <figure><img src="room.jpg" alt="Interior of the dining room" width="864" height="1152" loading="lazy"></figure>
         <figure><img src="tagine-olives.jpg" alt="Chicken tagine with green olives and preserved lemon" width="939" height="1200" loading="lazy"></figure>
-        <figure><img src="tagine.jpg" alt="Vegetable tagine with carrots and potatoes in a clay dish" width="1200" height="900" loading="lazy"></figure>
+        <figure><img src="room-detail.jpg" alt="Brass lantern and set tables in the dining room" width="700" height="622" loading="lazy"></figure>
       </div>
       <p class="note rise">Sample photographs from Wikimedia Commons under CC BY-SA: Anderson Sady, and two CC BY-SA 4.0 contributors. A client's own photos replace them.</p>
     </div>
