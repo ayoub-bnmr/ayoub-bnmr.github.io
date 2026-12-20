@@ -27,6 +27,17 @@ Six sites were served from `*.surge.sh`. Surge replaces every subdomain's `robot
 - No secrets in this repository, in any branch or in history. Ad network keys in `data/ads.json` are public publisher-side keys, not credentials.
 - `data/ad-blocklist.json` is data, and the guard generated from it only removes tiles; it never loads foreign script.
 
+## Sitemaps: external check, 2026-12-20
+
+Search Console shows "Impossible de récupérer le sitemap" (could not fetch) for every sitemap on this host. Checked from outside on 2026-12-20 with a Googlebot user agent, because that error gets re-investigated every few weeks otherwise:
+
+- `https://ayoub-bnmr.github.io/sitemap.xml` returns HTTP 200, `content-type: application/xml`, no redirect, and parses as a valid sitemapindex with 9 children.
+- Every child fetches the same way: sitemap-en (69 URLs), -ar (23), -fr (18), -es/-de/-it/-pt/-tr (12 each), sitemap-apps (9). `/malaabnow/sitemap.xml` is also a valid index whose six children return 400, 400, 400, 400, 400 and 236 URLs.
+- `robots.txt` allows all and names both sitemaps. No `x-robots-tag`, no `noindex` on the pages, canonical points at the github.io address.
+- The six migrated sites (`/arssi/` and the rest) each serve their own `robots.txt` with `Allow: /` and their own valid sitemap.
+
+Conclusion: nothing on our side refuses Googlebot. The failure is on Google's fetch side, most likely because the properties were unverified when the sitemaps were first submitted. Do not change the sitemaps again for this reason; re-check the Search Console status instead, and only investigate further if pages still show as not fetched after a few days.
+
 ## Sales sample page
 
 `/sample-restaurant/` (source: `sample-restaurant/` in this repo) is a sales sample we send to restaurant prospects, not part of the site. It is not linked from any navigation, not in any sitemap, and the build does not touch it. It contains no phone number, no WhatsApp link, no map embed and no external requests; every button on it is non-clickable and labelled as a sample. See `sample-restaurant/README.md`.
