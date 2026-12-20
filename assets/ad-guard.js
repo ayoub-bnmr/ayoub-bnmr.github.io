@@ -39,7 +39,13 @@
   "free streaming",
   "torrent",
   "putlocker",
-  "123movies"
+  "123movies",
+  "watch",
+  "watch worldwide",
+  "watch without signup",
+  "without signup",
+  "watch in hd",
+  "football matches"
  ]
 };
   var state = { dropped: [], kept: 0, checked: 0 };
