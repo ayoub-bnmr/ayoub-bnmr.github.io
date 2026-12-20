@@ -43,6 +43,13 @@
   .btn:hover{background:var(--terra-dark)}
   .btn-sample{cursor:default;opacity:.95}
   .note{margin:10px 0 0;font-size:13px;color:var(--ink-2)}
+  .map{position:relative;margin:18px 0 0;height:180px;border:1px solid var(--line);border-radius:12px;background:
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(93,80,71,.07) 23px 24px),
+    repeating-linear-gradient(90deg,transparent 0 23px,rgba(93,80,71,.07) 23px 24px),
+    linear-gradient(160deg,#f3ece3,#e9e0d4);display:flex;align-items:center;justify-content:center}
+  .map-pin{position:absolute;left:50%;top:46%;width:16px;height:16px;border-radius:50% 50% 50% 0;transform:translate(-50%,-50%) rotate(-45deg);background:var(--terra);box-shadow:0 0 0 6px rgba(180,85,45,.15)}
+  .map-label{position:absolute;left:50%;top:calc(46% + 26px);transform:translateX(-50%);font-size:13px;color:var(--ink-2)}
+  .call-row{margin:18px 0 0}
   ol.included{margin:0;padding-left:22px}
   ol.included li{margin:9px 0}
   footer{padding:28px 0 56px;font-size:13px;color:var(--ink-2)}
@@ -54,7 +61,7 @@
   <header class="hero">
     <span class="sample">Sample page · not a real restaurant</span>
     <h1>Dar Zitoun</h1>
-    <p class="loc">Casablanca · Moroccan kitchen</p>
+    <p class="loc">Moroccan kitchen · sample location</p>
     <p class="intro">This is what a one-page site looks like for a small restaurant: the menu, the hours, the address, and a button that sends the order straight to WhatsApp. Your name, your photos and your menu replace these.</p>
     <div class="photos">
       <img src="room.jpg" alt="A small dining room with carved plaster walls and low light" width="864" height="1152">
@@ -67,20 +74,27 @@
   <section>
     <h2>Find us</h2>
     <dl class="facts">
-      <dt>Address</dt><dd>12 rue des Oliviers, Casablanca</dd>
+      <dt>Address</dt><dd>12 Market Lane</dd>
       <dt>Hours</dt><dd>Monday to Saturday, 12:00 to 23:00. Closed Sunday.</dd>
       <dt>Orders</dt><dd>Eat in, takeaway, or delivery within 3 km</dd>
     </dl>
+    <div class="map" aria-label="Map placeholder">
+      <span class="map-pin"></span>
+      <span class="map-label">Map of the restaurant's street</span>
+    </div>
+    <p class="note">Sample map, not interactive: a real site embeds the restaurant's own address here, tappable to open in their maps app.</p>
+    <p class="call-row"><span class="btn btn-sample btn-call">Call the restaurant</span></p>
+    <p class="note">Sample call button, not clickable: on a real site it dials the restaurant's own number in one tap.</p>
   </section>
 
   <section>
     <h2>The menu</h2>
     <ul class="menu">
-      <li><span class="dish">Tajine de poulet, citron confit<span class="desc">Chicken, preserved lemon, green olives</span></span><span class="price">75 MAD</span></li>
-      <li><span class="dish">Tajine d’agneau, pruneaux et amandes<span class="desc">Lamb, prunes, toasted almonds</span></span><span class="price">95 MAD</span></li>
-      <li><span class="dish">Harira<span class="desc">Tomato, lentil and chickpea soup</span></span><span class="price">25 MAD</span></li>
-      <li><span class="dish">Couscous royal<span class="desc">Friday only, seven vegetables</span></span><span class="price">95 MAD</span></li>
-      <li><span class="dish">Thé à la menthe<span class="desc">Gunpowder green tea, fresh mint</span></span><span class="price">15 MAD</span></li>
+      <li><span class="dish">Tajine de poulet, citron confit<span class="desc">Chicken, preserved lemon, green olives</span></span><span class="price">$14</span></li>
+      <li><span class="dish">Tajine d’agneau, pruneaux et amandes<span class="desc">Lamb, prunes, toasted almonds</span></span><span class="price">$18</span></li>
+      <li><span class="dish">Harira<span class="desc">Tomato, lentil and chickpea soup</span></span><span class="price">$6</span></li>
+      <li><span class="dish">Couscous royal<span class="desc">Friday only, seven vegetables</span></span><span class="price">$17</span></li>
+      <li><span class="dish">Thé à la menthe<span class="desc">Gunpowder green tea, fresh mint</span></span><span class="price">$4</span></li>
     </ul>
   </section>
 
