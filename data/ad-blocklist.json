@@ -1,0 +1,14 @@
+{
+ "_comment": "Source of truth for the client-side ad guard. Edit and rebuild (scripts/build_adguard.py) to change what gets dropped. domains: click destinations to block. terms: words/phrases in a tile's headline that mark streaming or piracy offers (matched as whole words, case-insensitive).",
+ "domains": [
+  "putlocker.com", "123movies.com", "fmovies.to", "soap2day.to",
+  "watchseries.com", "primewire.li", "thepiratebay.org", "1337x.to",
+  "torrentgalaxy.to", "yts.mx", "eztv.re", "moviestowatch.tv"
+ ],
+ "terms": [
+  "stream", "streaming", "live stream", "watch free", "watch now", "watch online",
+  "watch hd", "watch football", "full hd", "free movie", "free movies", "hd movie",
+  "hd movies", "free football", "free soccer", "free nba", "free streaming",
+  "torrent", "putlocker", "123movies"
+ ]
+}

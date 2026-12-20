@@ -259,5 +259,15 @@
   "creatives_served": 0,
   "flags": [],
   "note": "after streaming filter claim: native banner slot empty (no tiles served this load)"
+ },
+ {
+  "at": "2026-12-20T01:01:00Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "post-filter load 01:00Z: NBA Playoffs watch free now, 100% free football streaming, Stream NBA games for free, plus public wi-fi VPN tile"
  }
 ]
