@@ -1,0 +1,25 @@
+name: Watch pages for unexpected change
+
+# Free defacement and uptime check. Runs hourly, hashes a few key pages, and
+# compares against the last recorded hashes in data/watch-state.json. If a page
+# changes outside the scheduled publish window, or stops answering, it opens an
+# issue so the change is noticed the same day instead of never.
+
+on:
+  schedule:
+    - cron: "45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/watch.py

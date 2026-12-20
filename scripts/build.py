@@ -211,6 +211,7 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             hl += '<link rel="alternate" hreflang="x-default" href="%s">\n' % esc(alts["en"])
     analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
     analytics += '<script src="/assets/ad-guard.js" defer></script>\n'
+    analytics += '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in lds)
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">\n'
