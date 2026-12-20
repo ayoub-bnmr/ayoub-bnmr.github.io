@@ -211,5 +211,35 @@
    "other"
   ],
   "note": "public wi-fi clickbait banner, after category block"
+ },
+ {
+  "at": "2026-12-20T00:56:38Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "native banner: movie piracy tiles (Spider-Man 3 stream now, Backrooms watch now, Kung Fu Panda 4 watch now, Monaco qualifying watch worldwide) after gambling/dating block; streaming filter requested"
+ },
+ {
+  "at": "2026-12-20T00:56:38Z",
+  "page": "/malaabnow/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "native banner: streaming/VPN tiles (Supergirl watch online, Royals playoff live in one click, VPN encrypt in one tap, activity exposed secure this connection); streaming filter requested"
+ },
+ {
+  "at": "2026-12-20T00:56:38Z",
+  "page": "/en/post/email-aliases/",
+  "placement": "post-top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "public wi-fi clickbait 300x250 (dangers of using public wi-fi, learn more)"
  }
 ]
