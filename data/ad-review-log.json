@@ -131,5 +131,45 @@
    "gambling"
   ],
   "note": "roulette gambling creative"
+ },
+ {
+  "at": "2026-12-20T00:18:59Z",
+  "page": "/en/",
+  "placement": "top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "native banner, public wi-fi clickbait"
+ },
+ {
+  "at": "2026-12-20T00:18:59Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "native banner tiles, movie streaming offers"
+ },
+ {
+  "at": "2026-12-20T00:18:59Z",
+  "page": "/en/post/how-free-apps-make-money/",
+  "placement": "post-top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "APK app-download banner"
+ },
+ {
+  "at": "2026-12-20T00:18:59Z",
+  "page": "/malaabnow/",
+  "placement": "top",
+  "creatives_served": 1,
+  "flags": [
+   "other"
+  ],
+  "note": "gaming banner"
  }
 ]
