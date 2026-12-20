@@ -269,5 +269,35 @@
    "piracy"
   ],
   "note": "post-filter load 01:00Z: NBA Playoffs watch free now, 100% free football streaming, Stream NBA games for free, plus public wi-fi VPN tile"
+ },
+ {
+  "at": "2026-12-20T01:08:45Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 4,
+  "flags": [
+   "piracy"
+  ],
+  "note": "client-side ad guard active: dropped 4 streaming tiles by headline match (streaming/watch terms); 3 non-streaming tiles kept on other loads"
+ },
+ {
+  "at": "2026-12-20T01:08:45Z",
+  "page": "/en/post/email-aliases/",
+  "placement": "post-bottom",
+  "creatives_served": 3,
+  "flags": [
+   "piracy"
+  ],
+  "note": "client-side ad guard active: dropped 3 streaming tiles, kept 1 non-streaming tile"
+ },
+ {
+  "at": "2026-12-20T01:08:45Z",
+  "page": "/malaabnow/",
+  "placement": "home-bottom",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "football site: guard not deployed yet (repo write denied to deploy key); streaming tiles still serve there"
  }
 ]
