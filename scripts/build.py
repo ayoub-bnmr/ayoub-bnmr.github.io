@@ -31,7 +31,13 @@ STEP = datetime.timedelta(minutes=1440.0 / max(CADENCE, 1))
 def esc(s):
     return html.escape(s, quote=True)
 
-def fmt_date(dt):
+AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو", "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"]
+
+
+def fmt_date(dt, lang=None):
+    """Visible dates. The Arabic edition renders its own month names; everything else stays English."""
+    if lang == "ar":
+        return "%d %s %d" % (dt.day, AR_MONTHS[dt.month - 1], dt.year)
     return dt.strftime("%B %-d, %Y") if os.name != "nt" else dt.strftime("%B %d, %Y")
 
 def schedule():
@@ -259,8 +265,8 @@ def card(p, lang="en"):
             '<div class="card-body">%s'
             '<h3><a href="%s">%s</a></h3>'
             '<p class="meta">%s</p><p>%s</p></div></article>'
-            ) % (url_post(lang, p["slug"]), p["slug"], esc(p["title"]), chip(p.get("category", ""), lang),
-                 url_post(lang, p["slug"]), esc(p["title"]), fmt_date(p["publish_at"]), esc(p.get("excerpt", "")))
+            ) % (url_post(lang, p["slug"]), img_slug(p), esc(p["title"]), chip(p.get("category", ""), lang),
+                 url_post(lang, p["slug"]), esc(p["title"]), fmt_date(p["publish_at"], lang), esc(p.get("excerpt", "")))
 
 
 def write(rel, content):
@@ -339,7 +345,7 @@ for LANG in LANGS:
         body.append("".join(crumb))
         body.append("<h1>%s</h1>" % esc(a["title"]))
         body.append('<p class="meta">%s %s &middot; %s</p>'
-                    % (esc(U["by"]), esc(site.get("author", "Ayoub Bnmr")), fmt_date(a["publish_at"])))
+                    % (esc(U["by"]), esc(site.get("author", "Ayoub Bnmr")), fmt_date(a["publish_at"], LANG)))
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
                     % (img_slug(a), esc(a["title"])))
         body.append(ad_slot("post-top", slug))
@@ -387,7 +393,7 @@ for LANG in LANGS:
             if len(items) > 12:
                 body.append('<ul class="list">%s</ul>' % "".join(
                     '<li><a href="%s">%s</a> <span class="cat">%s</span></li>'
-                    % (url_post(LANG, a["slug"]), esc(a["title"]), fmt_date(a["publish_at"])) for a in items[12:]))
+                    % (url_post(LANG, a["slug"]), esc(a["title"]), fmt_date(a["publish_at"], LANG)) for a in items[12:]))
         else:
             body.append('<p class="tagline">%s</p>' % esc(U["empty"]))
             body.append('<p><a href="%s">%s</a></p>' % (url_home(LANG), esc(U["home"])))
@@ -414,8 +420,8 @@ for LANG in LANGS:
         body.append('<article class="lead"><a href="%s"><img src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high"></a>'
                     '<div class="lead-body">%s<h2><a href="%s">%s</a></h2>'
                     '<p class="meta">%s</p><p>%s</p><p><a class="more" href="%s">%s &rarr;</a></p></div></article>'
-                    % (url_post(LANG, lead["slug"]), lead["slug"], esc(lead["title"]), chip(lead.get("category", ""), LANG),
-                       url_post(LANG, lead["slug"]), esc(lead["title"]), fmt_date(lead["publish_at"]),
+                    % (url_post(LANG, lead["slug"]), img_slug(lead), esc(lead["title"]), chip(lead.get("category", ""), LANG),
+                       url_post(LANG, lead["slug"]), esc(lead["title"]), fmt_date(lead["publish_at"], LANG),
                        esc(lead.get("excerpt", "")), url_post(LANG, lead["slug"]), esc(U["read"])))
         rest = ARTS[1:13]
         if rest:
@@ -442,7 +448,7 @@ for LANG in LANGS:
     # -- archive --
     by_date = {}
     for a in ARTS:
-        by_date.setdefault(fmt_date(a["publish_at"]), []).append(a)
+        by_date.setdefault(fmt_date(a["publish_at"], LANG), []).append(a)
     arch = ['<h1>%s</h1>' % esc(U["archive"]), '<p class="tagline">%d %s</p>' % (len(ARTS), esc(U["sofar"])),
             ad_slot("top", "archive-" + LANG)]
     for d, ps in by_date.items():
