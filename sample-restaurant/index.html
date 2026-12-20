@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar Zitoun — sample one-page site</title>
+<meta name="description" content="A sample one-page site for a small restaurant: menu, hours, address and a WhatsApp order button.">
+<style>
+  :root{
+    --ink:#201914; --ink-2:#5d5047; --sand:#faf6f1; --card:#fffdfa;
+    --line:#e7ddd2; --terra:#b4552d; --terra-dark:#8f3f1f;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .sample{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-dark);border:1px solid var(--terra);border-radius:999px;padding:5px 12px;margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,9vw,60px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  .loc{color:var(--ink-2);font-size:15px;margin:0 0 18px}
+  .intro{font-size:18px;color:var(--ink-2);margin:0;max-width:56ch}
+  .photos{display:grid;grid-template-columns:1fr;gap:12px;margin:28px 0 10px}
+  @media(min-width:640px){.photos{grid-template-columns:1.2fr 1fr 1fr;align-items:start}}
+  .photos img{width:100%;height:auto;display:block;border-radius:10px;background:#eee6dc}
+  .credit{font-size:12px;color:var(--ink-2);margin:6px 0 0}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 18px}
+  dl.facts{display:grid;grid-template-columns:1fr;gap:14px;margin:0}
+  @media(min-width:640px){dl.facts{grid-template-columns:180px 1fr}}
+  dl.facts dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding-top:3px}
+  dl.facts dd{margin:0}
+  ul.menu{list-style:none;margin:0;padding:0}
+  ul.menu li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line)}
+  ul.menu li:last-child{border-bottom:0}
+  .dish{font-weight:600}
+  .desc{display:block;font-weight:400;color:var(--ink-2);font-size:15px}
+  .price{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--terra-dark);font-weight:600}
+  .cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 8px}
+  .cta h2{margin-top:0}
+  .btn{display:inline-block;background:var(--terra);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;margin-top:6px}
+  .btn:hover{background:var(--terra-dark)}
+  ol.included{margin:0;padding-left:22px}
+  ol.included li{margin:9px 0}
+  footer{padding:28px 0 56px;font-size:13px;color:var(--ink-2)}
+  footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="sample">Sample page · not a real restaurant</span>
+    <h1>Dar Zitoun</h1>
+    <p class="loc">Casablanca · Moroccan kitchen</p>
+    <p class="intro">This is what a one-page site looks like for a small restaurant: the menu, the hours, the address, and a button that sends the order straight to WhatsApp. Your name, your photos and your menu replace these.</p>
+    <div class="photos">
+      <img src="room.jpg" alt="A small dining room with carved plaster walls and low light" width="864" height="1152">
+      <img src="tagine-olives.jpg" alt="A meat tagine with olives and vegetables in a clay dish" width="939" height="1200">
+      <img src="tagine.jpg" alt="A vegetable tagine with carrots and potatoes in a clay dish" width="1200" height="900">
+    </div>
+    <p class="credit">Sample photographs from Wikimedia Commons under CC BY-SA: Anderson Sady, and two CC BY-SA 4.0 contributors. A client's own photos replace them.</p>
+  </header>
+
+  <section>
+    <h2>Find us</h2>
+    <dl class="facts">
+      <dt>Address</dt><dd>12 rue des Oliviers, Casablanca</dd>
+      <dt>Hours</dt><dd>Monday to Saturday, 12:00 to 23:00. Closed Sunday.</dd>
+      <dt>Phone</dt><dd>+212 6 00 00 00 00</dd>
+      <dt>Orders</dt><dd>Eat in, takeaway, or delivery within 3 km</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>The menu</h2>
+    <ul class="menu">
+      <li><span class="dish">Tajine de poulet, citron confit<span class="desc">Chicken, preserved lemon, green olives</span></span><span class="price">75 MAD</span></li>
+      <li><span class="dish">Tajine d’agneau, pruneaux et amandes<span class="desc">Lamb, prunes, toasted almonds</span></span><span class="price">95 MAD</span></li>
+      <li><span class="dish">Harira<span class="desc">Tomato, lentil and chickpea soup</span></span><span class="price">25 MAD</span></li>
+      <li><span class="dish">Couscous royal<span class="desc">Friday only, seven vegetables</span></span><span class="price">95 MAD</span></li>
+      <li><span class="dish">Thé à la menthe<span class="desc">Gunpowder green tea, fresh mint</span></span><span class="price">15 MAD</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Order on WhatsApp</h2>
+      <p>One tap and the order is already written: two chicken tagines, one harira, delivery to their street. No app to install, no commission, and it lands on the number you already use.</p>
+      <a class="btn" href="https://wa.me/212600000000">Order on WhatsApp</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the $99 includes</h2>
+    <ol class="included">
+      <li>A page that opens in under a second on a phone, on a slow connection too.</li>
+      <li>Menu, hours, address, a map and a tap-to-call button.</li>
+      <li>A WhatsApp button that opens with the order already written out.</li>
+      <li>Your own photos, cropped and sized properly, plus a still image for the page.</li>
+      <li>Live in three days, on your own domain or a free address.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Sample page built on 20 December 2026 as a demonstration. It is not a real restaurant: the address, the phone number and the prices are placeholders.</p>
+    <p>Photographs: Wikimedia Commons, CC BY-SA, credited above.</p>
+  </footer>
+</div>
+</body>
+</html>
