@@ -327,5 +327,25 @@
    "piracy"
   ],
   "note": "daily review: guard dropped 3 streaming tiles (watch/stream/streaming), kept 1 sports tile; post-top served 1 app ad"
+ },
+ {
+  "at": "2026-12-21T07:56:02Z",
+  "page": "/en/",
+  "placement": "home-bottom",
+  "creatives_served": 1,
+  "flags": [
+   "piracy"
+  ],
+  "note": "daily review: guard dropped 3 streaming tiles, kept 1 VPN tile ('Stop hackers on public Wi-Fi'); top slot did not fill on this load"
+ },
+ {
+  "at": "2026-12-21T07:56:02Z",
+  "page": "/en/post/on-device-ai-phones/",
+  "placement": "post-bottom",
+  "creatives_served": 0,
+  "flags": [
+   "piracy"
+  ],
+  "note": "daily review: guard dropped 4 streaming tiles (live in hd, hd live, streaming x2); no non-streaming tile served"
  }
 ]
