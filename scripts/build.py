@@ -277,6 +277,22 @@ def card(p, lang="en"):
                  url_post(lang, p["slug"]), esc(p["title"]), fmt_date(p["publish_at"], lang), esc(p.get("excerpt", "")))
 
 
+def prune_unpublished():
+    """Remove built post pages that are no longer published (queued again or deleted)."""
+    import shutil
+    removed = 0
+    for lang in LANGS:
+        live = {a["slug"] for a in ART.get(lang, [])}
+        d = ROOT / lang / "post"
+        if not d.is_dir():
+            continue
+        for child in d.iterdir():
+            if child.is_dir() and child.name not in live:
+                shutil.rmtree(child)
+                removed += 1
+    return removed
+
+
 def write(rel, content):
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -587,6 +603,7 @@ if _iq.exists():
     _k = _iq.read_text().strip()
     write(_k + ".txt", _k)
 
+print("pruned unpublished:", prune_unpublished())
 print("built: editions=%s english=%d | %s" % (
     ",".join("%s:%d" % (l, len(ART[l])) for l in LANGS), len(ART["en"]),
     "next post %s" % (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))
