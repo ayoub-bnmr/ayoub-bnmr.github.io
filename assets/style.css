@@ -173,3 +173,23 @@ body.tv .ad, body.tv .ad iframe { max-width: 100%; }
 }
 /* TV: no scroll-only strip; the sections grid below is the navigation */
 body.tv .secbar { display: none; }
+
+/* --- TV mode on a phone: the sofa layout must still fit a 360px screen --- */
+@media (max-width: 600px) {
+  body.tv { font-size: 17px; }
+  body.tv .wrap { padding: 0 14px; }
+  body.tv header.site .wrap { height: auto; padding: 10px 14px; }
+  body.tv .brand { font-size: 22px; }
+  body.tv nav a { font-size: 16px; padding: 10px 12px; }
+  body.tv h1 { font-size: 32px; }
+  body.tv .tagline { font-size: 17px; }
+  body.tv h2, body.tv .strip-head { font-size: 24px; }
+  body.tv .seccard { padding: 16px; border-radius: 14px; }
+  body.tv .seccard strong { font-size: 19px; }
+  body.tv .seccard span { font-size: 15px; line-height: 1.45; }
+  body.tv .seccard em { font-size: 13px; padding: 2px 8px; }
+  body.tv .tv-secs, body.tv .grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  body.tv .card h3 { font-size: 20px; }
+  body.tv .card p, body.tv .card .meta { font-size: 16px; }
+  body.tv footer.site { font-size: 16px; }
+}
