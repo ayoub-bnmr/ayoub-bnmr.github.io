@@ -3,3 +3,9 @@ Allow: /
 Sitemap: https://ayoub-bnmr.github.io/sitemap.xml
 Sitemap: https://ayoub-bnmr.github.io/sitemap-apps.xml
 Sitemap: https://ayoub-bnmr.github.io/malaabnow/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/arssi/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/darsghira/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/choghlmaroc/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/wirdi/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/mizaniya/sitemap.xml
+Sitemap: https://ayoub-bnmr.github.io/dar-matbakh/sitemap.xml
