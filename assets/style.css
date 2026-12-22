@@ -204,3 +204,4 @@ body.tv .secbar { display: none; }
 .inshort .jump{margin:0;padding-left:18px;columns:2;column-gap:26px;font-size:.92rem}
 .inshort .jump li{margin:2px 0;break-inside:avoid}
 @media (max-width:640px){.inshort .jump{columns:1}}
+[dir="rtl"] .inshort{border-left:0;border-right:4px solid #1f6feb}
