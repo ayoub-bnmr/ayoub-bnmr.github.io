@@ -184,7 +184,15 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             '<p class="langs">%s</p>'
             '<p class="small"><a href="/tv/">TV mode</a> &mdash; big screen layout</p>'
             '<p class="small">%s: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a>'
-            ' &mdash; football scores, tables and match reports.</p></div></footer>'
+            ' &mdash; football scores, tables and match reports.</p>'
+            '<p class="small"><strong>\u0645\u0648\u0627\u0642\u0639\u0646\u0627:</strong> '
+            '<a href="/arssi/" hreflang="ar" lang="ar">\u0627\u0644\u0639\u064e\u0631\u0633\u064a</a> &middot; '
+            '<a href="/darsghira/" hreflang="ar" lang="ar">\u062f\u0627\u0631 \u0627\u0644\u0633\u063a\u064a\u0631\u0629</a> &middot; '
+            '<a href="/choghlmaroc/" hreflang="ar" lang="ar">\u0634\u063a\u0644 \u0627\u0644\u0645\u063a\u0631\u0628</a> &middot; '
+            '<a href="/wirdi/" hreflang="ar" lang="ar">\u0648\u0631\u062f \u0627\u0644\u0645\u0633\u0644\u0645</a> &middot; '
+            '<a href="/mizaniya/" hreflang="ar" lang="ar">\u0645\u064a\u0632\u0627\u0646\u064a\u0629</a> &middot; '
+            '<a href="/dar-matbakh/" hreflang="ar" lang="ar">\u062f\u0627\u0631 \u0627\u0644\u0645\u0637\u0628\u062e</a></p>'
+            '<p class="small"><a href="/app-privacy/">App privacy policy</a> &middot; <a href="/data-deletion/">Data deletion</a></p></div></footer>'
             ) % (NOW.year, esc(SITE_NAME), esc(u["topics"]), " &middot; ".join(
                 '<a href="%s">%s</a>' % (url_sec(lang, s), esc(sec_label(lang, s))) for s in SECTIONS),
                 url_page(lang, "about"), esc(u["about"]), url_page(lang, "privacy"), esc(u["privacy"]),
