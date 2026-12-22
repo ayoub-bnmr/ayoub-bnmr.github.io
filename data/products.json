@@ -31,5 +31,17 @@
   "cta": "Open PromptVault",
   "cta_ar": "افتح PromptVault",
   "url": "https://ayoub-promptvault.surge.sh/"
+ },
+ "illustrations": {
+  "label": "Assets mentioned",
+  "text": "The digital illustration pack is a set of drawings made to sit together on a site, licensed for commercial use, so a small project gets a consistent look without commissioning each image.",
+  "cta": "See the illustration pack",
+  "url": "https://payhip.com/b/Pc0dI"
+ },
+ "designservice": {
+  "label": "If you would rather hand it over",
+  "text": "The website design service takes the brief, the design and the build together. Send the checklist from this article with it, so the quote covers what you actually need.",
+  "cta": "Website design service, Morocco",
+  "url": "https://www.fiverr.com/atlascontentco"
  }
 }
