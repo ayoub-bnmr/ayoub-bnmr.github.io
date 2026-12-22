@@ -42,6 +42,7 @@
 <nav class="crumbs"><a href="/en/">Home</a><a href="/en/security/">Security &amp; Privacy</a><span>Passkeys vs Passwords: Should You Switch?</span></nav>
 <h1>Passkeys vs Passwords: Should You Switch?</h1>
 <p class="meta">By Ayoub Bnmr &middot; December 16, 2026</p>
+<aside class="inshort"><p class="inshort-h">In short</p><p class="inshort-lead">A password is a secret you send to a server every time you log in. That design has a permanent weakness: anything you send can be captured, reused or guessed. A passkey replaces it with a pair of cryptographic keys, one kept on your device and one held by the service. The key that stays on your device never leaves it.</p><ul class="jump"><li><a href="#what-logging-in-looks-like">What logging in looks like</a></li><li><a href="#why-this-matters-more-than-it-sounds">Why this matters more than it sounds</a></li><li><a href="#the-catch-nobody-mentions-enough">The catch nobody mentions enough</a></li><li><a href="#should-you-switch-now">Should you switch now</a></li><li><a href="#what-passkeys-do-not-fix">What passkeys do not fix</a></li></ul></aside>
 <img class="hero" src="/images/passkeys-explained.jpg" alt="Passkeys vs Passwords: Should You Switch?" width="800" height="450" fetchpriority="high">
 <div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-top"><script type="text/javascript">
   atOptions = { 'key' : 'ddde3016dc3adc570a036c7e71e20496', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
@@ -49,17 +50,17 @@
 <script type="text/javascript" src="https://bauval.org/22/ddde3016dc3adc570a036c7e71e20496"></script></div></div>
 
 <p>A password is a secret you send to a server every time you log in. That design has a permanent weakness: anything you send can be captured, reused or guessed. A passkey replaces it with a pair of cryptographic keys, one kept on your device and one held by the service. The key that stays on your device never leaves it.</p>
-<h2>What logging in looks like</h2>
+<h2 id="what-logging-in-looks-like">What logging in looks like</h2>
 <p>You enter your username, then approve a prompt with your face, fingerprint or device PIN. There is no password to type and no code to read out. The site receives a signature that proves you hold the private key, and nothing reusable.</p>
-<h2>Why this matters more than it sounds</h2>
+<h2 id="why-this-matters-more-than-it-sounds">Why this matters more than it sounds</h2>
 <ul><li>There is no password to phish. A fake login page gets a signature for that one session at best, and usually nothing at all, because the browser checks which site is asking.</li><li>There is no password database to leak. If the service is breached, your key material was never on their side.</li><li>There is no reuse problem. Every service has its own key pair, so one breach cannot unlock the rest.</li></ul>
-<h2>The catch nobody mentions enough</h2>
+<h2 id="the-catch-nobody-mentions-enough">The catch nobody mentions enough</h2>
 <p>Your passkeys live in a keychain: iCloud Keychain, Google Password Manager, a password manager that supports them, or a hardware key. That keychain becomes the account you most need to protect, because it holds the ability to sign in everywhere. Turn on two-step verification for the keychain account itself, and keep recovery codes somewhere offline.</p>
 <p>Passkeys are also tied to the ecosystem that stores them. Moving from one phone platform to another can mean re-enrolling some passkeys, though the major platforms now support importing and exporting them in some form.</p>
-<h2>Should you switch now</h2>
+<h2 id="should-you-switch-now">Should you switch now</h2>
 <p>Switch on passkeys for the accounts that matter first: your main email, your password manager, your bank, your main social accounts. Keep a password as a fallback where the service offers one, and keep it long and unique.</p>
 <p>Do not switch everything on day one. Start with one account, use it for a week, and notice how often you actually need the fallback. Most people find they never do.</p>
-<h2>What passkeys do not fix</h2>
+<h2 id="what-passkeys-do-not-fix">What passkeys do not fix</h2>
 <p>They do not stop a scammer who has convinced you to approve a login on your own device, and they do not protect an account where the recovery email is already compromised. They close the biggest door, not every window.</p>
 <p class="inlink">Related reading: <a href="/en/post/new-phone-transfer/">Moving to a New Phone Without Losing Anything</a></p>
 <div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-bottom"><script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div></div></div>

@@ -68,12 +68,46 @@ def _topics():
 
 PUBLISHED.sort(key=lambda p: p["publish_at"], reverse=True)
 
+INSHORT_LABEL = {"en": "In short", "fr": "En bref", "es": "En breve", "ar": "باختصار"}
+
+
+def heading_id(text):
+    """A stable anchor for a section heading, so the summary can jump to it."""
+    import re as _re
+    _s = _re.sub(r"[^a-z0-9\s-]", "", text.lower()).strip().replace(" ", "-")
+    return _s[:60] or "section"
+
+
+def inshort(a, lang="en"):
+    """The answer at the top of the article, built from the article itself.
+
+    The leaders in this field put the conclusion above the fold and the reader
+    stops scrolling. Ours does the same, but with no new claims: the first
+    paragraph the article already wrote, then its own section headings as jump
+    links so a reader can skip to the part they came for.
+    """
+    blocks = [b.strip() for b in (a.get("body") or "").strip().split("\n\n") if b.strip()]
+    lead, heads = "", []
+    for b in blocks:
+        if b.startswith("## "):
+            heads.append(b[3:].strip())
+        elif not b.startswith("- ") and not lead:
+            lead = " ".join(b.split())
+    if not lead:
+        return ""
+    jumps = "".join('<li><a href="#%s">%s</a></li>' % (heading_id(h), esc(h)) for h in heads[:8])
+    return ('<aside class="inshort"><p class="inshort-h">%s</p><p class="inshort-lead">%s</p>%s</aside>'
+            % (esc(INSHORT_LABEL.get(lang, INSHORT_LABEL["en"])), esc(lead),
+               ('<ul class="jump">%s</ul>' % jumps) if jumps else ""))
+
+
 def mini_md(text):
     blocks = [b.strip() for b in text.strip().split("\n\n") if b.strip()]
     out = []
     for b in blocks:
         if b.startswith("## "):
-            out.append("<h2>%s</h2>" % esc(b[3:].strip()))
+            _h = b[3:].strip()
+            out.append('<h2 id="%s">%s</h2>' % (heading_id(_h), esc(_h)))
         elif b.startswith("- "):
             items = [esc(l[2:].strip()) for l in b.split("\n") if l.startswith("- ")]
             out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % i for i in items))
@@ -370,6 +404,7 @@ for LANG in LANGS:
         body.append("<h1>%s</h1>" % esc(a["title"]))
         body.append('<p class="meta">%s %s &middot; %s</p>'
                     % (esc(U["by"]), esc(site.get("author", "Ayoub Bnmr")), fmt_date(a["publish_at"], LANG)))
+        body.append(inshort(a, LANG))
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
                     % (img_slug(a), esc(a["title"])))
         body.append(ad_slot("post-top", slug))

@@ -193,3 +193,14 @@ body.tv .secbar { display: none; }
   body.tv .card p, body.tv .card .meta { font-size: 16px; }
   body.tv footer.site { font-size: 16px; }
 }
+
+/* The answer at the top of an article: the article's own first paragraph plus
+   jump links to its sections. Borrowed in shape from the leaders in this field,
+   who put the conclusion above the fold; the difference is that ours carries no
+   new claims and no affiliate furniture. */
+.inshort{margin:18px 0 22px;padding:16px 18px;border-left:4px solid #1f6feb;background:#f6f8fb;border-radius:6px}
+.inshort-h{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#1f6feb}
+.inshort-lead{margin:0 0 10px;font-size:1.02rem;line-height:1.55}
+.inshort .jump{margin:0;padding-left:18px;columns:2;column-gap:26px;font-size:.92rem}
+.inshort .jump li{margin:2px 0;break-inside:avoid}
+@media (max-width:640px){.inshort .jump{columns:1}}
