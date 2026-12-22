@@ -404,6 +404,24 @@ for LANG in LANGS:
               page(ptitle(a["title"]), desc, "\n".join(body), curl, image=BASE + "/images/%s.jpg" % img_slug(a),
                    og_type="article", jsonld=ld, lang=LANG, alts=alts))
 
+    # -- post index (so /<lang>/post/ is never a 404) --
+    for L2 in LANGS:
+        arts = sorted(ART.get(L2, []), key=lambda a: a["publish_at"], reverse=True)
+        u2 = lui(L2)
+        rows = "".join(
+            '<li><a href="%s">%s</a> <span class="date">%s</span></li>'
+            % (url_post(L2, a["slug"]), esc(a["title"]), fmt_date(a["publish_at"], L2)) for a in arts)
+        if rows:
+            inner = '<h1>%s</h1><ul class="postlist">%s</ul>' % (esc(u2["archive"]), rows)
+        else:
+            inner = ('<h1>%s</h1><p>%s</p><p><a href="%s">%s &rarr;</a></p>'
+                     % (esc(u2["archive"]),
+                        esc("No articles in this edition yet. The sections below are written in this language."),
+                        url_home(L2), esc(u2["home"])))
+        write("%s/post/index.html" % L2,
+              page(ptitle(u2["archive"]), u2["archive"], inner, BASE + "/%s/post/" % ("" if L2 == "en" else L2 + "/"),
+                   lang=L2))
+
     # -- section pages --
     sec_counts = {s: [a for a in ARTS if s in (a.get("sections") or [])] for s in SECTIONS}
     for sec in SECTIONS:
