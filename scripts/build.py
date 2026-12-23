@@ -32,12 +32,18 @@ def esc(s):
     return html.escape(s, quote=True)
 
 AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو", "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"]
+FR_MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+ES_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
 
 def fmt_date(dt, lang=None):
-    """Visible dates. The Arabic edition renders its own month names; everything else stays English."""
+    """Visible dates, in each edition's own language and word order."""
     if lang == "ar":
         return "%d %s %d" % (dt.day, AR_MONTHS[dt.month - 1], dt.year)
+    if lang == "fr":
+        return "%d %s %d" % (dt.day, FR_MONTHS[dt.month - 1], dt.year)
+    if lang == "es":
+        return "%d de %s de %d" % (dt.day, ES_MONTHS[dt.month - 1], dt.year)
     return dt.strftime("%B %-d, %Y") if os.name != "nt" else dt.strftime("%B %d, %Y")
 
 def schedule():
