@@ -81,6 +81,9 @@ def slug_title(url):
     return words[:1].upper() + words[1:] if words else url
 
 
+HUB_TOTAL = [0]
+
+
 def build_block():
     picks = []
     for _sid, prefix, label, smap in SITES:
@@ -98,7 +101,7 @@ def build_block():
         items.append('<li><a href="%s">%s</a> <span class="src">%s</span></li>'
                      % (url.replace(BASE, ""), text, label))
     return START + '<section class="latest"><h2>آخر المقالات</h2><ul>' + \
-        "".join(items) + "</ul></section>" + END
+        "".join(items) + '</ul><p><a href="/sites/">كل المقالات — %d مقال</a></p></section>' % HUB_TOTAL[0] + END
 
 
 def main():
@@ -106,6 +109,7 @@ def main():
     path = os.path.join(here, "index.html")
     with open(path, encoding="utf-8") as fh:
         html = fh.read()
+    HUB_TOTAL[0] = build_hub()
     block = build_block()
     if START in html and END in html:
         html = re.sub(re.escape(START) + r".*?" + re.escape(END), block, html, flags=re.S)
@@ -114,6 +118,74 @@ def main():
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
     print("latest block: %d links" % block.count("<li>"))
+
+
+
+
+# ---- hub page: every article on every site, grouped by site ----
+import json
+
+CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                     "data", "article-titles.json")
+
+
+def all_articles(prefix, smap):
+    try:
+        xml = fetch(BASE + smap)
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for loc, lastmod in re.findall(
+            r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", xml):
+        path = loc.replace(BASE, "")
+        if not path.startswith(prefix) or any(s in path for s in SKIP):
+            continue
+        if path.rstrip("/") + "/" == prefix:
+            continue
+        out.append((lastmod or "", path))
+    out.sort(key=lambda p: p[0], reverse=True)
+    return out
+
+
+def build_hub():
+    cache = {}
+    if os.path.exists(CACHE):
+        try:
+            cache = json.load(open(CACHE, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            cache = {}
+    sections, total = [], 0
+    for _sid, prefix, label, smap in SITES:
+        arts = all_articles(prefix, smap)
+        if not arts:
+            continue
+        total += len(arts)
+        missing = [p for _lm, p in arts if p not in cache]
+        if missing:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
+                got = list(pool.map(lambda p: title_of(BASE + p), missing))
+            for p, t in zip(missing, got):
+                cache[p] = t or slug_title(BASE + p)
+        items = "".join(
+            '<li><a href="%s">%s</a></li>' % (p, cache[p].replace("&", "&amp;"))
+            for _lm, p in arts)
+        sections.append('<section class="hubsite"><h2>%s</h2><p class="small">%d</p><ul>%s</ul></section>'
+                        % (label, len(arts), items))
+    json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    head = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>كل المقالات — %d مقال</title>'
+            '<link rel="canonical" href="%s/sites/">'
+            '<link rel="stylesheet" href="/assets/style.css"></head><body>'
+            '<header class="site"><div class="wrap"><a class="brand" href="/">Ayoub Bnmr Tech</a></div></header>'
+            '<main class="wrap"><h1>كل المقالات</h1><p class="small">%d مقال من %d مواقع</p>'
+            % (total, BASE, total, len(sections)))
+    os.makedirs(os.path.join(os.path.dirname(CACHE), "..", "sites"), exist_ok=True)
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sites", "index.html")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(head + "".join(sections) + "</main></body></html>")
+    print("hub: %d articles, %d sites" % (total, len(sections)))
+    return total
 
 
 if __name__ == "__main__":

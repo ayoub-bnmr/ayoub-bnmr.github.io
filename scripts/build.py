@@ -231,7 +231,9 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             '<a href="/choghlmaroc/" hreflang="ar" lang="ar">\u0634\u063a\u0644 \u0627\u0644\u0645\u063a\u0631\u0628</a> &middot; '
             '<a href="/wirdi/" hreflang="ar" lang="ar">\u0648\u0631\u062f \u0627\u0644\u0645\u0633\u0644\u0645</a> &middot; '
             '<a href="/mizaniya/" hreflang="ar" lang="ar">\u0645\u064a\u0632\u0627\u0646\u064a\u0629</a> &middot; '
-            '<a href="/dar-matbakh/" hreflang="ar" lang="ar">\u062f\u0627\u0631 \u0627\u0644\u0645\u0637\u0628\u062e</a></p>'
+            '<a href="/dar-matbakh/" hreflang="ar" lang="ar">\u062f\u0627\u0631 \u0627\u0644\u0645\u0637\u0628\u062e</a> &middot; '
+            '<a href="/bac-maroc/" hreflang="ar" lang="ar">\u0628\u0627\u0643 \u0627\u0644\u0645\u063a\u0631\u0628</a> &middot; '
+            '<a href="/rihla-morocco/">\u0631\u062d\u0644\u0629 \u0627\u0644\u0645\u063a\u0631\u0628</a></p>'
             '<p class="small"><a href="/app-privacy/">App privacy policy</a> &middot; <a href="/data-deletion/">Data deletion</a></p></div></footer>'
             ) % (NOW.year, esc(SITE_NAME), esc(u["topics"]), " &middot; ".join(
                 '<a href="%s">%s</a>' % (url_sec(lang, s), esc(sec_label(lang, s))) for s in SECTIONS),
@@ -574,11 +576,6 @@ pick = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' %
             '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
             % (url_home(l), esc(LANG_NAMES[l]), esc(lui(l)["tagline"]), len(ART[l])) for l in LANGS)]
 write("index.html", page(SITE_NAME, UI["en"]["picker_line"], "\n".join(pick), BASE + "/",
-try:
-    import latest_links
-    latest_links.main()
-except Exception as _e:
-    print("latest_links skipped:", _e)
                          lang="en", alts=home_alts,
                          extra_head='<meta name="p:domain_verify" content="04c209a4db5cfd1ecd406dd6b497faf3"/>\n'))
 
@@ -672,3 +669,8 @@ print("built: editions=%s english=%d | %s" % (
     ",".join("%s:%d" % (l, len(ART[l])) for l in LANGS), len(ART["en"]),
     "next post %s" % (SCHED[len(PUBLISHED)]["publish_at"].isoformat() if len(PUBLISHED) < len(SCHED) else "none queued")))
 
+try:
+    import latest_links
+    latest_links.main()
+except Exception as _e:
+    print("latest_links skipped:", _e)
