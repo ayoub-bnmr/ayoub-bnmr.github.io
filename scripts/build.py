@@ -574,6 +574,11 @@ pick = ['<section class="hero"><h1>%s</h1><p class="tagline">%s</p></section>' %
             '<a class="seccard" href="%s"><strong>%s</strong><span>%s</span><em>%d</em></a>'
             % (url_home(l), esc(LANG_NAMES[l]), esc(lui(l)["tagline"]), len(ART[l])) for l in LANGS)]
 write("index.html", page(SITE_NAME, UI["en"]["picker_line"], "\n".join(pick), BASE + "/",
+try:
+    import latest_links
+    latest_links.main()
+except Exception as _e:
+    print("latest_links skipped:", _e)
                          lang="en", alts=home_alts,
                          extra_head='<meta name="p:domain_verify" content="04c209a4db5cfd1ecd406dd6b497faf3"/>\n'))
 
