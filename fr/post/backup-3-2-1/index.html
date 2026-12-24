@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde</title>
+<meta name="description" content="La règle du trois-deux-un en clair, pourquoi la synchronisation cloud n&#x27;est pas une sauvegarde, et un test de dix minutes qui dit si la vôtre fonctionne.">
+<link rel="canonical" href="https://ayoub-bnmr.github.io/fr/post/backup-3-2-1/">
+<meta property="og:site_name" content="Ayoub Bnmr Tech">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde">
+<meta property="og:description" content="La règle du trois-deux-un en clair, pourquoi la synchronisation cloud n&#x27;est pas une sauvegarde, et un test de dix minutes qui dit si la vôtre fonctionne.">
+<meta property="og:image" content="https://ayoub-bnmr.github.io/images/backup-3-2-1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr">
+<meta property="og:url" content="https://ayoub-bnmr.github.io/fr/post/backup-3-2-1/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde">
+<meta name="twitter:description" content="La règle du trois-deux-un en clair, pourquoi la synchronisation cloud n&#x27;est pas une sauvegarde, et un test de dix minutes qui dit si la vôtre fonctionne.">
+<meta name="twitter:image" content="https://ayoub-bnmr.github.io/images/backup-3-2-1.jpg">
+<meta name="author" content="Ayoub Bnmr">
+<link rel="alternate" hreflang="en" href="/en/post/backup-3-2-1/">
+<link rel="alternate" hreflang="fr" href="/fr/post/backup-3-2-1/">
+<link rel="alternate" hreflang="es" href="/es/post/backup-3-2-1/">
+<link rel="alternate" hreflang="x-default" href="/en/post/backup-3-2-1/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Une sauvegarde que vous n'avez jamais restaurée n'est pas une sauvegarde", "description": "La règle du trois-deux-un en clair, pourquoi la synchronisation cloud n'est pas une sauvegarde, et un test de dix minutes qui dit si la vôtre fonctionne.", "image": ["https://ayoub-bnmr.github.io/images/backup-3-2-1.jpg"], "datePublished": "2026-12-24T02:00:00+00:00", "dateModified": "2026-12-24T02:00:00+00:00", "inLanguage": "fr", "articleSection": "Sécurité et vie privée", "author": {"@type": "Person", "name": "Ayoub Bnmr", "url": "https://ayoub-bnmr.github.io/fr/about/"}, "publisher": {"@type": "Organization", "name": "Ayoub Bnmr Tech", "logo": {"@type": "ImageObject", "url": "https://ayoub-bnmr.github.io/images/share-default.jpg"}}, "isPartOf": {"@type": "WebSite", "name": "Ayoub Bnmr Tech", "url": "https://ayoub-bnmr.github.io/fr/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ayoub-bnmr.github.io/fr/post/backup-3-2-1/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://ayoub-bnmr.github.io/fr/"}, {"@type": "ListItem", "position": 2, "name": "Sécurité et vie privée", "item": "https://ayoub-bnmr.github.io/fr/security/"}, {"@type": "ListItem", "position": 3, "name": "Une sauvegarde que vous n'avez jamais restaurée n'est pas une sauvegarde"}]}</script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Ayoub Bnmr Tech" href="/fr/feed.xml">
+<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/ad-guard.js" defer></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/fr/">Ayoub Bnmr Tech</a><nav><a href="/fr/">Accueil</a><a href="/fr/archive/">Archives</a><a href="/fr/about/">À propos</a><a href="/fr/contact/">Contact</a></nav></div><div class="secbar"><div class="wrap"><a href="/fr/ai/">Intelligence artificielle</a><a href="/fr/phones/">Téléphones</a><a href="/fr/apps/">Applications</a><a href="/fr/computers/">Ordinateurs et matériel</a><a href="/fr/security/">Sécurité et vie privée</a><a href="/fr/internet/">Internet et réseaux sociaux</a><a href="/fr/gadgets/">Gadgets</a><a href="/fr/howto/">Tutoriels et guides</a><a href="/fr/reviews/">Tests et comparatifs</a><a href="/fr/business/">L&#x27;économie de la tech</a></div></div></header>
+<main class="wrap">
+<article class="post">
+<nav class="crumbs"><a href="/fr/">Accueil</a><a href="/fr/security/">Sécurité et vie privée</a><span>Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde</span></nav>
+<h1>Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde</h1>
+<p class="meta">Par Ayoub Bnmr &middot; 24 décembre 2026</p>
+<aside class="inshort"><p class="inshort-h">En bref</p><p class="inshort-lead">Tout le monde sait qu&#x27;il faut sauvegarder. Presque personne ne vérifie que la sauvegarde fonctionne, et c&#x27;est justement ce qui compte : une sauvegarde impossible à restaurer est un dossier de fichiers qui donne une fausse assurance.</p><ul class="jump"><li><a href="#la-rgle-en-clair">La règle, en clair</a></li><li><a href="#pourquoi-la-synchronisation-nest-pas-une-sauvegarde">Pourquoi la synchronisation n&#x27;est pas une sauvegarde</a></li><li><a href="#le-test-de-dix-minutes">Le test de dix minutes</a></li><li><a href="#ce-quil-faut-sauvegarder">Ce qu&#x27;il faut sauvegarder</a></li><li><a href="#la-rgle-du-disque-externe">La règle du disque externe</a></li></ul></aside>
+<img class="hero" src="/images/backup-3-2-1.jpg" alt="Une sauvegarde que vous n&#x27;avez jamais restaurée n&#x27;est pas une sauvegarde" width="800" height="450" fetchpriority="high">
+<div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-top"><script type="text/javascript">
+  atOptions = { 'key' : 'ddde3016dc3adc570a036c7e71e20496', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+</script>
+<script type="text/javascript" src="https://bauval.org/22/ddde3016dc3adc570a036c7e71e20496"></script></div></div>
+
+<p>Tout le monde sait qu&#x27;il faut sauvegarder. Presque personne ne vérifie que la sauvegarde fonctionne, et c&#x27;est justement ce qui compte : une sauvegarde impossible à restaurer est un dossier de fichiers qui donne une fausse assurance.</p>
+<h2 id="la-rgle-en-clair">La règle, en clair</h2>
+<p>Gardez trois copies de tout ce qui est important, sur deux types de support différents, dont une ailleurs.</p>
+<p>Trois copies : l&#x27;original et deux sauvegardes. Deux types : un disque externe et un service cloud, par exemple, pas deux disques externes dans le même tiroir. Une ailleurs : pour qu&#x27;un incendie, un vol ou une inondation n&#x27;emporte pas les originaux et les sauvegardes ensemble.</p>
+<h2 id="pourquoi-la-synchronisation-nest-pas-une-sauvegarde">Pourquoi la synchronisation n&#x27;est pas une sauvegarde</h2>
+<p>Un dossier synchronisé, celui qui recopie votre ordinateur vers un espace cloud, n&#x27;est pas une sauvegarde. Si vous supprimez un fichier, il est supprimé partout en quelques secondes. Si un rançongiciel chiffre vos fichiers, les versions chiffrées se synchronisent aussi.</p>
+<p>La synchronisation protège contre un disque mort. Elle ne protège ni d&#x27;une erreur ni d&#x27;une attaque. Il vous faut au moins une copie qui n&#x27;est pas recopiée en continu : un disque externe branché une fois par semaine, ou un service cloud qui garde l&#x27;historique des versions.</p>
+<h2 id="le-test-de-dix-minutes">Le test de dix minutes</h2>
+<p>Prenez un fichier qui compte. Supprimez-le exprès. Puis restaurez-le depuis votre sauvegarde, avec les mêmes étapes que vous suivriez dans une vraie urgence.</p>
+<p>Si vous n&#x27;y arrivez pas en dix minutes, vous n&#x27;avez pas de sauvegarde. Vous avez une supposition.</p>
+<p>Refaites ce test tous les quelques mois, et toujours après avoir changé votre façon de sauvegarder.</p>
+<h2 id="ce-quil-faut-sauvegarder">Ce qu&#x27;il faut sauvegarder</h2>
+<ul><li>Les documents, les photos, et tout ce que vous avez créé.</li><li>L&#x27;export de votre gestionnaire de mots de passe, rangé quelque part de sûr et hors ligne.</li><li>Les photos du téléphone, si elles n&#x27;existent que là.</li><li>La configuration de tout ce que vous détesteriez reconstruire : fichiers du site, filtres de messagerie, notes.</li></ul>
+<p>Inutile de sauvegarder le système d&#x27;exploitation, les applications, ou tout ce que vous pouvez retélécharger.</p>
+<h2 id="la-rgle-du-disque-externe">La règle du disque externe</h2>
+<p>Un disque externe laissé branché est exposé au même rançongiciel que l&#x27;ordinateur. Branchez-le, sauvegardez, débranchez-le. Cette habitude fait la différence entre une sauvegarde et une seconde victime.</p>
+<p class="inlink">À lire aussi: <a href="/fr/post/two-factor-sms-vs-app/">Le code par SMS est la double authentification la plus faible. Voici quoi utiliser à la place</a></p>
+<div class="ad-wrap"><div class="ad" data-net="Adsterra" data-slot="post-bottom"><script async fetchpriority='high' data-cfasync='false' src='https://bauval.org/21/60859f9eec4a3b94f187f1e2bfb1e061'></script><div id='container-60859f9eec4a3b94f187f1e2bfb1e061'></div></div></div>
+</article>
+<section class="related"><h2>Plus dans Sécurité et vie privée</h2><div class="grid"><article class="card"><a href="/fr/post/two-factor-sms-vs-app/"><img src="/images/two-factor-sms-vs-app.jpg" alt="Le code par SMS est la double authentification la plus faible. Voici quoi utiliser à la place" loading="lazy" width="800" height="450"></a><div class="card-body"><a class="cat" href="/fr/security/">Sécurité et vie privée</a><h3><a href="/fr/post/two-factor-sms-vs-app/">Le code par SMS est la double authentification la plus faible. Voici quoi utiliser à la place</a></h3><p class="meta">24 décembre 2026</p><p>La double authentification par SMS vaut mieux que rien et moins que tout le reste. Pourquoi, et comment passer vos comptes importants à une application ou à une clé.</p></div></article><article class="card"><a href="/fr/post/laptop-battery-care/"><img src="/images/laptop-battery-care.jpg" alt="Batterie de portable : ce qui l&#x27;use vraiment, et ce qui ne l&#x27;use pas" loading="lazy" width="800" height="450"></a><div class="card-body"><a class="cat" href="/fr/computers/">Ordinateurs et matériel</a><h3><a href="/fr/post/laptop-battery-care/">Batterie de portable : ce qui l&#x27;use vraiment, et ce qui ne l&#x27;use pas</a></h3><p class="meta">24 décembre 2026</p><p>Laisser branché, charger la nuit, travailler pendant la charge : quelles habitudes comptent, lesquelles sont du folklore, et comment lire la santé réelle.</p></div></article><article class="card"><a href="/fr/post/printer-ink-subscriptions/"><img src="/images/printer-ink-subscriptions.jpg" alt="Abonnements d&#x27;encre : le piège que personne ne lit" loading="lazy" width="800" height="450"></a><div class="card-body"><a class="cat" href="/fr/buying/">buying</a><h3><a href="/fr/post/printer-ink-subscriptions/">Abonnements d&#x27;encre : le piège que personne ne lit</a></h3><p class="meta">23 décembre 2026</p><p>Du matériel bon marché, de l&#x27;encre au mois, et une imprimante qui refuse de fonctionner si vous résiliez. Les conditions valent d&#x27;être lues avant la première page.</p></div></article></div></section>
+</main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Ayoub Bnmr Tech. All rights reserved.</p><p class="topics">Sujets: <a href="/fr/ai/">Intelligence artificielle</a> &middot; <a href="/fr/phones/">Téléphones</a> &middot; <a href="/fr/apps/">Applications</a> &middot; <a href="/fr/computers/">Ordinateurs et matériel</a> &middot; <a href="/fr/security/">Sécurité et vie privée</a> &middot; <a href="/fr/internet/">Internet et réseaux sociaux</a> &middot; <a href="/fr/gadgets/">Gadgets</a> &middot; <a href="/fr/howto/">Tutoriels et guides</a> &middot; <a href="/fr/reviews/">Tests et comparatifs</a> &middot; <a href="/fr/business/">L&#x27;économie de la tech</a></p><p class="small"><a href="/fr/about/">À propos</a> &middot; <a href="/fr/privacy/">Confidentialité</a> &middot; <a href="/fr/contact/">Contact</a></p><p class="langs"><a href="/en/">English</a> &middot; <a href="/ar/">العربية</a> &middot; <strong>Français</strong> &middot; <a href="/es/">Español</a></p><p class="small"><a href="/tv/">TV mode</a> &mdash; big screen layout</p><p class="small">Aussi chez nous: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a> &mdash; football scores, tables and match reports.</p><p class="small"><strong>مواقعنا:</strong> <a href="/arssi/" hreflang="ar" lang="ar">العَرسي</a> &middot; <a href="/darsghira/" hreflang="ar" lang="ar">دار السغيرة</a> &middot; <a href="/choghlmaroc/" hreflang="ar" lang="ar">شغل المغرب</a> &middot; <a href="/wirdi/" hreflang="ar" lang="ar">ورد المسلم</a> &middot; <a href="/mizaniya/" hreflang="ar" lang="ar">ميزانية</a> &middot; <a href="/dar-matbakh/" hreflang="ar" lang="ar">دار المطبخ</a></p><p class="small"><a href="/app-privacy/">App privacy policy</a> &middot; <a href="/data-deletion/">Data deletion</a></p></div></footer>
+</body>
+</html>
