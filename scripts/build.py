@@ -619,6 +619,9 @@ smi = ['<?xml version="1.0" encoding="UTF-8"?>',
 for LANG in ALL_LANGS:
     smi.append("<sitemap><loc>%s/sitemap-%s.xml</loc></sitemap>" % (BASE, LANG))
 smi.append("<sitemap><loc>%s/sitemap-apps.xml</loc></sitemap>" % BASE)
+SITES_SITEMAPS = ["arssi", "darsghira", "choghlmaroc", "wirdi", "mizaniya", "dar-matbakh", "bac-maroc", "rihla-morocco"]
+for _s in SITES_SITEMAPS:
+    smi.append("<sitemap><loc>%s/%s/sitemap.xml</loc></sitemap>" % (BASE, _s))
 smi.append("</sitemapindex>")
 write("sitemap.xml", "\n".join(smi))
 write("robots.txt", "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\nSitemap: %s/sitemap-apps.xml\nSitemap: https://ayoub-bnmr.github.io/malaabnow/sitemap.xml\n" % (BASE, BASE))
