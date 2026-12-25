@@ -733,7 +733,7 @@ _SP_JS = """
       h.push('<p>Largest reclaimable first:</p><ol>'+li.join('')+'</ol>');
       var moveable=cats.filter(function(c){return c[2];}).reduce(function(s,c){return s+c[1];},0);
       if(moveable+0.05>=need){
-        h.push('<p class="hint">Moveable files (photos, video, music, chat) add up to '+gb(moveable)+', so moving files is enough. Deleting nothing is required.</p>');
+        h.push('<p class="hint">Moveable files (photos, video, music, chat) add up to '+gb(moveable)+', so moving files is enough and nothing has to be deleted.</p>');
       } else {
         h.push('<p class="hint">Moveable files add up to only '+gb(moveable)+'. Moving alone does not reach the target: you also have to uninstall or clear apps and games.</p>');
       }
