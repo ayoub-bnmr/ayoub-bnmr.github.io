@@ -16,11 +16,11 @@
    "slots": {
     "top": "",
     "post-top": "",
-    "post-bottom": "<script type=\"text/javascript\">aclib.runBanner({zoneId: '12583510'});</script>",
-    "home-bottom": "<script type=\"text/javascript\">aclib.runBanner({zoneId: '12583510'});</script>"
+    "post-bottom": "",
+    "home-bottom": ""
    },
    "ads_txt": [],
-   "enabled": true
+   "enabled": false
   }
  ],
  "house": []
