@@ -14,6 +14,19 @@ def load(name, default):
 site = load("site.json", {})
 posts = load("posts.json", [])
 ads = load("ads.json", {})
+PRODUCT_LINES = {
+ "ai-agents-explained": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "ai-chat-privacy": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "ai-meeting-notes": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "ai-photo-editing-phone": "<p class=\"product-link\"><span class=\"pl-label\">Assets mentioned:</span> The digital illustration pack is a set of drawings made to sit together on a site, licensed for commercial use, so a small project gets a consistent look without commissioning each image. <a href=\"https://payhip.com/b/Pc0dI\" rel=\"noopener\">See the illustration pack &rarr;</a></p>",
+ "ai-study-tools": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "ai-subscription-or-api": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "backup-windows-pc": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "cloud-storage-choice": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "digital-declutter": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "gmail-storage-cleanup": "<p class=\"product-link\"><span class=\"pl-label\">Tools mentioned:</span> The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts. <a href=\"https://payhip.com/b/w3WM7\" rel=\"noopener\">See the pack (19 USD) &rarr;</a></p>",
+ "spot-ai-generated-images": "<p class=\"product-link\"><span class=\"pl-label\">Assets mentioned:</span> The digital illustration pack is a set of drawings made to sit together on a site, licensed for commercial use, so a small project gets a consistent look without commissioning each image. <a href=\"https://payhip.com/b/Pc0dI\" rel=\"noopener\">See the illustration pack &rarr;</a></p>"
+}
 STORAGE_TOOL_SLUGS = {"phone-storage-full", "android-storage-space",
                       "phone-storage-full-no-files", "gmail-storage-cleanup"}
 products = load("products.json", {})
@@ -418,6 +431,8 @@ for LANG in LANGS:
         body.append(inshort(a, LANG))
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
                     % (img_slug(a), esc(a["title"])))
+        if LANG == "en" and slug in PRODUCT_LINES:
+            body.append(PRODUCT_LINES[slug])
         body.append(ad_slot("post-top", slug))
         body.append(inline_product(a, LANG))
         body.append(mini_md(a["body"]))
