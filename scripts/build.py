@@ -270,7 +270,6 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
             hl += '<link rel="alternate" hreflang="x-default" href="%s">\n' % esc(alts["en"])
     analytics = ('<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"\n        async src="//gc.zgo.at/count.js"></script>\n') if site.get("analytics", True) else ""
     analytics += '<script src="/assets/ad-guard.js" defer></script>\n'
-    analytics += '<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>\n'
     analytics += '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
     _csp = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org "
             "https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com "
