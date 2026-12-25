@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<title>Phone Storage Planner: What to Free, and Whether It Is Enough</title>
+<meta name="description" content="Put in the numbers your phone&#x27;s storage screen shows: the planner says how much has to be freed, which category to clear first, and whether moving files is enough.">
+<link rel="canonical" href="https://ayoub-bnmr.github.io/en/tools/storage-planner/">
+<meta property="og:site_name" content="Ayoub Bnmr Tech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Phone Storage Planner: What to Free, and Whether It Is Enough">
+<meta property="og:description" content="Put in the numbers your phone&#x27;s storage screen shows: the planner says how much has to be freed, which category to clear first, and whether moving files is enough.">
+<meta property="og:image" content="https://ayoub-bnmr.github.io/images/share-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en">
+<meta property="og:url" content="https://ayoub-bnmr.github.io/en/tools/storage-planner/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone Storage Planner: What to Free, and Whether It Is Enough">
+<meta name="twitter:description" content="Put in the numbers your phone&#x27;s storage screen shows: the planner says how much has to be freed, which category to clear first, and whether moving files is enough.">
+<meta name="twitter:image" content="https://ayoub-bnmr.github.io/images/share-default.jpg">
+<meta name="author" content="Ayoub Bnmr">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Ayoub Bnmr Tech" href="/en/feed.xml">
+<style>
+.sp{max-width:44rem}
+.sp fieldset{border:1px solid #e5e5e5;border-radius:10px;padding:.9rem 1rem;margin:0 0 1rem}
+.sp legend{font-weight:600;padding:0 .35rem}
+.sp .row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.35rem 0}
+.sp .row label{flex:1 1 12rem;font-size:.95rem}
+.sp input[type=number],.sp select{width:7.5rem;padding:.35rem .45rem;border:1px solid #ccc;border-radius:6px;font:inherit}
+.sp .hint{font-size:.85rem;color:#666;margin:.2rem 0 .6rem}
+.sp .out{margin-top:1rem;padding:1rem;border-radius:10px;background:#f6f7f9}
+.sp .big{font-size:1.25rem;font-weight:700;margin:.2rem 0}
+.sp .ok{color:#0a7a3f}
+.sp .warn{color:#a33}
+.sp ol{margin:.4rem 0 .2rem 1.2rem}
+.sp .bar{height:10px;background:#e3e3e3;border-radius:6px;overflow:hidden;margin:.4rem 0 .8rem}
+.sp .bar span{display:block;height:100%;background:#2b6cb0}
+.sp button{margin-top:.4rem;padding:.4rem .8rem;border:1px solid #ccc;border-radius:6px;background:#fff;font:inherit;cursor:pointer}
+</style>
+<script src="/en/tools/storage-planner/planner.js" defer></script>
+<script data-goatcounter="https://ayoubbnmrtech.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script src="/assets/ad-guard.js" defer></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'">
+</head>
+<body>
+<header class="site"><div class="wrap"><a class="brand" href="/en/">Ayoub Bnmr Tech</a><nav><a href="/en/">Home</a><a href="/en/archive/">Archive</a><a href="/en/about/">About</a><a href="/en/contact/">Contact</a></nav></div><div class="secbar"><div class="wrap"><a href="/en/ai/">Artificial Intelligence</a><a href="/en/phones/">Phones</a><a href="/en/apps/">Apps</a><a href="/en/computers/">Computers &amp; Hardware</a><a href="/en/security/">Security &amp; Privacy</a><a href="/en/internet/">Internet &amp; Social</a><a href="/en/gadgets/">Gadgets</a><a href="/en/howto/">How-tos &amp; Guides</a><a href="/en/reviews/">Reviews &amp; Comparisons</a><a href="/en/business/">Business of Tech</a></div></div></header>
+<main class="wrap">
+<article class="post sp">
+<h1>Phone Storage Planner: What to Free, and Whether It Is Enough</h1>
+<p class="lead">Open Settings, then Storage, and read the same numbers your phone shows there. The planner tells you how much has to go and which category to clear first. It uses only your own numbers: no average, no price, no estimate of how big a photo or a video is.</p>
+<form id="sp-form">
+<fieldset><legend>What the phone shows</legend>
+<p class="hint">Every value is in GB. Leave a line at 0 if the phone does not list that category separately.</p>
+<div class="row"><label for="sp-total">Total storage the phone came with (GB)</label><input type="number" min="0" step="0.1" id="sp-total" value="128"></div>
+<div class="row"><label for="sp-free">Free space now, as the phone shows it (GB)</label><input type="number" min="0" step="0.1" id="sp-free" value="12"></div>
+<div class="row"><label for="sp-photos">Photos (GB)</label><input type="number" min="0" step="0.1" id="sp-photos" value="0"></div>
+<div class="row"><label for="sp-video">Video (GB)</label><input type="number" min="0" step="0.1" id="sp-video" value="0"></div>
+<div class="row"><label for="sp-apps">Apps (GB)</label><input type="number" min="0" step="0.1" id="sp-apps" value="0"></div>
+<div class="row"><label for="sp-chat">Chat and downloads, e.g. WhatsApp media (GB)</label><input type="number" min="0" step="0.1" id="sp-chat" value="0"></div>
+<div class="row"><label for="sp-music">Music and audio (GB)</label><input type="number" min="0" step="0.1" id="sp-music" value="0"></div>
+<div class="row"><label for="sp-games">Games (GB)</label><input type="number" min="0" step="0.1" id="sp-games" value="0"></div>
+<div class="row"><label for="sp-system">System and other, if the phone lists it (GB)</label><input type="number" min="0" step="0.1" id="sp-system" value="0"></div>
+<div class="row"><label for="sp-target">Free space you want to keep (GB)</label><input type="number" min="0" step="0.1" id="sp-target" value="13"></div>
+<button type="button" id="sp-reset">Reset to the starting numbers</button>
+</fieldset>
+<div class="out" id="sp-out" aria-live="polite"></div>
+</form>
+<h2>How to read the answer</h2>
+<p>The total minus free is what is actually used. The categories you typed are subtracted from it, and anything left over is shown as unlisted. The target is the free space you want to keep, and the difference between that and your free space is what has to go.</p>
+<p>If moving files is enough, the answer says so. If it is not, the answer says that apps and games have to go as well. Nothing on this page assumes how much of a folder you can clear, and no number here comes from us: every figure is one you read off your own phone.</p>
+<p class="small">More on where the space hides: <a href="/en/post/phone-storage-full/">what is actually using it</a> &middot; <a href="/en/post/phone-storage-full-no-files/">full but no files</a> &middot; <a href="/en/post/android-storage-space/">freeing space on Android</a>.</p>
+</article>
+</main>
+<footer class="site"><div class="wrap"><p>&copy; 2026 Ayoub Bnmr Tech. All rights reserved.</p><p class="topics">Topics: <a href="/en/ai/">Artificial Intelligence</a> &middot; <a href="/en/phones/">Phones</a> &middot; <a href="/en/apps/">Apps</a> &middot; <a href="/en/computers/">Computers &amp; Hardware</a> &middot; <a href="/en/security/">Security &amp; Privacy</a> &middot; <a href="/en/internet/">Internet &amp; Social</a> &middot; <a href="/en/gadgets/">Gadgets</a> &middot; <a href="/en/howto/">How-tos &amp; Guides</a> &middot; <a href="/en/reviews/">Reviews &amp; Comparisons</a> &middot; <a href="/en/business/">Business of Tech</a></p><p class="small"><a href="/en/about/">About</a> &middot; <a href="/en/privacy/">Privacy</a> &middot; <a href="/en/contact/">Contact</a></p><p class="langs"><strong>English</strong> &middot; <a href="/ar/">العربية</a> &middot; <a href="/fr/">Français</a> &middot; <a href="/es/">Español</a> &middot; <a href="/de/">Deutsch</a></p><p class="small"><a href="/tv/">TV mode</a> &mdash; big screen layout</p><p class="small">Also from us: <a href="https://ayoub-bnmr.github.io/kooranow/">Koora Now</a> &mdash; football scores, tables and match reports.</p><p class="small"><strong>مواقعنا:</strong> <a href="/arssi/" hreflang="ar" lang="ar">العَرسي</a> &middot; <a href="/darsghira/" hreflang="ar" lang="ar">دار السغيرة</a> &middot; <a href="/choghlmaroc/" hreflang="ar" lang="ar">شغل المغرب</a> &middot; <a href="/wirdi/" hreflang="ar" lang="ar">ورد المسلم</a> &middot; <a href="/mizaniya/" hreflang="ar" lang="ar">ميزانية</a> &middot; <a href="/dar-matbakh/" hreflang="ar" lang="ar">دار المطبخ</a> &middot; <a href="/bac-maroc/" hreflang="ar" lang="ar">باك المغرب</a> &middot; <a href="/rihla-morocco/">رحلة المغرب</a></p><p class="small"><a href="/app-privacy/">App privacy policy</a> &middot; <a href="/data-deletion/">Data deletion</a></p></div></footer>
+</body>
+</html>

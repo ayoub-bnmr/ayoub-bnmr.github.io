@@ -14,6 +14,8 @@ def load(name, default):
 site = load("site.json", {})
 posts = load("posts.json", [])
 ads = load("ads.json", {})
+STORAGE_TOOL_SLUGS = {"phone-storage-full", "android-storage-space",
+                      "phone-storage-full-no-files", "gmail-storage-cleanup"}
 products = load("products.json", {})
 
 SITE_NAME = site.get("name", "Ayoub Bnmr Tech")
@@ -420,6 +422,8 @@ for LANG in LANGS:
         body.append(inline_product(a, LANG))
         body.append(mini_md(a["body"]))
         body.append(inlink)
+        if LANG == "en" and slug in STORAGE_TOOL_SLUGS:
+            body.append('<p class="inlink">Storage planner: <a href="/en/tools/storage-planner/">put in your phone\'s numbers and see what to cut first</a></p>')
         body.append(ad_slot("post-bottom", slug))
         body.append("</article>")
         if related:
@@ -667,6 +671,131 @@ _iq = DATA / "indexnow.key"
 if _iq.exists():
     _k = _iq.read_text().strip()
     write(_k + ".txt", _k)
+
+# ---- storage planner tool (field work, 25 Dec) ----
+_SP_CSS = """
+.sp{max-width:44rem}
+.sp fieldset{border:1px solid #e5e5e5;border-radius:10px;padding:.9rem 1rem;margin:0 0 1rem}
+.sp legend{font-weight:600;padding:0 .35rem}
+.sp .row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.35rem 0}
+.sp .row label{flex:1 1 12rem;font-size:.95rem}
+.sp input[type=number],.sp select{width:7.5rem;padding:.35rem .45rem;border:1px solid #ccc;border-radius:6px;font:inherit}
+.sp .hint{font-size:.85rem;color:#666;margin:.2rem 0 .6rem}
+.sp .out{margin-top:1rem;padding:1rem;border-radius:10px;background:#f6f7f9}
+.sp .big{font-size:1.25rem;font-weight:700;margin:.2rem 0}
+.sp .ok{color:#0a7a3f}
+.sp .warn{color:#a33}
+.sp ol{margin:.4rem 0 .2rem 1.2rem}
+.sp .bar{height:10px;background:#e3e3e3;border-radius:6px;overflow:hidden;margin:.4rem 0 .8rem}
+.sp .bar span{display:block;height:100%;background:#2b6cb0}
+.sp button{margin-top:.4rem;padding:.4rem .8rem;border:1px solid #ccc;border-radius:6px;background:#fff;font:inherit;cursor:pointer}
+"""
+_SP_JS = """
+(function(){
+  var f=document.getElementById('sp-form'); if(!f) return;
+  var ids=['total','free','photos','video','apps','chat','music','games','system','target'];
+  function num(id){var v=parseFloat(document.getElementById('sp-'+id).value);return isFinite(v)&&v>=0?v:0;}
+  function gb(v){return (Math.round(v*10)/10).toFixed(1)+' GB';}
+  function setTargetDefault(){
+    var t=num('total'); var el=document.getElementById('sp-target');
+    if(!el.dataset.touched){ el.value=(Math.round(t*0.1*10)/10); }
+  }
+  function calc(){
+    setTargetDefault();
+    var total=num('total'), free=num('free'), target=num('target');
+    var cats=[['Photos',num('photos'),1],['Video',num('video'),1],['Apps',num('apps'),0],
+              ['Chat and downloads',num('chat'),1],['Music and audio',num('music'),1],
+              ['Games',num('games'),0],['System and other',num('system'),0]];
+    var listed=cats.reduce(function(s,c){return s+c[1];},0);
+    var used=Math.max(0,total-free);
+    var rest=Math.max(0,used-listed);
+    var out=document.getElementById('sp-out');
+    if(!total){out.innerHTML='<p class="hint">Put in the total storage first.</p>';return;}
+    var pct=total?Math.round(used/total*100):0;
+    var need=Math.max(0,target-free);
+    var h=[];
+    h.push('<div class="big">'+gb(used)+' used of '+gb(total)+' &middot; '+gb(free)+' free ('+pct+'% full)</div>');
+    h.push('<div class="bar"><span style="width:'+Math.min(100,pct)+'%"></span></div>');
+    if(rest>0.05){h.push('<p class="hint">Unlisted categories take '+gb(rest)+' of the used space. Add them to one of the lines above if you know where they belong.</p>');}
+    if(need<=0.05){
+      h.push('<p class="big ok">You are above your target: '+gb(free)+' free, target '+gb(target)+'.</p>');
+      h.push('<p class="hint">Nothing has to go today. Recheck when free space drops under '+gb(target)+'.</p>');
+    } else {
+      h.push('<p class="big warn">To reach '+gb(target)+' free you have to free '+gb(need)+'.</p>');
+      var mov=cats.filter(function(c){return c[2];}).sort(function(a,b){return b[1]-a[1];});
+      var acc=0, li=[];
+      for(var i=0;i<mov.length;i++){
+        if(acc>=need) break;
+        var take=Math.min(mov[i][1], need-acc);
+        acc+=take;
+        li.push('<li><strong>'+mov[i][0]+'</strong> ('+gb(mov[i][1])+'): free '+gb(take)+(take<mov[i][1]?' of it':'')+'</li>');
+      }
+      h.push('<p>Largest reclaimable first:</p><ol>'+li.join('')+'</ol>');
+      var moveable=cats.filter(function(c){return c[2];}).reduce(function(s,c){return s+c[1];},0);
+      if(moveable+0.05>=need){
+        h.push('<p class="hint">Moveable files (photos, video, music, chat) add up to '+gb(moveable)+', so moving files is enough. Deleting nothing is required.</p>');
+      } else {
+        h.push('<p class="hint">Moveable files add up to only '+gb(moveable)+'. Moving alone does not reach the target: you also have to uninstall or clear apps and games.</p>');
+      }
+      h.push('<p class="hint">The split above is arithmetic on your own numbers: it does not assume how much of a category can be cleared, only that you clear whole categories, largest first.</p>');
+    }
+    out.innerHTML=h.join('');
+  }
+  f.addEventListener('input',calc);
+  f.addEventListener('change',calc);
+  var t=document.getElementById('sp-target');
+  t.addEventListener('input',function(){t.dataset.touched='1';});
+  document.getElementById('sp-reset').addEventListener('click',function(){
+    f.reset(); t.dataset.touched=''; calc();
+  });
+  calc();
+})();
+"""
+_sp_rows = [
+    ("total", "Total storage the phone came with (GB)", "128"),
+    ("free", "Free space now, as the phone shows it (GB)", "12"),
+    ("photos", "Photos (GB)", "0"),
+    ("video", "Video (GB)", "0"),
+    ("apps", "Apps (GB)", "0"),
+    ("chat", "Chat and downloads, e.g. WhatsApp media (GB)", "0"),
+    ("music", "Music and audio (GB)", "0"),
+    ("games", "Games (GB)", "0"),
+    ("system", "System and other, if the phone lists it (GB)", "0"),
+    ("target", "Free space you want to keep (GB)", "13"),
+]
+_sp_body = ['<article class="post sp">',
+            '<h1>Phone Storage Planner: What to Free, and Whether It Is Enough</h1>',
+            '<p class="lead">Open Settings, then Storage, and read the same numbers your phone shows there. '
+            'The planner tells you how much has to go and which category to clear first. '
+            'It uses only your own numbers: no average, no price, no estimate of how big a photo or a video is.</p>',
+            '<form id="sp-form">',
+            '<fieldset><legend>What the phone shows</legend>',
+            '<p class="hint">Every value is in GB. Leave a line at 0 if the phone does not list that category separately.</p>']
+for _id, _label, _def in _sp_rows:
+    _sp_body.append('<div class="row"><label for="sp-%s">%s</label>'
+                    '<input type="number" min="0" step="0.1" id="sp-%s" value="%s"></div>' % (_id, _label, _id, _def))
+_sp_body.append('<button type="button" id="sp-reset">Reset to the starting numbers</button>')
+_sp_body.append('</fieldset>')
+_sp_body.append('<div class="out" id="sp-out" aria-live="polite"></div>')
+_sp_body.append('</form>')
+_sp_body.append('<h2>How to read the answer</h2>')
+_sp_body.append('<p>The total minus free is what is actually used. The categories you typed are subtracted from it, '
+                'and anything left over is shown as unlisted. The target is the free space you want to keep, and the '
+                'difference between that and your free space is what has to go.</p>')
+_sp_body.append('<p>If moving files is enough, the answer says so. If it is not, the answer says that apps and games '
+                'have to go as well. Nothing on this page assumes how much of a folder you can clear, and no number here '
+                'comes from us: every figure is one you read off your own phone.</p>')
+_sp_body.append('<p class="small">More on where the space hides: '
+                '<a href="/en/post/phone-storage-full/">what is actually using it</a> &middot; '
+                '<a href="/en/post/phone-storage-full-no-files/">full but no files</a> &middot; '
+                '<a href="/en/post/android-storage-space/">freeing space on Android</a>.</p>')
+_sp_body.append('</article>')
+write("en/tools/storage-planner/index.html",
+      page(ptitle("Phone Storage Planner: What to Free, and Whether It Is Enough"),
+           "Put in the numbers your phone's storage screen shows: the planner says how much has to be freed, which category to clear first, and whether moving files is enough.",
+           "\n".join(_sp_body), BASE + "/en/tools/storage-planner/", lang="en",
+           extra_head="<style>%s</style>\n<script src=\"/en/tools/storage-planner/planner.js\" defer></script>\n" % _SP_CSS))
+write("en/tools/storage-planner/planner.js", _SP_JS)
 
 print("pruned unpublished:", prune_unpublished())
 print("built: editions=%s english=%d | %s" % (
