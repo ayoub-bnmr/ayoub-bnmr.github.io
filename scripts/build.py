@@ -383,8 +383,15 @@ TRANS = {l: load_lang(l) for l in LANGS}
 
 
 def img_slug(a):
-    """Image name for an article: a per-edition override from the translation file, else the slug."""
-    return a.get("image_override") or a["slug"]
+    """Image name for an article: a per-edition override from the translation file, else the slug.
+
+    Falls back to the shared default image when no file exists for that name, so a
+    missing illustration never renders as a broken image on a card or a hero.
+    """
+    name = a.get("image_override") or a["slug"]
+    if not (ROOT / "images" / (name + ".jpg")).exists():
+        return "share-default"
+    return name
 
 
 def articles(lang):
