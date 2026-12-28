@@ -88,6 +88,48 @@ def schedule():
         out.append(p)
     return out
 
+
+AFF_LINE = ('<span class="pl-aff">Know someone who needs this? Share it and earn 30%: '
+            '<a href="https://payhip.com/auth/register/af6b189d96c36ce" rel="noopener">affiliate signup</a>.</span>')
+
+PRODUCT_BY_CATEGORY = {
+    "AI": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve Google Sheets and AI automations you set up once: invoices, backups, weekly digests and stock alerts.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Security": ("Tools mentioned", "The Ready-Made Automation Pack includes the backup and account-housekeeping sheets from this article, ready to set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Security & Privacy": ("Tools mentioned", "The Ready-Made Automation Pack includes the backup and account-housekeeping sheets from this article, ready to set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Computers": ("Tools mentioned", "The Ready-Made Automation Pack includes a scheduled backup sheet and a cleanup checklist you set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Computers & Hardware": ("Tools mentioned", "The Ready-Made Automation Pack includes a scheduled backup sheet and a cleanup checklist you set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Software": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations you set up once on free tools, including the jobs described here.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Apps": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations you set up once on free tools, including the jobs described here.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Business": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations for invoices, backups and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Business of Tech": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations for invoices, backups and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "How-to": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations you set up once on free tools, including the recurring jobs in this article.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "How to": ("Tools mentioned", "The Ready-Made Automation Pack collects twelve automations you set up once on free tools, including the recurring jobs in this article.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Buying": ("Tools mentioned", "The Ready-Made Automation Pack keeps the price-watching and invoice jobs on a schedule you set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+
+    "Phones": ("Tools mentioned", "The Ready-Made Automation Pack includes the photo backup and storage cleanup sheets that keep a phone from filling up again.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Gadgets": ("Tools mentioned", "The Ready-Made Automation Pack keeps the setup chores on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Internet": ("Tools mentioned", "The Ready-Made Automation Pack keeps the recurring jobs on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Internet & Social": ("Tools mentioned", "The Ready-Made Automation Pack keeps the recurring jobs on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Networking": ("Tools mentioned", "The Ready-Made Automation Pack keeps the recurring jobs on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Smart Home": ("Tools mentioned", "The Ready-Made Automation Pack keeps the recurring jobs on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Reviews": ("Tools mentioned", "The Ready-Made Automation Pack keeps the price-watching and invoice jobs on a schedule you set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Hardware": ("Tools mentioned", "The Ready-Made Automation Pack keeps the setup chores on a schedule: backups, exports and weekly digests.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+    "Reviews & Comparisons": ("Tools mentioned", "The Ready-Made Automation Pack keeps the price-watching and invoice jobs on a schedule you set up once.", "See the pack (19 USD)", "https://payhip.com/b/w3WM7"),
+}
+
+
+def product_for(a):
+    """Product line for a post: its own line, else the one for its category."""
+    cat = a.get("category", "")
+    row = PRODUCT_BY_CATEGORY.get(cat)
+    if not row:
+        return ""
+    label, text, cta, url = row
+    return ('<p class="product-link"><span class="pl-label">%s:</span> %s '
+            '<a href="%s" rel="noopener">%s &rarr;</a> %s</p>'
+            % (esc(label), esc(text), esc(url), esc(cta), AFF_LINE))
+
+
 SCHED = schedule()
 PUBLISHED = [p for p in SCHED if p["publish_at"] <= EFFECTIVE]
 
@@ -450,8 +492,10 @@ for LANG in LANGS:
         body.append(inshort(a, LANG))
         body.append('<img class="hero" src="/images/%s.jpg" alt="%s" width="800" height="450" fetchpriority="high">'
                     % (img_slug(a), esc(a["title"])))
-        if LANG == "en" and slug in PRODUCT_LINES:
-            body.append(PRODUCT_LINES[slug])
+        if LANG == "en":
+            _pline = PRODUCT_LINES.get(slug) or product_for(a)
+            if _pline:
+                body.append(_pline)
         body.append(ad_slot("post-top", slug))
         body.append(inline_product(a, LANG))
         body.append(mini_md(a["body"]))
