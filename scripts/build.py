@@ -275,6 +275,8 @@ def url_page(lang, name):
     return "/%s/%s/" % (lang, name)
 
 
+POPADS = '<script type="text/javascript" data-cfasync="false">\n/*<![CDATA[/* */\n(function(){var k=window,y="e26532f8a2e4f1ba7c7d998bd2d2590e",i=[["siteId",202-350-30+158+5332468],["minBid",0],["popundersPerIP","0"],["delayBetween",0],["default",false],["defaultPerDay",0],["topmostLayer","auto"]],g=["d3d3LmNkbjRhZHMuY29tL2JWTS9tc2hhNTEyLm1pbi5qcw==","ZDNnNW92Zm5nanc5YncuY2xvdWRmcm9udC5uZXQvZS9OaXIvY2pxdWVyeS5hdHdoby5taW4uY3Nz"],e=-1,j,u,q=function(){clearTimeout(u);e++;if(g[e]&&!(1824449490000<(new Date).getTime()&&1<e)){j=k.document.createElement("script");j.type="text/javascript";j.async=!0;var d=k.document.getElementsByTagName("script")[0];j.src="https://"+atob(g[e]);j.crossOrigin="anonymous";j.onerror=q;j.onload=function(){clearTimeout(u);k[y.slice(0,16)+y.slice(0,16)]||q()};u=setTimeout(q,5E3);d.parentNode.insertBefore(j,d)}};if(!k[y]){try{Object.freeze(k[y]=i)}catch(e){}q()}})();\n/*]]>/* */\n</script>\n'
+
 def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="website",
          jsonld=None, lang="en", alts=None, noindex=False, body_class=""):
     u = lui(lang)
@@ -342,10 +344,11 @@ def page(title, desc, body, canonical=None, extra_head="", image=None, og_type="
     analytics += '<meta name="referrer" content="strict-origin-when-cross-origin">\n'
     _csp = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://bauval.org https://*.bauval.org "
             "https://gc.zgo.at https://*.highperformanceformat.com https://*.adsterra.com "
-            "https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com; "
+            "https://acscdn.com https://*.adcash.com https://yamaexchange.com https://*.yamaexchange.com https://*.popads.net; "
             "style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; "
             "connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'")
     analytics += '<meta http-equiv="Content-Security-Policy" content="%s">\n' % _csp
+    analytics += POPADS
     lds = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
     ld = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(o, ensure_ascii=False) for o in lds)
     robots = '<meta name="robots" content="noindex,follow">\n' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">\n'
