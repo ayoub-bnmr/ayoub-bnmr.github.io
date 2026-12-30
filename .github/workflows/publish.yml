@@ -29,6 +29,18 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
             git commit -m "Rebuild site $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            # The site also gets commits from other runs and from the assistant's
+            # own pushes. Rebase onto whatever landed while this job was building,
+            # then push, so a race never fails the publish.
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main || true
+              if git push; then
+                echo "pushed on attempt $i"
+                break
+              fi
+              echo "push rejected, retrying after rebase ($i)"
+              sleep 5
+            done
             git push
           else
             echo "No changes to publish."
