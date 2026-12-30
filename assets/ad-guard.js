@@ -104,7 +104,28 @@
   "dating app",
   "find a date",
   "date tonight",
-  "singles near"
+  "singles near",
+  "gambling",
+  "lottery",
+  "lotteries",
+  "bet",
+  "bets",
+  "sportsbook",
+  "alcohol",
+  "beer",
+  "wine",
+  "liquor",
+  "whisky",
+  "whiskey",
+  "vodka",
+  "champagne",
+  "cigarette",
+  "cigarettes",
+  "vaping",
+  "vape",
+  "tobacco",
+  "sexy",
+  "adult dating"
  ]
 };
   var state = { dropped: [], kept: 0, checked: 0 };
