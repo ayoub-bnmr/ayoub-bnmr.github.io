@@ -39,13 +39,26 @@ def fetch(url, timeout=15):
         return r.read().decode("utf-8", "replace")
 
 
+LOCAL_SITEMAPS = {"/sitemap-en.xml": "sitemap-en.xml"}
+
+
 def newest(prefix, smap):
     """Return (url, lastmod) of the newest article under prefix, or None."""
-    try:
-        xml = fetch(BASE + smap)
-    except Exception as exc:  # noqa: BLE001
-        print("sitemap failed %s: %s" % (prefix, exc))
-        return None
+    xml = None
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    local = LOCAL_SITEMAPS.get(smap)
+    if local:
+        try:
+            with open(os.path.join(here, local), encoding="utf-8") as fh:
+                xml = fh.read()
+        except Exception:  # noqa: BLE001
+            xml = None
+    if xml is None:
+        try:
+            xml = fetch(BASE + smap)
+        except Exception as exc:  # noqa: BLE001
+            print("sitemap failed %s: %s" % (prefix, exc))
+            return None
     best = None
     for loc, lastmod in re.findall(
             r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?", xml):
